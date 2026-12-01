@@ -53,11 +53,7 @@ Track Core Web Vitals for performance:
 
 ## Real-Time Data
 
-See visitors on your site right now:
-
-- Current active users
-- Pages being viewed
-- Geographic distribution
+See how many visitors are on your site right now (**Online**). The realtime view, which shows each visitor's page and location as they browse, needs full mode (see [Full mode and consent](#full-mode-and-consent)).
 
 ## Time Periods
 
@@ -101,15 +97,62 @@ Kleap Analytics is built to collect as little as possible, but it is not cookie-
 
 | Cookie | What it holds | Lifetime |
 |--------|---------------|----------|
-| `ml_vid` | A random visitor ID, used to tell returning visitors apart | 1 year |
+| `ml_vid` | A random visitor ID, used to tell returning visitors apart | 1 year from the first visit, never extended by later visits |
 | `ml_sid` | A random visit ID, used to group pageviews into one visit | 30 minutes, renewed on each page view |
 
 - The cookies belong to your own site (and its subdomains). They are not shared with other sites, and visitors are not tracked from one site to another.
 - The IP address is not stored with your statistics. It is only used to limit abusive traffic. Country, region, city, network, browser, operating system and device type are stored.
-- No name or email address is collected, unless your site sends one on purpose (for example when a payment is matched to a visit).
+- In exempt mode (the default, below), no name, email address or payment is ever linked to a visit.
+
+### Exempt mode (the default)
+
+Every site starts in exempt mode: anonymous statistics only (pages, sources, countries, devices, goals). Kleap Analytics then refuses everything that would name a visitor or tie a visit to a payment: no identify, no revenue attribution, no visitor or customer profile, no list of who is online.
+
+Exempt mode is built to meet the conditions the French data protection authority (CNIL) sets for audience measurement without consent:
+
+- anonymous statistics only;
+- no identifier shared between sites;
+- a visitor cookie of at most 13 months, not extended by new visits;
+- statistics deleted after 13 months.
+
+Two things are still up to you:
+- say in your privacy policy that the site measures its audience with Kleap Analytics;
+- give your visitors the opt-out link below.
+
+### Opt-out link
+
+Any visitor who opens your site with `?ml_ignore=true` at the end of the address is no longer measured in that browser: nothing is stored or sent. For example: `https://your-site.com/?ml_ignore=true`. Put this link in your privacy policy. Opening `?ml_ignore=false` measures that browser again.
+
+### Full mode and consent
+
+Revenue attribution, identify, customer journeys, lifetime value and realtime visitors need **full mode** (Kleap Analytics → Settings → Privacy). They link a visit to a person or a purchase, so your visitors must agree first. The tracker can wait for that agreement: until your consent banner says yes, it stores nothing and sends nothing.
+
+```html
+<!-- Before the Kleap Analytics tag: wait for consent -->
+<script>
+  window.minilyticsConsent = 'required';
+  window.minilytics = window.minilytics || function () { (window.minilytics.q = window.minilytics.q || []).push(arguments); };
+</script>
+
+<script>
+  // In your consent banner
+  window.minilytics('consent', true);  // the visitor agreed: measurement starts
+  window.minilytics('consent', false); // the visitor refused or withdrew: the cookies are deleted
+</script>
+```
+
+The choice is remembered, so the next pages don't wait for the banner again.
+
+### Stop measuring a site
+
+In the builder, open **Visitors** and click **Stop measuring this site**. Within a minute the published site loads no tracker at all: no cookie, no visit, no click counted. No republish is needed, and your past statistics are kept. **Turn measurement back on** starts again.
+
+<Note>
+  **Turn off** next to Kleap Analytics is not the same thing: it removes the detailed dashboard and goes back to the basic statistics, which keep measuring. To stop everything, use **Stop measuring this site**.
+</Note>
 
 <Warning>
-  Whether you need a cookie banner or visitor consent depends on the rules of the country your site targets, and on how you use the data. Kleap cannot certify this for you: check with a legal adviser, and list these two cookies in your own privacy policy and cookie notice.
+  Rules differ from one country to another and depend on how you use the data. Exempt mode is built for the CNIL's conditions, but Kleap cannot give legal advice for your site: check with a legal adviser if you are unsure, and list these two cookies in your privacy policy.
 </Warning>
 
 ## Third-Party Analytics
