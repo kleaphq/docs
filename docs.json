@@ -54,7 +54,8 @@
               "features/live-preview",
               "features/element-selection",
               "features/code-editor",
-              "features/version-history"
+              "features/version-history",
+              "features/videos-images-documents"
             ]
           },
           {
