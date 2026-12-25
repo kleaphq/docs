@@ -1,135 +1,51 @@
 ---
-title: "AI Models"
-description: "The AI technology powering Kleap"
+title: "AI models"
+description: "Choose the AI that builds and changes your site, and see what each model takes from your usage."
 ---
 
-Kleap uses advanced AI models to understand your requests and build your site.
+An AI model is the engine that answers in the chat and builds your site. Kleap uses **Kleap Turbo** by default. This page is not about the AI your visitors talk to: for that, see [Put an AI in your own site](/integrations/ai-in-your-site).
 
-## How Kleap Uses AI
+## Which AI model builds my site
 
-When you send a message, Kleap:
+On Free and Pro, **Kleap Turbo** answers unless you choose another model. Kleap recommends it for most requests. On Lite, Kleap chooses the model for you: the message box shows **Affordable AI · Auto**.
 
-1. **Understands** your intent and context
-2. **Plans** the changes needed
-3. **Generates** clean, production-ready code
-4. **Applies** changes to your site
-5. **Verifies** the result builds and looks right
+## Choose another AI model
 
-<Frame caption="Describe what to build, choose an AI mode, then click Create">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English with the AI mode and Create controls" />
+To change the model, click its name in the message box, next to the **+**, and choose another one in the menu. The menu shows the price and the quality of each model with small bars.
+
+<Frame caption="The name of the AI model is in the message box">
+  <img src="/images/tutorials/create-from-prompt.webp" alt="The box on the home page of Kleap, with the button to add files, the AI model, Public, the microphone and the send button" />
 </Frame>
 
-## What the AI Can Do
+These are the models in the menu on 25 December 2026. The list changes often: the menu is always right.
 
-<CardGroup cols={2}>
-  <Card title="Build Pages & Sections" icon="puzzle-piece">
-    Turn descriptions into real pages and layouts
-  </Card>
-  <Card title="Style Your Site" icon="palette">
-    Apply colors, typography, spacing, and animations with Tailwind
-  </Card>
-  <Card title="Add Interactivity" icon="wand-magic-sparkles">
-    Menus, sliders, tabs, and forms via React islands
-  </Card>
-  <Card title="Add Data & Accounts" icon="database">
-    Wire up Kleap Database and user logins when needed
-  </Card>
-  <Card title="Optimize for SEO" icon="magnifying-glass">
-    Metadata, structure, and content that ranks
-  </Card>
-  <Card title="Debug & Refine" icon="bug">
-    Find and fix issues, then iterate
-  </Card>
-</CardGroup>
+| Model | Good for | Plan |
+| --- | --- | --- |
+| **Kleap Turbo** | Most requests and changes | Free and Pro |
+| **GPT-6.1 Sol** | Fast everyday changes | Free and Pro |
+| **DeepSeek V4.1 Flash** | Simple tasks and quick changes | Free and Pro |
+| **GLM 5.3 Flash** | Small, simple changes | Free and Pro |
+| **Claude Sonnet 5** | Polished results and detailed work | Pro |
+| **Claude Opus 5** | Complex projects in several steps | Pro |
+| **Claude Opus 5.5** | Ambitious projects | Pro |
+| **Claude Fable 5.1** | Your most ambitious projects | Pro |
+| **GPT-6 Astra** | Complex logic and advanced functions | Pro |
 
-## What AI Does Best
+## What an AI model takes from your usage
 
-- **Beautiful UI** — turning descriptions into polished, responsive designs
-- **Content & SEO** — headings, copy, and structured metadata
-- **Forms & lead capture** — contact, newsletter, and quote forms
-- **Common patterns** — landing pages, portfolios, business sites, blogs
+- **Kleap Turbo**: as long as the message box shows **Free Turbo**, your messages take no usage.
+- **A model that you choose by its name**: each message takes usage. A model with a higher price takes more.
 
-### What Needs More Guidance
+See [Plans and usage](/introduction/plans-and-credits).
 
-- **Complex business logic** — be specific about the rules
-- **Custom, unique designs** — reference examples or give detail
-- **Advanced integrations** — describe the expected behavior
+## Kleap answered with another model than mine
 
-## Prompt Tips for Best Results
+If you do not have enough usage left for the model you chose, Kleap runs the request on Auto, and the answer says so. Your choice comes back when you have more usage.
 
-### Be Specific
+## The model that makes your videos
 
-```
-❌ "Make it better"
-✅ "Increase the hero heading to 3xl and add more padding around the cards"
-```
+Videos have their own models, in the part **Video** at the end of the same menu. Next to each one, you read the share of your monthly usage that one clip takes. Kleap always asks you before it makes a video. See [Videos, images and documents](/features/videos-images-documents).
 
-### Provide Context
+## Build with your own Claude or ChatGPT subscription
 
-```
-❌ "Add a button"
-✅ "Add a 'Book a call' button next to the hero heading that links to my Calendly"
-```
-
-### Break Down Complex Tasks
-
-Instead of:
-
-```
-Build a full booking site with accounts, payments, and admin
-```
-
-Try:
-
-```
-1. "Create a landing page for a barbershop with services and hours"
-2. "Add a booking form that saves to a database"
-3. "Add a Stripe buy button for deposits"
-```
-
-## Code Quality
-
-AI-generated code follows modern best practices:
-
-| Aspect | Standard |
-|--------|----------|
-| **Framework** | Astro 5 (mostly static, fast) |
-| **Styling** | Tailwind CSS v4 |
-| **Interactivity** | React 19 islands where needed |
-| **Language** | TypeScript |
-| **Accessibility** | Semantic HTML, ARIA labels |
-| **SEO** | Metadata and structured markup |
-
-## Context Understanding
-
-The AI understands:
-
-- **Your whole site** — existing pages, components, and patterns
-- **Selected elements** — what you clicked in the preview
-- **Conversation history** — earlier messages in the session
-
-<Info>
-  The more you build, the better the AI understands your project's style and preferences.
-</Info>
-
-## Credits & Usage
-
-Each AI message consumes credits based on how much work it does — see [Plans & Credits](/introduction/plans-and-credits). Tips to get more from each credit:
-
-- Be concise but specific
-- Use element selection to point at exactly what you mean
-- Break large tasks into smaller messages
-- Edit plain text directly in the preview (that's free)
-
-<Frame caption="The builder toolbar keeps Edit and other actions within reach">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap builder toolbar in English showing Edit and other actions" />
-</Frame>
-
-## Privacy & Security
-
-- Your code is processed securely to build your site
-- **Never** paste secret keys, passwords, or private tokens into prompts
-
-<Card title="Prompting Best Practices" icon="lightbulb" href="/prompting/best-practices">
-  Learn how to write effective prompts
-</Card>
+In the Kleap app for Mac or Windows, you can use a Claude or ChatGPT subscription that you already pay for. See [Kleap on iPhone, Mac and Windows](/introduction/apps#build-with-your-own-claude-or-chatgpt-subscription).

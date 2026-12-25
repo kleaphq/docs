@@ -1,260 +1,62 @@
 ---
-title: "Best Practices"
-description: "Guidelines for building successful apps with Kleap"
+title: "Make a better site"
+description: "Habits that save time and usage: real information first, small changes by hand, a test on a phone, a copy before a big change."
 ---
 
-Follow these guidelines to build better apps faster.
+These habits work for every site, on every plan.
 
-## Planning Your App
+## Give your real information first
 
-### Start with a Clear Vision
+A site made with Kleap is better when your first message holds your real details: what you do, for whom, the pages you want, and what visitors should do there (call, book, buy, write to you).
 
-Before opening Kleap:
+For example: "Make a website for our bakery in Lyon. We sell bread and birthday cakes. Pages: home, cakes with prices, contact. We are open from Tuesday to Sunday, 7:00 to 13:00. Visitors should call us to order a cake." Then add your phone number, your address and your prices.
 
-1. **Define your goal** - What problem does this app solve?
-2. **List core features** - What must it do? (Start with 3-5)
-3. **Sketch the flow** - How will users navigate?
-4. **Identify data** - What information needs storing?
+You can also give your logo, your photos or a price list with **Add photos & files**, in the box of the home page.
 
-### Choose the Right Template
+When a detail is missing, Kleap can write an example in its place. Look for these examples and replace them before you publish.
 
-Templates give you a head start:
+## Ask for one change at a time
 
-- **SaaS Template** - User auth, dashboard, billing
-- **Portfolio** - Personal sites, portfolios
-- **Landing Page** - Marketing, product launches
-- **E-commerce** - Product sales, checkout
+A message about one subject is easier to check, and easier to undo with [Version history](/features/version-history). Say the page, the part of the page and the result: "On the Services page, put the prices in a table." More examples in [How to write a request](/prompting/best-practices).
 
-Or start blank if you have a unique idea.
+## Show Kleap the exact place to change
 
-<Frame caption="Start with a focused description and the format that fits your product">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
+To change one precise thing, show it: click **Edit**, click the element, then **Change with Kleap**, and write what you want. For several remarks, click **Comment**, pin a remark on each place, then click **Send to Kleap**. You can also add a screenshot to your message.
+
+## Make small changes yourself
+
+You can change a word, a colour or a picture without the AI. It takes no usage. Click **Edit**, click the element, then choose **Edit text**, **Appearance** or, on a picture, **Upload image**. More in [Edit a page by hand](/features/element-selection).
+
+<Frame>
+  <img src="/images/tutorials/edit-elements.webp" alt="The small menu after a click on an element, with Change with Kleap, Edit text, Appearance and Delete element" />
 </Frame>
 
-## Building Incrementally
+## Give Kleap a rule to follow every time
 
-### Small Steps Win
+If you repeat the same instruction, ask Kleap to write it in the rules of the project: "Update AI_RULES.md: always write in French, and never change the logo." Kleap reads these rules at each request in this project.
 
-<CardGroup cols={2}>
-  <Card title="Do this" icon="check">
-    Build one feature at a time, test it, then add the next
-  </Card>
-  <Card title="Not this" icon="xmark">
-    Try to build everything at once in one long prompt
-  </Card>
-</CardGroup>
+## Try a big change on a copy
 
-### Recommended Build Order
+To try a new design without touching your site, make a copy of the project: click the project's name, then **Duplicate project**. You also find **Duplicate** in **Manage > Project settings**. The original does not change and stays online.
 
-<Steps>
-  <Step title="Layout">
-    Header, footer, navigation structure
-  </Step>
-  <Step title="Pages">
-    Create main pages with placeholder content
-  </Step>
-  <Step title="Components">
-    Build reusable components (cards, forms, etc.)
-  </Step>
-  <Step title="Styling">
-    Refine colors, typography, spacing
-  </Step>
-  <Step title="Content">
-    Add real content; enable Kleap Database if you need saved data or logins
-  </Step>
-  <Step title="Functionality">
-    Add interactions, forms, features
-  </Step>
-  <Step title="Polish">
-    Responsive fixes, loading states, error handling
-  </Step>
-</Steps>
+The copy has the pages and the pictures. It does not have your domain, the messages and data your site has received, or the values of **Manage > Environment variables**. You cannot make a copy when your usage is used up.
 
-## Code Organization
+## Check your site on a phone
 
-### Let AI Follow Conventions
+Your site adapts to phones, but look at each page yourself: open the project on your phone, with the same account. If something is not right, say it in the chat: "On a phone, the menu covers the title. Fix it." See [Preview your site](/features/live-preview).
 
-Kleap uses a standard Astro project structure:
+## Test your site after you publish it
 
-```
-src/pages/       → Pages and routes (.astro files)
-src/components/   → Reusable components (.astro and .tsx)
-src/layouts/     → Shared page layouts (Base.astro)
-src/styles/      → global.css and styles
-public/          → Static assets (images, fonts)
-```
+After **Deploy live**, open the public address in a private window and do what your visitors will do. Click the menu and the buttons. Send a message with the form, then look for it in **Manage > Data**. If you sell, place an order: card payments work on the published site only.
 
-Don't fight this structure. Let AI organize code appropriately.
+## Publish again after your changes
 
-### Component Reusability
+What you change after publishing stays in the draft. Click **Publish**, **Publish changes**, then **Deploy live** when you are ready. See [Publish your site](/features/publishing).
 
-Ask for reusable components:
+## Keep keys and passwords out of the chat
 
-```
-"Create a Card component that I can reuse across different
-sections with customizable title, description, and icon"
-```
+A secret key of another service goes in **Manage > Environment variables**, not in a message and not on a page. See [Security tips](/tips/security-tips).
 
-Then reference them:
+## Save the answers of your forms
 
-```
-"Use the Card component to display the pricing tiers"
-```
-
-## Styling Guidelines
-
-### Consistent Design
-
-Establish design tokens early:
-
-```
-"Use these colors throughout the app:
-- Primary: blue-600
-- Secondary: gray-600
-- Background: gray-50
-- Accent: purple-500"
-```
-
-### Mobile First
-
-Always consider mobile:
-
-```
-"Make sure this section works well on mobile devices,
-with stacked layout and appropriate text sizes"
-```
-
-## Database Best Practices
-
-### Plan Your Schema
-
-Before asking AI to create tables:
-
-1. List what data you need
-2. Define relationships
-3. Consider what queries you'll run
-
-### Enable Security
-
-Always ask for per-user data access:
-
-```
-"Create a posts table and scope it so users can only
-see and edit their own posts"
-```
-
-## Performance Tips
-
-### Optimize Images
-
-Kleap optimizes images for you — just use normal `<img>` tags or Astro's
-asset handling. There's no `next/image` component.
-
-```
-"Add these images with appropriate sizes, alt text,
-and lazy loading"
-```
-
-### Keep It Static
-
-Astro renders static HTML by default. Only add interactivity where you
-actually need it, using React islands.
-
-```
-"Make this section a static component, and only make the
-image carousel interactive"
-```
-
-### Add Loading States
-
-```
-"Add a loading skeleton while the data is being fetched"
-```
-
-## Testing Your App
-
-### Test as You Build
-
-After each change:
-
-1. Check the preview
-2. Test on mobile view
-3. Click through the flow
-4. Look for errors in console
-
-<Frame caption="Use the preview toolbar to refresh, open, edit, and review the project">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap preview and editing controls in English" />
-</Frame>
-
-### Test Edge Cases
-
-- Empty states (no data)
-- Error states (failed requests)
-- Loading states
-- Long content
-- Many items
-
-## Before Publishing
-
-### Checklist
-
-<Frame caption="Open Publish only after completing the launch checklist">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
-
-- [ ] All pages load without errors
-- [ ] Forms work and validate
-- [ ] Mobile layout looks good
-- [ ] Links and buttons work
-- [ ] Images load properly
-- [ ] Auth flow works (if applicable)
-- [ ] Database queries work
-- [ ] Environment variables set
-
-### Configuration & Secrets
-
-Kleap sites are static, so any value baked into the site is public. Use Astro build-time config for **non-secret** values only:
-
-```
-"Move the public API base URL to a PUBLIC_ environment
-variable and read it with import.meta.env.PUBLIC_API_URL"
-```
-
-Never put a real secret (a private API key, token, or password) in a static site — it ships to the browser. Secrets belong in an external backend or serverless function. For payments use Stripe payment links (publishable key only); for form emails use built-in Forms.
-
-## Common Mistakes to Avoid
-
-<AccordionGroup>
-  <Accordion title="Building too much at once">
-    Break large features into smaller prompts. Test after each change.
-  </Accordion>
-
-  <Accordion title="Ignoring mobile">
-    Always test mobile view. Many users browse on phones.
-  </Accordion>
-
-  <Accordion title="Hardcoding data">
-    Use database or props instead of hardcoded content for dynamic data.
-  </Accordion>
-
-  <Accordion title="Skipping error handling">
-    Always handle what happens when things fail (no data, API errors).
-  </Accordion>
-
-  <Accordion title="Not using templates">
-    Templates save hours of work. Start with one when possible.
-  </Accordion>
-</AccordionGroup>
-
-## Getting Help
-
-When stuck:
-
-1. **Check the docs** - Answer might be here
-2. **Ask AI to explain** - "Why isn't this working?"
-3. **Use version history** - Roll back if needed
-4. **Join Discord** - Community can help
-
-<Card title="Troubleshooting" icon="wrench" href="/tips/troubleshooting">
-  Solutions to common problems
-</Card>
+**Manage > Data** shows the 100 most recent answers of a form. If you receive many, click **Export CSV** before 100 new ones arrive. See [Forms and messages](/features/forms-data).

@@ -1,246 +1,66 @@
 ---
-title: "Best Practices"
-description: "Advanced techniques for writing effective prompts"
+title: "Write a good request"
+description: "Say the page, the place and the result you want, so that Kleap changes the right thing"
 ---
 
-Master these techniques to get the most out of Kleap's AI.
+## Say the page, the place and the result
 
-<Frame caption="Use the English prompt composer to turn a focused request into a project">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
+A request to Kleap works best when it says three things: the page, the place on the page, and what you want to see there. To name a place, quote the words written on it. You can write in your own language.
 
-## Plan Before Prompting
+| Instead of | Write |
+|---|---|
+| "The button does not work." | "On the Contact page, nothing happens when I click 'Send'. It must send the form and show a thank-you message." |
+| "Make it nicer." | "On the home page, use larger photos, more space between the blocks, and dark green titles." |
+| "The number is wrong." | "Replace the phone number with 021 000 00 00 on every page." |
+| "Add accounts." | "Add a sign-in. Only the people who are signed in can open the page 'Documents'." |
 
-Before writing, think about:
+## Write about one subject per message
 
-1. **What** do you want to build?
-2. **How** should it look and behave?
-3. **Where** should it go in your app?
-4. **What** existing elements does it interact with?
+Send one message for the menu, another one for the prices. You check the result more easily, and you can go back to the version before each request with [Version history](/features/version-history).
 
-## Break Down Complex Tasks
+For something big, such as a shop or an area for members, go step by step: first the pages, then the sign-in, then the e-mails. Look at the result before the next step.
 
-Large requests often fail. Instead, break them into steps:
+## Show Kleap the place instead of describing it
 
-### ❌ Too Much at Once
+To point at one element, click **Edit**, click the element, then **Change with Kleap**, and write what you want. To make several remarks on a page, use **Comment**. Both are explained in [Edit a page by hand](/features/element-selection).
 
-```
-Build a complete e-commerce site with product listings, shopping cart,
-checkout, user accounts, order history, and admin dashboard
-```
+You can also add a screenshot to your message, with the **+** of the chat, then **Attach a file**.
 
-### ✅ Step by Step
+## Show Kleap an example of what you want
 
-```
-Step 1: "Create a product listing page with a grid of product cards
-showing image, name, price, and 'Add to Cart' button"
+An example says more than an adjective. You can point to another part of your site, or add a picture:
 
-Step 2: "Add a shopping cart sidebar that shows added items and
-calculates the total"
+- "Put the opening hours in a table like the one on the Prices page."
+- "Use the colours of the logo I attach."
+- "Arrange the photos like in this picture."
 
-Step 3: "Create a checkout page with shipping address form"
+## Say what must not change
 
-Step 4: "Add user authentication for checkout"
+If a part of the page is right, say so: "Change only the title. Leave the rest of the page as it is."
 
-Step 5: "Create an order confirmation page"
-```
+## Requests you can copy
 
-## Be Specific About Design
+These requests work on every plan. Change the words to fit your site, and send them in the chat of the project.
 
-### Vague (Unpredictable Results)
+| You want | Write |
+|---|---|
+| Another page | "Add a page 'Our team', with a photo, a name and a job for each person. Add it to the menu." |
+| A contact form | "Add a contact form with the name, the e-mail address and a message." |
+| Requests for an appointment | "Add a form to ask for an appointment, with the day, the time and a phone number." |
+| Another language | "Add a German version of every page, with a button to change the language." |
+| A page for members | "Show the page 'Documents' only to people who are signed in." |
+| A map | "Put a map with our address on the Contact page." |
+| A correction on phones | "On a phone, the menu covers the title. Fix it." |
+| A better result on Google | "Write a title and a description for Google on every page." |
 
-```
-"Make a nice looking hero section"
-```
+## Give Kleap rules to follow every time
 
-### Specific (Consistent Results)
+If you repeat the same instruction in each message, make it a rule of the project. Ask in the chat:
 
-```
-"Create a hero section with:
-- Centered text layout
-- Large heading (4xl) with gradient text from blue to purple
-- Subheading in gray-600
-- Two buttons: primary 'Get Started' and secondary 'Learn More'
-- Background with subtle dots pattern"
-```
+"Update AI_RULES.md: always write in French, say 'vous' to the reader, and never change the logo."
 
-## Reference Existing Elements
+`AI_RULES.md` is a file of your project. Kleap creates it the first time you ask, and reads it at every request in this project. To change a rule, ask in the same way: "In AI_RULES.md, remove the rule about the logo." To read the rules, open **Manage** > **View code** and click `AI_RULES.md`.
 
-Instead of describing from scratch, reference what exists:
+## The result is not what you asked
 
-```
-"Copy the card style from the features section and use it for the
-testimonials section"
-```
-
-```
-"Make this button match the primary button in the header"
-```
-
-```
-"Use the same color scheme as the pricing cards"
-```
-
-## Use Technical Terms When You Know Them
-
-If you know React/CSS/Tailwind terms, use them:
-
-```
-"Add a flex container with justify-between and items-center"
-```
-
-```
-"Make this an interactive React island that loads my bookings from the Kleap Database"
-```
-
-```
-"Add a useState hook to track the selected tab"
-```
-
-But if you don't know the terms, plain English works fine:
-
-```
-"Put these items side by side with space between them"
-```
-
-## Provide Examples
-
-When you have something specific in mind:
-
-```
-"Create a pricing table similar to Stripe's pricing page, with
-three tiers and a toggle for monthly/annual billing"
-```
-
-```
-"Make the hover effect on these cards like Apple's product cards -
-subtle lift and shadow"
-```
-
-## State Preferences Upfront
-
-If you have styling preferences, mention them early:
-
-```
-"I prefer rounded corners, subtle shadows, and plenty of whitespace.
-Create a dashboard layout with these preferences in mind."
-```
-
-## Handle Edge Cases
-
-Think about what happens in different scenarios:
-
-```
-"Create a product list that:
-- Shows a loading spinner while fetching
-- Shows 'No products found' if the list is empty
-- Shows an error message if the fetch fails"
-```
-
-## Iterate, Don't Start Over
-
-Build on what you have:
-
-### ❌ Starting Fresh
-
-```
-"That's wrong, make a completely different hero section"
-```
-
-### ✅ Iterating
-
-```
-"The hero is good but:
-- Make the heading smaller
-- Change the button color to blue
-- Add more padding on mobile"
-```
-
-## Common Patterns
-
-### Adding Pages
-
-```
-"Create a new page at /about with:
-- Company story section
-- Team member cards
-- Office locations map"
-```
-
-### Contact Forms
-
-```
-"Add a contact form with name, email, and message fields.
-Save the submissions to my dashboard and email me a
-notification whenever someone submits."
-```
-
-### Databases
-
-```
-"Add a bookings database. Let visitors submit a booking,
-and show my upcoming bookings in a table on a private page."
-```
-
-### Accounts
-
-```
-"Add email/password accounts:
-- A signup page at /signup
-- A login page at /login
-- A members-only dashboard only logged-in users can see
-- A user menu in the header when logged in"
-```
-
-### Responsive Design
-
-```
-"Make this layout:
-- Single column on mobile
-- Two columns on tablet
-- Three columns on desktop"
-```
-
-## Prompting Patterns
-
-### The "Create X with Y" Pattern
-
-```
-"Create [component] with [features/characteristics]"
-
-Example: "Create a testimonial carousel with auto-play,
-dots navigation, and quote cards"
-```
-
-### The "When X, Do Y" Pattern
-
-```
-"When [trigger], [action]"
-
-Example: "When the user scrolls down 100px, make the
-header background solid instead of transparent"
-```
-
-### The "Like X but Y" Pattern
-
-```
-"Make it like [reference] but [changes]"
-
-Example: "Like the existing contact form but with
-additional phone number and company fields"
-```
-
-## Quality Checklist
-
-Before sending a complex prompt, check:
-
-- [ ] Is the goal clear?
-- [ ] Are all requirements specified?
-- [ ] Did I mention any specific styling?
-- [ ] Did I consider mobile/desktop?
-- [ ] Did I reference existing elements if relevant?
-- [ ] Is this small enough to succeed in one go?
-
-<Card title="Debugging Prompts" icon="bug" href="/prompting/debugging">
-  What to do when things don't work as expected
-</Card>
+Say what you see and what you wanted instead, on the page where it happens. If two tries do not give the right result, go back to the version before and describe the result in other words. See [When a request stops or goes wrong](/prompting/debugging).

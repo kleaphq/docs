@@ -1,283 +1,115 @@
 ---
-title: "SEO"
-description: "Optimize your app for search engines"
+title: "Be found on Google"
+description: "What Kleap prepares for Google by itself, and how to show Google that your site is yours."
 ---
 
-Make your Kleap app discoverable in search engines.
+## What Kleap does for Google by itself
 
-Kleap builds **Astro** static sites, which are SEO- and GEO-friendly out of the box: pages are pre-rendered to fast, crawlable HTML, so search engines and AI crawlers see your content immediately. Your job is mostly to give the AI the right titles, meta tags, structured data, and image guidance.
+Once your site is published, Google may read its pages, at your kleap.io address and at your own domain. You have nothing to switch on. Each time you publish, Kleap prepares:
 
-## Basic SEO Setup
+- the list of your pages for search engines, called a sitemap
+- the file `robots.txt`, which tells search engines that they may read your site
+- with your own domain, the right address: Google is told that the site lives there, not at the kleap.io address
 
-### Page Metadata
+Pages such as sign-in, sign-up and the owner's dashboard are kept out of Google on purpose.
 
-Every page should have metadata. Ask AI:
+## Choose the title and the description for Google
 
-<Frame caption="Ask for titles, descriptions, and social metadata in the prompt composer">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap prompt composer in English" />
-</Frame>
+The titles of your pages, their descriptions and the picture shown when somebody shares your link are changed in the chat. **Manage > SEO** does not hold them. Write, for example:
 
-```
-Add SEO metadata to the homepage with:
-- Title: "MyApp - Build Apps Faster"
-- Description: "Create beautiful web apps in minutes with AI"
-- Open Graph tags for social sharing
-```
+- "Set the title of the home page to: Bakery in Lyon, open every morning."
+- "Write a different title and description for each page."
+- "Use this photo as the picture shown when somebody shares my site."
 
-### Implementation
+Then publish your changes. Google decides what it shows, and when it reads your site again.
 
-In Astro, metadata lives in the page's `<head>` as standard tags:
+## Tell Google that your site is yours (Google Search Console)
 
-```astro
----
-const title = 'MyApp - Build Apps Faster';
-const description = 'Create beautiful web apps in minutes with AI';
----
+Google Search Console is Google's free tool for the owners of a site. If your site has its own domain, connect it from Kleap:
 
-<head>
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:image" content="/og-image.png" />
-</head>
-```
+<Steps>
+  <Step title="Open the card">
+    Open your project, then **Manage > Integrations > Google Search Console**.
+  </Step>
+  <Step title="Sign in">
+    Click **Sign in with Google** and accept the access that Google asks for.
+  </Step>
+  <Step title="Prove that the domain is yours">
+    If the card asks you to verify your domain, click **Verify with a DNS record**. The card shows one line of type TXT. Add this line where you bought the domain. For a domain bought on Kleap, open [kleap.co/domains](https://kleap.co/domains), click the domain, then **DNS & nameservers**.
+  </Step>
+  <Step title="Finish">
+    Come back to the card and click **I've added it**. If Google does not find the line, wait up to an hour and click again.
+  </Step>
+</Steps>
 
-## Essential SEO Elements
+If the card says **Connect a custom domain first**, your site only has its kleap.io address. Use the HTML file, just below.
 
-### Title Tags
+## Verify your site with an HTML file, or on Bing
 
-- **Unique per page** - Each page needs its own title
-- **Under 60 characters** - Longer gets truncated
-- **Include keywords** - What users search for
-- **Brand at end** - "Page Name | MyApp"
+**Manage > SEO** proves to Google or to Bing that a site is yours. It also works with a kleap.io address. The site must be published first.
 
-```
-"Update page titles to be SEO-friendly:
-- Home: 'AI App Builder | MyApp'
-- Pricing: 'Simple Pricing Plans | MyApp'
-- About: 'About Us | MyApp'"
-```
+<Tabs>
+  <Tab title="Google">
+    1. In [Google Search Console](https://search.google.com/search-console), add a property. Choose **URL prefix**, not **Domain**, and paste the full address of your site.
+    2. Choose the method **HTML file**. Copy only the name of the file, such as `google1234567890abcdef.html`.
+    3. In Kleap, open **Manage > SEO** and paste the name in **Verification File or Code**.
+    4. Click **Save & Republish** and wait until the site is online again.
+    5. In Google Search Console, click **Verify**.
+  </Tab>
+  <Tab title="Bing">
+    1. In [Bing Webmaster Tools](https://www.bing.com/webmasters), add your site and choose the option **XML File**.
+    2. Copy the code. In Kleap, open **Manage > SEO** and paste it in **Verification Code**.
+    3. Click **Save & Republish** and wait until the site is online again.
+    4. In Bing Webmaster Tools, click **Verify**.
+  </Tab>
+</Tabs>
 
-### Meta Descriptions
+**Save & Republish** also puts online the other changes you made since the last time you published.
 
-- **Under 160 characters** - Keep it concise
-- **Include call-to-action** - Why click?
-- **Unique per page** - No duplicates
+## Give Google the list of your pages (sitemap)
 
-### Headings
+The sitemap of your site is at `https://yoursite.com/sitemap-index.xml`, with your own address. Kleap makes it again each time you publish. You do not have to create one.
 
-Proper heading structure matters:
+To give it to Google, open [Google Search Console](https://search.google.com/search-console), then **Sitemaps**. Paste the full address and click **Submit**.
 
-```
-H1 - Main page title (one per page)
-  H2 - Major sections
-    H3 - Subsections
-```
+With a kleap.io address, use `sitemap-index.xml`. The shorter `sitemap.xml` does not answer there.
 
-```
-"Fix the heading structure on the homepage.
-There should be only one H1, and sections should use H2."
-```
+## See how people find your site on Google
 
-## Technical SEO
+To see your results on Google without leaving Kleap, open **Manage > Integrations > Google Search Console** once your domain is verified. For the last 28 days, the card shows how many people came from Google, how many times your site was shown, and what they searched. After you verify a site, Google needs a few days before it has numbers.
 
-### Sitemap
+To see all your visitors, not only those from Google, read [Visitors and analytics](/features/analytics).
 
-Generate a sitemap for search engines:
+## My site does not appear on Google
 
-```
-"Add a sitemap.xml that includes all public pages"
-```
+<Steps>
+  <Step title="Check that everybody can open the site">
+    A draft, or a site behind a password, does not appear on Google. See [Publish your site](/features/publishing).
+  </Step>
+  <Step title="Check whether Google already knows it">
+    Search `site:yoursite.com` on Google, with your own address. If you see your pages, your site is on Google, but other sites come before it for the words you tried.
+  </Step>
+  <Step title="Ask Google to visit it">
+    In Google Search Console, paste the address of the page in the search bar at the top, then click **Request indexing**.
+  </Step>
+</Steps>
 
-Astro generates the sitemap for you via its official sitemap integration — you just set your site URL. The AI wires this up so a `sitemap-index.xml` is produced at build time covering every page:
+Google says that a new site usually takes from a day or two to a few weeks to appear. Kleap cannot choose the date, or your place in the results.
 
-```js
-// astro.config.mjs
-import sitemap from '@astrojs/sitemap';
+## Let ChatGPT and other AI mention your site
 
-export default {
-  site: 'https://myapp.com',
-  integrations: [sitemap()],
-};
-```
+By default, a Kleap site lets ChatGPT, Perplexity and Claude read its pages when they answer somebody's question. Sites made since 24 June 2026 also ask the robots that collect pages to train AI models to stay away.
 
-### Robots.txt
+To change this, write in the chat, for example: "Do not let AI answer engines read my site." Then publish your changes.
 
-Control what search engines can crawl:
+## Help more people find your site
 
-```
-"Add a robots.txt that allows all crawlers but blocks /admin"
-```
+Google reads the text of your pages. In the chat, you can ask for:
 
-Astro serves static files from `public/`, so a `robots.txt` there is picked up automatically:
+- one page for each service or product: "Create a page for each of our three services."
+- the words your customers use: "On the home page, say that we are a plumber in Geneva."
+- the same site in another language: "Add an English version of every page."
 
-```
-# public/robots.txt
-User-agent: *
-Allow: /
-Disallow: /admin/
+If you have a shop or receive customers, also create a free [Google Business Profile](https://business.google.com/create), with the same name, address and phone number as on your site.
 
-Sitemap: https://myapp.com/sitemap-index.xml
-```
-
-### Canonical URLs
-
-Prevent duplicate content issues with a canonical `<link>` in the page `<head>`:
-
-```html
-<link rel="canonical" href="https://myapp.com/page" />
-```
-
-## Performance for SEO
-
-Google considers page speed. Optimize:
-
-### Image Optimization
-
-```
-"Optimize all images: correct sizes, lazy loading, and
-descriptive alt text — use Astro's <Image /> where possible"
-```
-
-### Core Web Vitals
-
-Target these metrics:
-
-| Metric | Target | What It Measures |
-|--------|--------|-----------------|
-| **LCP** | < 2.5s | Loading speed |
-| **INP** | < 200ms | Interactivity (responsiveness) |
-| **CLS** | < 0.1 | Visual stability |
-
-```
-"Optimize the page for Core Web Vitals.
-Add loading skeletons and optimize images."
-```
-
-## Content SEO
-
-### Semantic HTML
-
-```
-"Use semantic HTML elements:
-- nav for navigation
-- main for main content
-- article for blog posts
-- section for content sections
-- footer for footer"
-```
-
-### Alt Text for Images
-
-```
-"Add descriptive alt text to all images for accessibility and SEO"
-```
-
-Good alt text:
-```html
-<!-- Bad -->
-<img alt="image1" />
-
-<!-- Good -->
-<img alt="Dashboard showing user analytics with charts" />
-```
-
-### Internal Linking
-
-Link between your pages:
-
-```
-"Add internal links from the homepage to feature pages
-and from blog posts to related content"
-```
-
-## Social Sharing
-
-### Open Graph
-
-For Facebook, LinkedIn — add Open Graph meta tags to the page `<head>`:
-
-```html
-<meta property="og:title" content="Page Title" />
-<meta property="og:description" content="Page description" />
-<meta property="og:image" content="/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-```
-
-### Twitter Cards
-
-For Twitter/X — add Twitter Card meta tags to the page `<head>`:
-
-```html
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Page Title" />
-<meta name="twitter:description" content="Page description" />
-<meta name="twitter:image" content="/twitter-image.png" />
-```
-
-### Creating OG Images
-
-```
-"Create an Open Graph image template for the homepage
-that shows the app name and tagline"
-```
-
-## Structured Data
-
-Help search engines understand your content:
-
-### Organization
-
-```
-"Add Organization structured data with our company name,
-logo, and social profiles"
-```
-
-### FAQ
-
-```
-"Add FAQ structured data to the FAQ page so it can
-appear in Google's rich results"
-```
-
-### Product
-
-```
-"Add Product structured data to product pages with
-name, price, and availability"
-```
-
-## SEO Checklist
-
-Before launching:
-
-- [ ] Unique title tags per page
-- [ ] Meta descriptions on all pages
-- [ ] Proper heading hierarchy (one H1)
-- [ ] Alt text on all images
-- [ ] Sitemap.xml generated
-- [ ] Robots.txt configured
-- [ ] Canonical URLs set
-- [ ] Open Graph tags added
-- [ ] Mobile-friendly design
-- [ ] Fast page load speed
-- [ ] HTTPS enabled (automatic with Kleap)
-- [ ] Internal linking in place
-
-## Monitoring SEO
-
-After launching:
-
-1. **Google Search Console** - Monitor indexing and performance
-2. **Kleap Analytics** - Track Core Web Vitals
-3. **Google PageSpeed Insights** - Check performance
-
-```
-"Add Google Search Console verification meta tag"
-```
-
-<Card title="Analytics" icon="chart-line" href="/features/analytics">
-  Track your app's performance
-</Card>
+To have blog articles written for your site, the card **RobotSpeed** in **Manage > Integrations** connects a separate service, with its own account.

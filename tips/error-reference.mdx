@@ -1,301 +1,233 @@
 ---
-title: "Error Reference"
-description: "Common error messages and how to fix them"
+title: "Messages on the screen"
+description: "The messages you can read in Kleap, what each one means and what to do."
 ---
 
-A guide to common error messages and their solutions.
-
-## Build Errors
-
-### Module not found
-
-```
-Error: Cannot find module '@/components/Button'
-```
-
-**Cause**: The imported file doesn't exist or path is wrong.
-
-**Fix**:
-```
-The import '@/components/Button' can't be found.
-Can you check if the file exists and fix the import path?
-```
-
----
-
-### Unexpected token
-
-```
-SyntaxError: Unexpected token '<'
-```
-
-**Cause**: JavaScript syntax error, often in JSX.
-
-**Fix**:
-```
-Getting a syntax error "Unexpected token".
-Can you find and fix the syntax issue?
-```
-
----
-
-### Type error
-
-```
-Type 'string' is not assignable to type 'number'
-```
-
-**Cause**: TypeScript type mismatch.
-
-**Fix**:
-```
-Getting this type error: [full error message]
-Can you fix the type issue?
-```
-
----
-
-### Export not found
-
-```
-Attempted import error: 'Button' is not exported from './components'
-```
-
-**Cause**: Component exists but isn't exported.
-
-**Fix**:
-```
-The 'Button' component isn't exported properly.
-Can you add the export to the component file?
-```
-
-## Runtime Errors
-
-### Cannot read properties of undefined
-
-```
-TypeError: Cannot read properties of undefined (reading 'map')
-```
-
-**Cause**: Trying to use a method on undefined/null value.
-
-**Fix**:
-```
-Getting "Cannot read properties of undefined" when mapping over data.
-Can you add a check for undefined and handle the empty state?
-```
-
----
-
-### X is not a function
-
-```
-TypeError: response.json is not a function
-```
-
-**Cause**: Variable isn't what you expect.
-
-**Fix**:
-```
-Getting "[x] is not a function" error.
-Can you check the variable type and fix the function call?
-```
-
----
-
-### Network error
-
-```
-TypeError: Failed to fetch
-```
-
-**Cause**: API request failed (network, CORS, or server error).
-
-**Fix**:
-```
-API fetch is failing with a network error.
-Can you check the API endpoint and error handling?
-```
-
-## React Island Errors
-
-These happen inside interactive React components (islands) on your Astro site.
-
-### Hydration mismatch
-
-```
-Hydration failed because the initial UI does not match what was rendered on the server
-```
-
-**Cause**: The static HTML and the hydrated island render different content.
-
-**Fix**:
-```
-Getting a hydration mismatch error.
-Can you fix the component to render the same on server and client?
-```
-
-Common causes:
-- Using `Date.now()` or `Math.random()` directly
-- Accessing `window` or `localStorage` without checks
-- Conditional rendering based on browser-only values
-
----
-
-### Invalid hook call
-
-```
-Invalid hook call. Hooks can only be called inside of the body of a function component
-```
-
-**Cause**: Hook used incorrectly.
-
-**Fix**:
-```
-Getting "Invalid hook call" error.
-Can you check that hooks are only used in function components and not inside conditions or loops?
-```
-
----
-
-### Too many re-renders
-
-```
-Error: Too many re-renders. React limits the number of renders
-```
-
-**Cause**: Component is in infinite render loop.
-
-**Fix**:
-```
-Getting "Too many re-renders" error.
-Can you find and fix the infinite loop in the component?
-```
-
-Usually caused by:
-- Calling `setState` directly in render
-- Missing dependency array in `useEffect`
-- State update triggering another state update
-
-## Database Errors
-
-### Permission denied on a row
-
-```
-This action isn't allowed for the current user on table "posts"
-```
-
-**Cause**: Data is scoped per user, and this operation isn't permitted for the signed-in user.
-
-**Fix**:
-```
-Getting a permission error when [inserting/updating/deleting] data.
-Can you check that the data rules let the right users read and write this table?
-```
-
----
-
-### Foreign key violation
-
-```
-insert or update on table "posts" violates foreign key constraint
-```
-
-**Cause**: Referenced record doesn't exist.
-
-**Fix**:
-```
-Getting foreign key violation error.
-The referenced [table] record doesn't exist.
-Can you fix the query or create the referenced record first?
-```
-
----
-
-### Duplicate key
-
-```
-duplicate key value violates unique constraint
-```
-
-**Cause**: Trying to insert duplicate value in unique column.
-
-**Fix**:
-```
-Getting duplicate key error.
-Can you add a check for existing records or use upsert?
-```
-
-## Authentication Errors
-
-### Session not found
-
-```
-Auth session missing — no signed-in user
-```
-
-**Cause**: User not logged in or session expired.
-
-**Fix**:
-```
-Getting "session missing" error.
-Can you add authentication check and redirect to login if not authenticated?
-```
-
----
-
-### Invalid login credentials
-
-```
-Invalid login credentials
-```
-
-**Cause**: Wrong email or password.
-
-**Fix**: This is expected for wrong credentials. Ensure your error handling shows a user-friendly message.
-
-## Environment Variable Errors
-
-### Missing environment variable
-
-```
-Error: Missing environment variable: PUBLIC_API_URL
-```
-
-**Cause**: Required variable not set. (In Astro, browser-exposed variables are
-prefixed with `PUBLIC_`.)
-
-**Fix**:
-1. Go to Manage > Environment variables
-2. Add the missing variable
-3. Redeploy if in production
-
-<Frame caption="Environment variables is one of the sections of Manage">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Project settings navigation in English showing Environment Variables" />
-</Frame>
-
-## Quick Reference Table
-
-| Error Contains | Likely Cause | Quick Fix |
-|----------------|--------------|-----------|
-| `Cannot find module` | Wrong import | Check file path |
-| `undefined` | Missing data | Add null check |
-| `not a function` | Wrong variable type | Check variable |
-| `Hydration` | Server/client mismatch | Fix SSR |
-| `Invalid hook` | Hook misuse | Check hook rules |
-| `Too many re-renders` | Infinite loop | Fix useEffect/setState |
-| `not allowed` | Per-user data rule | Check table access rules |
-| `Failed to fetch` | Network/API issue | Check endpoint |
-| `PUBLIC_` | Env var missing | Add to settings |
-
-## Getting More Help
-
-If an error isn't listed here:
-
-1. **Copy the full error message**
-2. **Paste it to Kleap AI** with context about what you were doing
-3. **Check browser console** for additional details
-
-<Card title="Troubleshooting Guide" icon="wrench" href="/tips/troubleshooting">
-  Step-by-step solutions to common problems
-</Card>
+Look for the words you read on your screen. Each line says what the message means, then what to do. If there is no message, open [Troubleshooting](/tips/troubleshooting).
+
+## An answer stops in the chat
+
+These messages appear in the chat of a project when an answer of Kleap stops before the end. What was saved before that stays in your project.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Can't reach Kleap. Check your connection, then try again." | Your browser cannot reach Kleap. Check your internet connection, then send your message again. |
+| "Something went wrong on our side. Try again, it usually works the second time." | Kleap had a problem. Send your message again. |
+| "Starting again…" | Kleap starts the answer again by itself. Wait. |
+| "This is taking longer than it should" | The answer did not arrive. Your message is safe: click **Retry**. |
+| "We got cut off on our side. Nothing is lost." | The answer was cut in the middle. Click **Continue**. |
+| "This stopped before anything was saved. Send your message again." | Nothing changed on your site. Send the same message again. |
+| "Your last request stopped partway" | You are back in a project whose last request is not finished. Click **Continue**. |
+| "A question is waiting for your answer" | Kleap asked you something before going on. Click the card, then answer. |
+| "Message not sent" | Kleap did not take your message. The line under it says why: too many messages at once (wait a moment), your session has expired (sign in again), or your usage is used up. |
+
+## Kleap pauses a request or does not finish it
+
+These sentences come at the end of an answer in the chat. What Kleap did before is saved.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "I paused this request before finishing because it was using an unusually large share of your usage." | Kleap stopped to protect your usage. Answer "continue" and it finishes. Do not send the whole request again: it would start from the beginning. |
+| "I paused this request before finishing because it used up the rest of your usage." | You have no usage left. Get more usage, then answer "continue". |
+| "…but this isn't finished yet. Still to do: …" | A part of your request is missing. Kleap can go on by itself, so wait a moment. If nothing moves, answer "continue". |
+| "1 change could not be applied." | Kleap could not make one of the changes. Look at the preview, then ask again for what is missing. |
+| "Heads up: 80% of your usage has been used." | Nothing is blocked. This is the part of your usage you have already used. |
+| "…so I'm running this one on Auto." | The AI model you chose needs more usage than you have left, so Kleap answered with another one. Your choice comes back when you have more usage. |
+
+## Your usage is used up
+
+When your usage is used up, your message stays in the box of the chat and your published sites stay online. What you can do is explained in [Plans and usage](/introduction/plans-and-credits).
+
+| What you read | What it means |
+| --- | --- |
+| "You've reached your usage limit" | Your usage is finished for now. |
+| "Your free usage refills in …" | On the Free plan, usage comes back by itself after this time. |
+| "This month's free usage is used up. It comes back on …" | The free usage of this month is finished. It starts again on that date. |
+| "You've used this period's free generations. The next one arrives on …" | You can ask for the next piece of work on that date, or take a paid plan. |
+| "Free usage is shared between accounts created from the same device or network, and that allowance is used up." | Another free account was created on the same device or the same internet connection. Both share the same free usage. |
+| "The project owner has reached their usage limit" | You work in somebody else's project. Only its owner can add usage. |
+
+## The preview does not load
+
+The preview is the picture of your site inside the project. When it does not load, your work is saved and your public site does not change. Some of these words are under **Technical details**.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "We can't show the preview right now." | Click **Try again**, or wait 30 seconds and refresh the page. |
+| "This project isn't yours, or it no longer exists." | Sign in with the account that owns the project. A deleted project cannot be brought back. |
+| "The preview couldn't be generated because of a problem on our side." | Wait a moment, then try again. |
+| "The preview couldn't be built — I'm fixing the error." | Kleap is repairing it. Wait. |
+| "The preview couldn't be built. Try again, or ask me to fix it." | Type in the chat: "The preview does not load. Find the error and fix it." |
+| "This site is taking too long to build for the live preview." | Some pages are too heavy. Type in the chat: "Make the heaviest pages lighter and remove what no page uses." |
+| "This site is too large for the live preview." | Publish the site to see it online. |
+| "Your project exceeds the 16 MB build limit." | The texts and code of the project are too big. Type in the chat: "Remove the files that no page uses." |
+| "Images stored inside your project's code are too large to build." | Send these pictures again in the chat, and ask Kleap to use them in place of the old ones. |
+| "This site can't be started — its build never finishes." | Something in the site never ends. You see the last version that worked. Type in the chat: "The site no longer starts. Find what never ends and fix it." |
+
+## You can't sign in to your own site in the preview
+
+The sign-in of a site you made with Kleap works on its public address, not in the preview.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Publish your site to sign in." | Your site is not online yet. Click **Publish**, then sign in on the public address. |
+| "Sign in on your published site, outside this preview." | Click **Open in a new tab**. |
+
+## A link to a draft does not open
+
+These messages appear when somebody sent you the link to a site that is still a draft.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "This preview isn't available." | The project is **Personal**. Its owner can choose **Public** in **Manage > Project settings**, under "Who can see it", or publish the site. |
+| "This link has moved. Ask the person who shared it for the new address." | The address is an old one. Ask for a new link. |
+
+## A change by hand is not saved
+
+These messages appear after you change a text or a picture yourself with **Edit**.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "This one is changed by asking Kleap: say what you want." | This element cannot be changed by hand. Click **Change with Kleap** and describe the change. |
+| "This text couldn't be saved." | Refresh the page and try again. If it fails again, ask for the change in the chat. |
+| "This image couldn't be replaced." | Try again, or send the picture in the chat and say where it goes. |
+| "Couldn't undo: the page changed since." | The page has changed after your edit, so **Undo** no longer works. Use [Version history](/features/version-history). |
+| "Couldn't undo. Check your connection, then try again." | Check your internet connection, then click **Undo** again. |
+
+## A file or a picture is refused
+
+These messages appear when you add a file or a picture to a message or to your site. The name of the file comes first.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "… can't be read by the AI." | Kleap does not read this format. Save the document as a PDF, or the picture as a JPG or PNG. |
+| "… is too large (25 MB max)." | The document is too big. Compress it or cut it into parts. |
+| "… is too large. The limit is 10 MB" | The picture is too big. Make it smaller, or save it as a JPEG. |
+| "… isn't an image, or we couldn't convert it." | Send another file: JPEG, PNG, WebP, SVG or an iPhone photo. |
+| "… couldn't be converted right now: too many images at once." | Wait a moment, then send this picture again. |
+| "… didn't upload." | Check your internet connection and try again. |
+| "Your files (…) couldn't be kept while you signed in." | Your message is back in the box, without the files. Attach them again, then send. |
+
+## A video is refused
+
+These messages appear when you add your own video file to a site. A YouTube or Vimeo link has none of these limits.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Video uploads are on paid plans" | The Free plan does not take your own video files. Use a link, or take a paid plan. |
+| "That video is too large for your plan" | Send a smaller file, use a link, or take a bigger plan. |
+| "You've reached your hosted-video limit" | Your plan holds no more videos. Use a link, or take a bigger plan. |
+| "Your video storage is full" | Your videos fill all the space of your plan. Use a link, or take a bigger plan. |
+| "Video still uploading" | Wait for the end, then send your message. |
+
+## The Publish button or the Publish panel shows a message
+
+**Publish** is at the top right of an open project. It opens a small panel that tells you where your site is.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Your site will be publishable once its first version is ready" | The first version is not finished. Wait for the end of the answer in the chat. |
+| "Wait until Kleap finishes what it's doing" | Kleap is still working in the chat. Wait. |
+| "Not published" | Nobody can see your site yet. Click **Publish**. |
+| "Unpublished changes" | Your latest changes are not online. Click **Publish changes**, then **Deploy live**. |
+| "Published" | Your site is online and up to date. |
+| "Publish failed" | Your last try did not work. What was online has not changed. Click **Retry**. |
+
+## The window "Publish site" shows a message
+
+The window "Publish site" opens after **Publish** or **Publish changes**. It checks the site, then you click **Deploy live**.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "This is taking longer than usual." | The checks are slow. You can publish after 2 minutes, even if they are not finished. |
+| "Ready to publish" | Nothing blocks your site. The improvements in the list are optional. |
+| "Checks incomplete" | Some checks did not finish. You can publish. |
+| "Fix the blocking errors before publishing." | Click **Fix with AI**, wait for the end of the answer, then publish. This uses some of your usage. |
+| "It isn't finished yet. Let Kleap pick up where it stopped." | Click **Resume generation** and wait for the end. |
+| "Publishing failed" | Click **Retry**. If it fails again, click **Fix with AI**. |
+| "Kleap was updated while your site was publishing. Please publish again." | Publish again. |
+| "1 page is showing an error" | Your site is online, but this page does not open for your visitors. Click **Fix with AI**, then publish again. |
+
+## A domain is not connected
+
+These messages are in **Manage > Domains** of an open project. More in [Custom domains](/features/custom-domains).
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Custom domains are available on paid plans." | Your own domain needs a paid plan. |
+| "Please publish this app first before connecting a custom domain." | Publish the site, then connect the domain. |
+| "This domain needs one change at your registrar" | Go to the company where you bought the domain. Delete the line under "Record to delete:", or correct the line under "Record to change:". |
+| "Checking DNS configuration..." | Kleap is looking at your domain. A change can take up to 48 hours. |
+| "DNS is configured correctly! Your domain is verified and live." | Your domain works. |
+| "This domain is registered in your account but connected to a different app." | You bought this domain on Kleap, and it is not on this project. Click **Connect** next to its name, or see [Domains bought on Kleap](/features/domains-bought-on-kleap). |
+| "This domain is already registered to another app" | Another Kleap project uses this domain. Open that project, then **Manage > Domains**, and remove it there. Then connect it here. |
+| "We could not load your domains just now." | The problem is on our side. Your domains are not lost. Click **Try again**. |
+
+## A domain bought on Kleap needs something from you
+
+These messages are on [kleap.co/domains](https://kleap.co/domains) and in **Manage > Domains**. More in [Domains bought on Kleap](/features/domains-bought-on-kleap).
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Confirm your email to keep … online" | Click the link in the e-mail you received. To get it again, click **Resend confirmation email**. |
+| "… is suspended — email verification required" | You did not confirm your e-mail address in time. Click **Resend verification email**, then the link in the e-mail. |
+| "Check your postal address to activate this domain" | Your address was refused. Click **Fix my address**. |
+| "Add your postal address to activate this domain" | Your address is missing. Fill it in, then click **Register my domain**. |
+| "Registration needs attention" | The last step of the registration did not finish. Click **Retry safely**. |
+
+## You can't sign in to Kleap
+
+These messages are on [kleap.co/signin](https://kleap.co/signin). There is no password on Kleap: you sign in with Google or with a 6-digit code.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "This code is incorrect or has expired." | Type the code of the latest e-mail, or click **Resend code**. |
+| "Too many attempts. Wait a moment, then request a new code." | Wait a few minutes, then ask for a new code. |
+| "Code not sent." | Check your internet connection, or use **Continue with Google**. |
+| "Use a permanent email address — disposable emails aren't allowed." | Temporary addresses are refused. Use your real address. |
+| "Your sign-in link expired." | Type your e-mail address to get a new code. |
+| "Google sign-in didn't finish." | Click **Continue with Google** again, or use your e-mail address. |
+| "Google sign-in didn't go through, so you're not signed in yet." | Use your e-mail address and the code. |
+
+## A payment failed, or our e-mails do not reach you
+
+These messages appear at the top of Kleap when your account needs something.
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Your last payment failed" | Your bank refused the payment of your plan. Click **Update payment method** or **Pay now**. |
+| "We can't reach you by email" | Our e-mails to you come back. Click **Update email**, type a working address, then **Send confirmation link**. |
+
+## Stripe asks for something before card payments work
+
+These messages are in **Manage > Integrations** > **Stripe** of an open project. They concern the card payments of your own site. More in [Stripe](/integrations/stripe).
+
+| What you read | What it means, and what to do |
+| --- | --- |
+| "Connected — your site can take payments" | Everything is ready. Publish the site, then test on its public address. |
+| "Setup to finish" | Stripe still needs information or documents from you. Click **Finish setup**. |
+| "You closed Stripe before finishing." | Click **Enable payments** to start again. |
+| "The Stripe connection took too long and timed out." | Click **Enable payments** again. Your Stripe account is kept. |
+| "Stripe is reviewing this account." | There is nothing to do. Wait for Stripe. |
+| "Stripe has flagged this account for review and payments are paused." | Only Stripe can change this. Click **Contact Stripe support**. |
+| "Stripe rejected this account, so it cannot take payments." | Only Stripe can change this. Click **Contact Stripe support**. |
+
+## Your site is suspended
+
+"Site suspended" means that Kleap has taken the site offline. "Publishing blocked" means that you cannot publish it for now. The red banner in the project gives the reason, and your files are kept. If you think it is a mistake, click **Contest**. More in [A site is suspended or publishing is blocked](/features/suspended-site).
+
+## Your visitors read a message instead of your site
+
+These messages appear on your public site.
+
+| What your visitors read | What it means, and what to do |
+| --- | --- |
+| "This site is paused" | The site is on your own domain, and your plan has ended or a payment failed. Take a plan or pay again: the domain comes back by itself. |
+| "Site temporarily unavailable" | The site is being updated. The page loads again by itself. If it stays, publish the site again. |
+| "Domain not configured" | The domain reaches Kleap but is connected to no site. Connect it in **Manage > Domains**. |
+| "This site is private" | You have put a password on the site. Give it to your visitors, or [remove it](/features/share-and-password). |
+| "Traffic limit reached" | The site had more visits today than its plan allows. It opens again the next day. A bigger plan allows more. |
+
+## A message that is not on this page
+
+Write to hello@kleap.co with the exact words you read, or a screenshot, the address of the project, what you were doing, and the time.

@@ -1,267 +1,51 @@
 ---
-title: "Email Integration"
-description: "Send emails from your app"
+title: "E-mails from your site"
+description: "Receive an e-mail for each form message, send a confirmation to the person who wrote, and send other e-mails from your own domain."
 ---
 
-Kleap builds **Astro static sites**, so there are two very different email needs, and they work in very different ways:
+## Receive an e-mail when somebody fills in your form
 
-- **Form notifications** — built in. When someone submits a KleapForm, you (and optionally the respondent) get emailed automatically. No external service, no setup.
-- **Custom / transactional email** — sending your own emails (welcome, password reset, order confirmation, newsletters). A static site has no server to send these, so it requires an external email provider called from a backend or serverless function. This is an advanced setup, not a one-click toggle.
+You receive an e-mail for each message sent through a form on your site. It is on by default, on every plan, and goes to the address of your Kleap account. To add other addresses, or to stop these e-mails, open your project and go to **Manage > Data > Integrations**. The steps are on [Forms and messages](/features/forms-data).
 
-## Form Notifications (Built In)
+Kleap sends at most 30 of these e-mails a day for one site. Every message is also kept in **Manage > Data**: look there first when an e-mail does not arrive, then in your spam folder.
 
-The simplest way to "get an email when something happens" is a **KleapForm**. Every form submission is:
-
-- Stored in your dashboard (Forms → responses)
-- Emailed to the site owner automatically
-
-On the **Pro** plan you also get:
-
-- **Respondent auto-reply** — automatically send a confirmation email back to the person who submitted the form
-- **Webhooks** — POST each submission to any external URL (Zapier, Make, your own endpoint) to trigger further automation
-
-Just ask the AI:
-
-<Frame caption="Describe the notification behavior in the Kleap prompt composer">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap prompt composer in English" />
+<Frame caption="The messages of your forms are in Manage > Data">
+  <img src="/images/tutorials/data-management.webp" alt="The Data screen of a Kleap project, where form messages are kept" />
 </Frame>
 
-```
-"Add a contact form that emails me when someone submits"
-```
+## Send a confirmation to the person who wrote to you
 
-This covers most "email on submission" use cases — contact forms, lead capture, booking requests — with zero configuration.
+On any paid plan, Kleap can answer each person who fills in your form with a text you write once. In **Manage > Data > Integrations**, tick **Send confirmation to respondents**, fill in **Email Subject** and **Email Body**, then click **Save settings**. If the person replies, the reply comes to your account's address.
 
-<Frame caption="Review collected form data from Manage > Data">
-  <img src="/images/tutorials/data-management.webp" alt="Kleap Data Management settings in English" />
-</Frame>
+Your form must ask for an e-mail address. To test it, use another address than the one of your Kleap account: a message sent with your own address gets no confirmation.
 
-## Custom / Transactional Email (Advanced)
+On the Free plan you can tick this option, but **Save settings** then keeps nothing and shows no message. Untick it and save again.
 
-If you need to send your own emails — welcome emails, password resets, order confirmations, newsletters — you need an external email provider. Because a Kleap site is **static** (no server runtime), the email-sending code has to run on a backend or serverless function you host separately, and your site calls it.
+## Send order, booking or welcome e-mails from your site
 
-Be realistic: this is a developer task, not a setting inside Kleap.
+To send other e-mails from your site, connect Resend, an e-mail service. You need an account there and [your own domain](/features/custom-domains), because the e-mails come from an address on it.
 
-### Email Services
+<Steps>
+  <Step title="Ask for the e-mail">
+    Write in your project's chat, for example: "Send an e-mail to the customer after each booking."
+  </Step>
+  <Step title="Connect Resend">
+    Use the card in the chat, or **Manage > Integrations > Resend**. You sign in to Resend: there is no key to copy.
+  </Step>
+  <Step title="Set up your domain">
+    Type your domain and click **Set up e-mails**. Add the lines Kleap shows at the company that manages your domain, then click **Check again**.
+  </Step>
+  <Step title="Publish and test">
+    [Publish your site](/features/publishing), then click **Send me a test e-mail**. It is sent only to you.
+  </Step>
+</Steps>
 
-You'll use an external email service to do the actual sending. When choosing one, compare on:
+If the card shows **Reconnect Resend**, click it and sign in again.
 
-| Consideration | What to look for |
-|---------------|------------------|
-| **Developer experience** | A simple API and clear docs |
-| **Deliverability** | A strong transactional-email reputation |
-| **Volume & pricing** | A free tier and rates that fit your send volume |
-| **Domain setup** | Support for SPF, DKIM, and DMARC verification |
+## Get a mailbox with your domain name
 
-### How It Works
+Kleap does not sell mailboxes, and buying a domain on Kleap does not create one. Take a mailbox from an e-mail provider: it gives you lines named MX to add to your domain. Add them at the company where you bought the domain. For a domain bought on Kleap, add them in [your domains](https://kleap.co/domains), under **DNS & nameservers**.
 
-1. Sign up with an external email service and get an API key.
-2. Deploy a small serverless function (Cloudflare Worker, Vercel/Netlify function, etc.) that calls the provider's API. Your API key stays on the server — never ship it in the static site, where it would be publicly visible.
-3. Call that function from your site (for example, from a form handler).
+## Receive e-mails sent to your kleap.io address
 
-### Example Serverless Function
-
-```typescript
-// A serverless function you host separately (e.g. Cloudflare Worker /
-// Vercel / Netlify function) — NOT part of the static Astro site.
-// It calls your chosen email service's HTTP API. The API key stays
-// here on the server, never in the static site.
-export async function POST(request: Request) {
-  const { to, subject, html } = await request.json();
-
-  const res = await fetch('https://api.your-email-service.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.EMAIL_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ from: 'hello@yourdomain.com', to, subject, html }),
-  });
-
-  if (!res.ok) {
-    return Response.json({ error: await res.text() }, { status: 500 });
-  }
-
-  return Response.json(await res.json());
-}
-```
-
-### Verify Your Domain
-
-For custom from addresses (`hello@yourdomain.com`), verify your domain with the provider and set up SPF, DKIM, and DMARC records. This is what keeps your email out of the spam folder.
-
-## Common Email Types
-
-Example prompts once you have an email backend wired up:
-
-### Welcome Email
-
-```
-"Send a welcome email when a user signs up with their name
-and a link to get started"
-```
-
-### Password Reset
-
-```
-"Add forgot password functionality that sends a reset link via email"
-```
-
-### Order Confirmation
-
-```
-"Send an order confirmation email with order details when a
-purchase is completed"
-```
-
-### Newsletter
-
-```
-"Add newsletter signup that stores emails in Kleap Database
-and can send bulk emails"
-```
-
-## Email Templates
-
-### HTML Email
-
-```typescript
-const emailHtml = `
-  <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-    <h1 style="color: #333;">Welcome, ${name}!</h1>
-    <p>Thanks for signing up. Here's how to get started:</p>
-    <a href="${appUrl}/dashboard"
-       style="background: #0070f3; color: white; padding: 12px 24px;
-              text-decoration: none; border-radius: 6px;">
-      Go to Dashboard
-    </a>
-  </div>
-`;
-```
-
-### React Email Templates
-
-For complex emails, use React Email:
-
-```
-"Install @react-email/components and create a reusable
-welcome email template"
-```
-
-```typescript
-import { Html, Button, Text } from '@react-email/components';
-
-export function WelcomeEmail({ name, dashboardUrl }) {
-  return (
-    <Html>
-      <Text>Welcome, {name}!</Text>
-      <Button href={dashboardUrl}>Go to Dashboard</Button>
-    </Html>
-  );
-}
-```
-
-## Email Best Practices
-
-### Avoid Spam Filters
-
-<CardGroup cols={2}>
-  <Card title="Use verified domain" icon="check">
-    Set up SPF, DKIM, and DMARC
-  </Card>
-  <Card title="Clear from address" icon="envelope">
-    Use recognizable sender name
-  </Card>
-  <Card title="Meaningful subject" icon="heading">
-    Avoid spam trigger words
-  </Card>
-  <Card title="Include unsubscribe" icon="link">
-    Required for marketing emails
-  </Card>
-</CardGroup>
-
-### Rate Limiting
-
-Don't send too many emails too fast:
-
-```typescript
-// Simple rate limiting
-const lastSent = await getLastEmailTime(userId);
-if (Date.now() - lastSent < 60000) {
-  throw new Error('Please wait before sending another email');
-}
-```
-
-### Error Handling
-
-```typescript
-try {
-  await sendEmail({ to, subject, html });
-} catch (error) {
-  console.error('Email failed:', error);
-  // Log to database for retry
-  await logFailedEmail({ to, subject, error });
-}
-```
-
-## Email with Queues
-
-For high-volume or reliable email, queue messages instead of sending them inline.
-
-### Queue Emails in Database
-
-Store pending emails in **Kleap Database**:
-
-```sql
-CREATE TABLE email_queue (
-  id uuid PRIMARY KEY,
-  to_email text,
-  subject text,
-  html text,
-  status text DEFAULT 'pending',
-  created_at timestamptz DEFAULT now()
-);
-```
-
-Then process the queue from your serverless backend on a schedule (a cron job or scheduled function), sending each pending row and marking it sent.
-
-## Testing Emails
-
-### Development
-
-Use your email service's test or sandbox mode, or a dedicated email-testing
-tool that captures messages instead of delivering them (many provide a fake
-SMTP inbox for local testing).
-
-### Check Rendering
-
-Preview how your email looks across different email clients with an
-email-rendering tool before sending to real recipients.
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Emails not sending">
-    - Check API key is correct
-    - Verify it's set on your serverless backend
-    - Check the provider's dashboard for errors
-    - Verify from address is authorized
-  </Accordion>
-
-  <Accordion title="Emails going to spam">
-    - Set up domain verification (SPF, DKIM, DMARC)
-    - Check email content for spam triggers
-    - Use a reputable email service
-    - Add proper unsubscribe link
-  </Accordion>
-
-  <Accordion title="Rate limited">
-    - Check your service's rate limits
-    - Implement queuing for bulk sends
-    - Upgrade plan if needed
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Kleap Database" icon="database" href="/features/forms-data">
-  Store form responses, subscribers, and email logs
-</Card>
+An e-mail sent to an address such as `info@yourapp.kleap.io` is forwarded to your account's address, if your site is published and the message does not look like spam. You cannot send e-mails from it.

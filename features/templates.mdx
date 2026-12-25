@@ -1,96 +1,41 @@
 ---
-title: "App Foundation"
-description: "The technology behind your Kleap sites"
+title: "Start from an existing site"
+description: "Copy a project made with Kleap, duplicate one of yours, or rebuild a site you already have"
 ---
 
-Every Kleap site is built on a modern, performance-first foundation designed for speed and SEO.
+## Does Kleap have templates?
 
-## Technology Stack
+No, Kleap has no list of templates to choose from. You describe your site in the box on [kleap.co](https://kleap.co), and Kleap makes a first version with its pages, its texts and its pictures. To know what to write, see [Your first request](/prompting/overview).
 
-When Kleap builds your site, you get:
+If you prefer to start from something that exists:
 
-| Technology | Purpose |
-|------------|---------|
-| **Astro 5** | Fast, mostly-static site framework (great for SEO) |
-| **Tailwind CSS v4** | Utility-first, responsive styling |
-| **React 19 islands** | Interactivity only where it's needed |
-| **TypeScript** | Type-safe components |
-| **Global edge network** | Global hosting for your published site |
+| You want to start from | What to do |
+|---|---|
+| A site somebody made with Kleap | Click **Remix** on [Discover](https://kleap.co/discover) |
+| One of your own projects | Use **Duplicate project** |
+| A site you have somewhere else | Paste its address in your first message |
+| A picture of the design you want | Add it to your first message |
 
-<Info>
-  Kleap ships mostly static HTML by default, so your pages are fast and rank well. Interactive parts (menus, sliders, forms, dashboards) are added as React "islands" without slowing down the rest of the page.
-</Info>
+## Copy a site made by somebody else with Kleap
 
-## Project Structure
+To copy a project of the Kleap community, sign in, open [Discover](https://kleap.co/discover), find a project you like and click **Remix**. Kleap makes a new project in your account, with "(Remix)" after its name, and opens it.
 
-A generated Astro site is organized like this:
+The copy has the pages and the pictures. It does not have the keys of the owner, the data saved by the original site or the owner's conversation. If the site needs a database, your copy gets its own, empty one.
 
-```
-your-site/
-├── src/
-│   ├── pages/          # Each .astro file is a page/route
-│   ├── components/     # Reusable .astro and .tsx components
-│   ├── layouts/        # Shared page shells (Base.astro)
-│   └── styles/         # global.css (Tailwind)
-├── public/             # Static assets (images, fonts)
-└── astro.config.mjs    # Framework config (managed by Kleap)
-```
+You need some usage left to do it. If you read "This project isn't open to remixing", its owner has not shared it: choose another one. More in [Discover, Launches and Remix](/features/discover-and-launches).
 
-<Info>
-  You focus on describing pages and content — Kleap manages the configuration files (`astro.config.mjs`, build settings) for you.
-</Info>
+## Copy one of your own projects
 
-## Building with AI
+To make a second site from one of yours, open the project, click its name at the top left, then **Duplicate project**. Type a name that none of your projects has. It works on every plan, as long as you have some usage left.
 
-Instead of editing template code by hand, you describe what you want:
+The original does not change. What the copy does not have is listed in [Make a better site](/tips/best-practices).
 
-<Frame caption="Create the project foundation from a plain-English request">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
+## Rebuild a site you already have
 
-### Create Sections
+To start from a site made with another tool, paste its address in your first message and say what you want to keep. For example: "Here is my site: `https://www.example.com`. Rebuild it with the same texts and a more modern look."
 
-```
-Add a pricing section with three tiers:
-Free, Pro, and Enterprise
-```
+Kleap reads the page at this address and makes a new site from its texts. For a closer copy, there is a free Chrome extension. Both ways, and what does not move by itself, are in [Move an existing site to Kleap](/tips/migration-guide).
 
-### Add Pages
+## Start from a picture of the design you want
 
-```
-Add an About page and a Contact page,
-and link them in the navigation
-```
-
-### Style Changes
-
-```
-Change the color scheme to blue
-with a modern, clean design
-```
-
-## Adding Dynamic Features
-
-Your site is static by default, but you can add dynamic capability when you need it:
-
-- **Forms** — contact, lead, and newsletter forms work out of the box ([Forms & Data](/features/forms-data))
-- **Database & accounts** — add **Kleap Database** for bookings, saved data, or user logins ([Kleap Database](/integrations/database))
-- **Payments** — embed Stripe payment links or buttons ([Payments](/integrations/stripe))
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Start simple">
-    Begin with a basic description, then add sections and pages incrementally.
-  </Accordion>
-  <Accordion title="Be specific">
-    The more detail you provide, the better Kleap understands your vision.
-  </Accordion>
-  <Accordion title="Iterate">
-    Build in small steps. Check each change in the preview before moving on.
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Start Building" icon="play" href="/introduction/getting-started">
-  Create your first site
-</Card>
+If you have a drawing, a screenshot or a design made by somebody, add it to your first message with **Add photos & files**, and say what to do with it: "Make a home page that looks like this picture, for a yoga studio in Geneva."

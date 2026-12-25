@@ -1,60 +1,50 @@
 ---
-title: "Integrations Overview"
-description: "Connect services and add capabilities to your Kleap sites"
+title: "Integrations"
+description: "What your site can do without any other service, what you can connect to it, and where to do it."
 ---
 
-Kleap sites are fast, mostly-static websites. Most of what you need is **built in** — hosting, forms, analytics, images, and an optional database. A few external services connect on top.
+To connect another service to your site, open your project and click **Manage > Integrations**. Many things need no other service: [forms](/features/forms-data), a [database](/integrations/database), [visitor statistics](/features/analytics) and a [domain](/features/custom-domains) are part of Kleap.
 
-<Frame caption="External services are connected from the English Integrations catalog">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English" />
+<Frame caption="Manage > Integrations">
+  <img src="/images/tutorials/integrations.webp" alt="The Integrations screen of a Kleap project, with a search box and a list of apps" />
 </Frame>
 
-## Built-in Capabilities
+Only a few cards show at first. Click **Show all**, or type a name in the box "Search apps and integrations…".
 
-<CardGroup cols={2}>
-  <Card title="Forms & Data" icon="table" href="/features/forms-data">
-    Contact, lead, and newsletter forms with submissions in your dashboard — no setup.
-  </Card>
-  <Card title="Kleap Database" icon="database" href="/integrations/database">
-    Add a built-in database and user accounts when your app needs them.
-  </Card>
-  <Card title="Analytics" icon="chart-line" href="/features/analytics">
-    Track visitors and pageviews out of the box.
-  </Card>
-  <Card title="Custom Domains" icon="globe" href="/features/custom-domains">
-    Connect or buy a domain, with free automatic SSL.
-  </Card>
-</CardGroup>
+## Find the page for what you want to do
 
-## External Integrations
+| You want to | Read |
+| --- | --- |
+| Get paid on your site | [Stripe](/integrations/stripe) |
+| Receive messages or requests | [Forms and messages](/features/forms-data) |
+| Keep products, orders or member accounts | [Database](/integrations/database) |
+| Send e-mails from your site | [E-mails from your site](/tips/email-integration) |
+| Put a chatbot or another AI on your site | [Put an AI in your own site](/integrations/ai-in-your-site) |
+| Count your visitors | [Visitors and analytics](/features/analytics) |
+| Be found on Google | [Be found on Google](/tips/seo) |
+| Let Kleap read your Google Drive, Notion, Canva or Google Sheets | [Connect the apps you already use](/integrations/connect-your-apps) |
+| Send the messages of your forms to Zapier, Make or n8n | [API key, Zapier, Make and n8n](/integrations/api-and-automations) |
+| Keep a copy of the code of your site | [GitHub](/integrations/github) |
+| Use your own Supabase project | [Supabase](/integrations/supabase) |
+| Use Kleap from ChatGPT, Claude or Cursor | [Kleap in your AI assistant](/integrations/chatgpt-claude-mcp) |
+| Choose the AI that builds your site | [AI models](/integrations/ai-models) |
 
-<CardGroup cols={2}>
-  <Card title="GitHub" icon="github" href="/integrations/github">
-    Two-way sync to back up and own your code. (Backup, not deployment.)
-  </Card>
-  <Card title="Payments (Stripe)" icon="credit-card" href="/integrations/stripe">
-    Add Stripe payment links and buttons to sell on your site.
-  </Card>
-  <Card title="Supabase" icon="database" href="/integrations/supabase">
-    Bring your own Supabase project for full control of your backend.
-  </Card>
-  <Card title="AI Models" icon="brain" href="/integrations/ai-models">
-    The AI that builds and edits your site.
-  </Card>
-</CardGroup>
+## Which connections work on your published site
 
-## How It Works
+Some connections in **Manage > Integrations** work on your published site, others only help Kleap while it builds:
 
-- **Hosting & publishing** — open **Publish** when the reviewed draft is ready. Your site then goes live at `your-app.kleap.io`.
-- **Forms** — work automatically on preview and published sites. Submissions appear in your dashboard.
-- **Kleap Database** — added on demand: ask the AI to add saved data or user accounts, and Kleap provisions it for that app.
-- **GitHub** — a one-time connection to sync your code to a repo.
-- **Payments** — embed Stripe payment links/buttons (no server keys needed on a static site).
+- **For your site**: Stripe, OpenAI, Anthropic, Google Analytics, Meta Pixel, Supabase and RobotSpeed, which writes blog posts on your site. After you connect one, [publish](/features/publishing) again.
+- **To read your results**: Google Search Console shows how people [find your site on Google](/tips/seo), and Kleap Analytics shows [your visitors](/features/analytics).
+- **For Kleap**: Google Drive, Notion, Webflow, Calendly, Cal.com, Klaviyo, Close and the long list of other apps. Kleap reads them when you ask in the chat. Your published site does not follow them by itself.
+- **For your files**: GitHub keeps a copy of the code of your site.
 
-<Info>
-  **Two ways to add a database.** For most sites, the built-in **[Kleap Database](/integrations/database)** needs no account and is managed for you. Prefer to run your own backend? Connect your own **[Supabase](/integrations/supabase)** project instead.
-</Info>
+## Take bookings on your site
 
-## Coming Soon
+There are two ways to take bookings. Kleap has no live calendar of its own.
 
-We're always adding new capabilities. Have a service you'd like integrated? [Let us know](mailto:hello@kleap.co).
+- **A request form**: visitors ask for a date, you receive their message and you confirm it yourself. Ask in the chat: "Add a form to request a booking."
+- **Real time slots**: visitors choose a free time on your Calendly or Cal.com page, shown on your site. Connect Calendly or Cal.com in **Manage > Integrations**, then ask in the chat: "Put my booking page on the site."
+
+## Connect a service that is not in the list
+
+If another service gives you an API key (a secret code), ask in the chat: "Connect my site to this service", with its name. When a key is needed, a card asks you for it: paste it there, never in a page. The AI does not see it. You can also save it yourself in **Manage > Environment variables**: see [Save a secret key in the right place](/tips/security-tips#save-a-secret-key-in-the-right-place).

@@ -1,145 +1,52 @@
 ---
-title: "Security"
-description: "Keep your app and data safe"
+title: "Security and privacy"
+description: "What Kleap protects by itself, where data is stored, what to do with a secret key, and how to report a problem."
 ---
 
-Kleap builds fast **static Astro sites**, and a lot of security is handled for you. Because your published site is static, there's no server code or secret keys living inside it for attackers to reach. This page explains what's protected automatically and the few things you should still keep in mind.
+This page says what Kleap does for the security of your site and your data. For what you can do yourself, see [Protect your site](/tips/security-tips).
 
-## Safe by default
+## The secure connection of your site (https)
 
-Every Kleap site ships with these protections built in:
+Every published site uses a secure connection: its address starts with `https`, at its kleap.io address and at your own domain. Kleap sets it up and renews it by itself. There is nothing to buy or to switch on.
 
-- **HTTPS everywhere** - SSL is automatic on your `{app}.kleap.io` address and on any custom domain you connect. Nothing to configure.
-- **No server secrets in the site** - Your published site is static HTML/CSS/JS. Kleap never bundles secret keys or credentials into it.
-- **Server-validated forms** - Form submissions are validated, sanitized, and rate-limited by Kleap before they reach you. No setup required.
-- **Secure headers** - XSS protection, HSTS, and other hardening headers are applied for you.
-- **Pre-build checks** - Before publishing, Kleap scans for accidentally exposed secrets and unsafe patterns.
+## I pasted a secret key in the chat
 
-<Frame caption="Review the Publish panel only after the preview is ready">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
+A secret key is a code that another service gives you, for example for payments or for AI. If you paste one in the chat of your project and Kleap recognizes it, your message is not sent. The card "This looks like a secret key" opens instead:
 
-## Pre-Build Security Checks
+- **Save securely** keeps the key for your site, under the name you type. The AI never sees it.
+- **It's not a key, send my message** sends the message as it is.
+- The small cross closes the card and throws the key away.
 
-Before your site goes live, Kleap automatically scans for:
+To save a key yourself, use **Manage > Environment variables**. See [Save a secret key in the right place](/tips/security-tips#save-a-secret-key-in-the-right-place).
 
-- **Exposed secrets** - Secret API keys or passwords accidentally placed in the site
-- **Hardcoded credentials** - Tokens or private keys that don't belong in a public site
-- **Unsafe patterns** - Risky code such as injecting unescaped user content (XSS risks)
+## Where Kleap stores data
 
-<Warning>
-  Never paste secret keys, passwords, or private tokens into your prompts or anywhere in your site. Anything in a published static site is public. See "Keep secrets out of your site" below.
-</Warning>
+Kleap keeps its data mainly in Switzerland and in the European Economic Area. The main database is in Switzerland (Zurich) and the application servers are in Germany.
 
-## Keep secrets out of your site
+Kleap is run by Kleap Technologies SA, in Martigny, Switzerland. The [privacy policy](https://kleap.co/privacy-policy) lists the companies that Kleap works with, and how long each kind of data is kept.
 
-Your published site is static, which means **anything inside it can be viewed by anyone**. That's fine for the code that runs your pages, but it means secrets must never live there.
+## What is stored when somebody fills in a form of your site
 
-- **Publishable keys are OK.** Keys that are designed to be public — like a Stripe **publishable** key (`pk_live_...` / `pk_test_...`) — are safe to include in a site.
-- **Secret keys are never OK.** A secret key (`sk_live_...`), database password, or private API token must **never** appear in your site or in a prompt.
+For each form message, Kleap stores what the person typed, the files they sent, their IP address and the browser they use. You read the messages in **Manage > Data**.
 
-```txt
-✅ Safe in a site:  Stripe publishable key  pk_live_...
-❌ Never in a site: Stripe secret key       sk_live_...
-❌ Never in a site: passwords, private tokens, database credentials
-```
+- Messages are kept until you delete them. Deleting a message also deletes its files.
+- The e-mail that tells you about a new message is sent through Postmark, a company in the United States.
 
-If a feature you want needs a secret to work, it belongs on a server — not in a static site. Kleap's built-in **Database** and **Forms** (below) already handle the common cases server-side for you.
+What is stored about the visits of your site is on [Visitors and analytics](/features/analytics#what-kleap-stores-about-your-visitors).
 
-## User accounts & dynamic data
+## Get a copy of your data, or have it deleted
 
-Need logins, saved data, or content that changes per user? Turn on the **Kleap Database** — a managed database with built-in user accounts. It's optional and available on demand; just ask the AI to add it when your app needs it. You don't connect or manage any outside database yourself.
+- **A copy of your site**: [export it](/features/publishing#export-your-site).
+- **A copy of the form messages**: **Export CSV**, in **Manage > Data**. See [Forms and messages](/features/forms-data).
+- **Your whole account**: you can [delete it yourself](/account/your-account#delete-your-account).
+- **Any other request about your personal data**: write to hello@kleap.co from the address of your account.
 
-### Built-in accounts
+## My site is suspended
 
-Kleap Database includes **email + password user accounts** with the sign-up and log-in UI provided for you. Passwords are hashed and sessions are managed securely — you don't have to build any of it.
+If a red banner says "Site suspended" or "Publishing blocked", nothing is deleted, and you can contest the decision. See [A site is suspended or publishing is blocked](/features/suspended-site).
 
-### Each user sees only their own data
+## Report a security problem
 
-Data access is scoped per user, so each signed-in user can only see and change **their own rows**. This is the primary defense for your data: even though many users share one database, Kleap keeps everyone's data separated at the database level.
+If you find a security problem in Kleap, write to hello@kleap.co and say how to see it again.
 
-<AccordionGroup>
-  <Accordion title="Scope data to the signed-in user">
-    Kleap ensures a user only ever reads or writes rows that belong to them. When you add data features through Kleap, ask the AI to make sure each table is scoped to the current user so no one can read someone else's records.
-
-    ```
-    Make sure my [posts] table is protected so each user
-    can only see and edit their own rows.
-    ```
-  </Accordion>
-
-  <Accordion title="Protect pages behind a login">
-    For pages that should only be visible to signed-in users (like a dashboard or account area), put them behind a login gate. Ask the AI to add authentication so visitors must sign in before they can view the page.
-
-    ```
-    Add a login and only let signed-in users see the dashboard page.
-    ```
-  </Accordion>
-
-  <Accordion title="Let Kleap validate input">
-    You don't write server code, so input validation on saved data and form submissions is handled by Kleap. Still keep messages and inputs sensible on the page (e.g. required fields, reasonable lengths) for a good user experience.
-  </Accordion>
-</AccordionGroup>
-
-## Forms
-
-Contact and lead forms you add with Kleap are handled server-side by Kleap. Every submission is **validated, sanitized, and rate-limited** automatically, then delivered to your dashboard. There's nothing to configure and no keys to manage — spam and abuse protection is built in.
-
-## Common Vulnerabilities
-
-### What Kleap helps prevent
-
-| Vulnerability | Protection |
-|--------------|------------|
-| **Exposed secrets** | Pre-build scanning; static sites carry no server secret keys |
-| **XSS** | Content is auto-escaped by default; unsafe raw-HTML patterns are flagged |
-| **Insecure transport** | HTTPS enforced automatically on every site and custom domain |
-| **Form spam / abuse** | Kleap validates, sanitizes, and rate-limits every submission |
-| **Data leaks between users** | Each user is scoped to their own rows |
-
-### What you should keep in mind
-
-- **Keep secrets out of the site** - Only publishable keys belong in a static site.
-- **Don't expose sensitive data** - Don't display private information on a public page.
-- **Protect the right pages** - Put account/dashboard pages behind a login.
-- **Scope data per user** - Confirm each data feature is limited to the signed-in user.
-
-## Security Checklist
-
-Before launching, verify:
-
-<Steps>
-  <Step title="No secrets in the site">
-    Only publishable keys are used; no secret keys, passwords, or private tokens anywhere in the site or your prompts.
-  </Step>
-  <Step title="Accounts (if used)">
-    If your app has logins, they use Kleap's built-in accounts.
-  </Step>
-  <Step title="Data scoped per user">
-    If you store data, Kleap limits each user to their own rows.
-  </Step>
-  <Step title="Protected pages">
-    Private pages (dashboards, account areas) are behind a login.
-  </Step>
-  <Step title="HTTPS">
-    Your site and any custom domain load over HTTPS (automatic with Kleap).
-  </Step>
-</Steps>
-
-## Reporting Vulnerabilities
-
-Found a security issue? Contact us:
-
-- Email: security@kleap.co
-- We'll respond within 24 hours
-- Responsible disclosure appreciated
-
-## Compliance
-
-- **GDPR** - Kleap supports EU data protection practices.
-- **Encryption in transit** - All traffic is served over HTTPS/TLS.
-- **Other requirements** - Have a specific compliance need? [Contact us](mailto:security@kleap.co).
-
-<Card title="Security Tips" icon="shield-check" href="/tips/security-tips">
-  Detailed guide to avoiding security pitfalls
-</Card>
+If a site made with Kleap copies a brand to steal passwords, report it on [kleap.co/abuse](https://kleap.co/abuse).

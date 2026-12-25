@@ -1,296 +1,79 @@
 ---
-title: "Using Images"
-description: "Best practices for images in your app"
+title: "Add pictures to your site"
+description: "Put your own photos on a page, let Kleap make or find pictures, and replace the ones already there"
 ---
 
-Learn how to effectively use images in your Kleap app.
+## Put your own photo on a page
 
-Kleap builds **Astro** static sites, so images use standard web patterns — files in your `public/` folder, Astro's optimized `<Image />` component, or plain `<img>` tags. There's no image build configuration to set up.
+To put your photo on your site, send it in the chat of the project and say where it goes.
 
-## Adding Images
+<Steps>
+  <Step title="Add the photo">
+    In the chat, click **+**, then **Attach a file**. You can also paste the photo or drop it on the chat.
+  </Step>
+  <Step title="Say where it goes">
+    For example: "Put this photo at the top of the home page" or "Use these six photos for the gallery of the Work page, in this order."
+  </Step>
+  <Step title="Send the message">
+    Kleap places the photo and keeps it in the library of the project, so that you can use it again.
+  </Step>
+</Steps>
 
-### From URL
+When you start a new project, use **Add photos & files** in the box on [kleap.co](https://kleap.co).
 
-Use any public image URL:
+Photos from an iPhone (HEIC) are converted by themselves, and big photos are made lighter. The formats and sizes are in [Limits](/reference/limits).
 
-```
-"Add a hero image using this URL: https://example.com/hero.jpg"
-```
+## Replace a picture yourself
 
-External images work with a normal `<img>` tag — no allowlist or domain configuration required.
+To replace a picture without the AI, click **Edit**, then the picture. **Choose from library** takes a picture you already have, **Upload image** adds a new one, and **Change URL** uses the address of a picture that is online. It takes no usage. See [Edit a page by hand](/features/element-selection).
 
-### Uploading Images
+## Let Kleap make or find the pictures
 
-Upload images directly in Kleap and the AI will place them for you:
+If you have no photo, ask Kleap to make one from a description, or to find one on Pexels, a library of free photos:
 
-<Frame caption="Use the Add control beside the English prompt composer to attach an image">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English with the Add control" />
+- "Make a picture of a bright office with plants for the top of the home page."
+- "Find photos of mountain hiking for the three cards."
+- "Replace the drawing on the About page with a photo of a carpenter at work."
+
+A picture made for a page of your site adds nothing to what the message uses. Editing one of your own photos, or making a picture that is not for a page, takes usage. See [Videos, images and documents](/features/videos-images-documents).
+
+## Use a picture that is already online
+
+Give its address in the chat: "Use this image at the top of the About page: `https://www.example.com/photo.jpg`". Take only pictures that you are allowed to use.
+
+## Find the pictures of a project again
+
+To see the pictures of a project, click **+** in its chat, then **Image gallery**. The window has three tabs:
+
+| Tab | What it is for |
+|---|---|
+| **Show to Kleap** | Adds files to your next message |
+| **My library** | Shows the pictures of the project |
+| **Videos** | Shows the videos of the project |
+
+In **My library**:
+
+- **Upload** adds pictures to the project without sending a message.
+- **Use** adds the picture to your next message. Write where it must go, then send.
+- **Unused only** shows the pictures that no page uses.
+- The bin takes a picture out of the library, after you confirm.
+
+<Frame caption="Image gallery is in the + menu of the chat">
+  <img src="/images/tutorials/chat-plus.webp" alt="The + menu of a project's chat, with Skills, Connectors, GitHub, Attach a file, Google Drive and Image gallery" />
 </Frame>
 
-```
-"Add an image to the about page." (then attach or upload your image)
-```
+## Make a picture lighter, or convert it
 
-Uploaded images are hosted by Kleap and stored in your app's `public/` folder, accessible at `/image-name.jpg`.
+Kleap has free tools for this, without an account and without usage, at [kleap.co/tools](https://kleap.co/tools). For example, the [image compressor](https://kleap.co/tools/image-compressor) makes a photo lighter.
 
-### Generate Images with AI
+## Describe your pictures for Google and for blind visitors
 
-Kleap can generate images for you with AI — free, no credits used:
+Each picture can have a short description, the alt text. Google and screen readers use it. Ask in the chat: "Write a description for every picture of the site." To write one yourself, use **Appearance** on the picture. See [Edit a page by hand](/features/element-selection).
 
-```
-"Generate a hero image of a modern office workspace for the homepage."
-```
+## A picture does not show on the site
 
-Great for hero backgrounds, illustrations, and placeholders when you don't have your own photos yet.
+- Click **Refresh** at the top of the project.
+- If the picture is missing in the preview, name the page and the picture in the chat: "On the Work page, the third photo does not show. Find the problem and fix it."
+- If it is missing only on the public site, [publish](/features/publishing) again.
 
-## Astro Image Component
-
-For images you ship with your site, use Astro's built-in `<Image />` component from `astro:assets`. Put the source in `src/assets/` and import it:
-
-```astro
----
-import { Image } from 'astro:assets';
-import hero from '../assets/hero.jpg';
----
-
-<Image src={hero} alt="Hero image" width={1200} height={600} />
-```
-
-### Benefits
-
-- **Automatic optimization** - Converts to WebP/AVIF
-- **Lazy loading** - `loading="lazy"` by default
-- **Correct sizing** - Serves an appropriately sized image
-- **No layout shift** - Requires width/height, which prevents CLS
-
-### Plain img tags
-
-For images in `public/` (including uploaded and AI-generated ones), a normal `<img>` works too — just add `width`, `height`, and `loading="lazy"`:
-
-```html
-<img src="/hero.jpg" alt="Hero image" width="1200" height="600" loading="lazy" />
-```
-
-For a hero image (usually your largest, above-the-fold visual), load it eagerly so it appears fast:
-
-```html
-<img src="/hero.jpg" alt="Hero" width="1600" height="900" loading="eager" fetchpriority="high" />
-```
-
-### Ask AI to Optimize
-
-```
-"Optimize all images: use Astro's <Image /> where possible, add
-correct width and height, lazy loading, and descriptive alt text."
-```
-
-## Image Best Practices
-
-### File Formats
-
-| Format | Best For |
-|--------|----------|
-| **WebP** | Photos, general use |
-| **PNG** | Logos, icons, transparency |
-| **SVG** | Icons, illustrations |
-| **AVIF** | Best compression (newer) |
-
-### File Sizes
-
-Keep images optimized:
-
-- **Hero images**: < 200KB
-- **Content images**: < 100KB
-- **Thumbnails**: < 30KB
-
-### Dimensions
-
-Provide images at appropriate sizes. For responsive images, tell the browser which size to load with the `widths` and `sizes` props:
-
-```astro
-<Image
-  src={product}
-  alt="Product"
-  widths={[400, 800, 1200]}
-  sizes="(max-width: 768px) 100vw, 50vw"
-/>
-```
-
-## Responsive Images
-
-### Cover a Container
-
-To fill a container while keeping aspect ratio, size the wrapper and use `object-cover`:
-
-```html
-<div class="relative w-full h-64">
-  <img
-    src="/hero.jpg"
-    alt="Hero"
-    class="absolute inset-0 w-full h-full object-cover"
-  />
-</div>
-```
-
-### Responsive Sizes
-
-Tell the browser what size to load:
-
-```astro
-<Image
-  src={photo}
-  alt="Photo"
-  widths={[640, 1024, 1280]}
-  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-/>
-```
-
-## External Images
-
-For images hosted elsewhere (Unsplash, a CDN, your own server), just reference the URL with a plain `<img>`:
-
-```html
-<img
-  src="https://images.unsplash.com/photo-123"
-  alt="Team collaborating"
-  loading="lazy"
-/>
-```
-
-No domain allowlist or config is needed — Astro sites serve external image URLs directly. Popular sources include:
-
-- `images.unsplash.com`
-- `cdn.pixabay.com`
-- `res.cloudinary.com`
-
-## Uploaded & Generated Images
-
-Most images on a Kleap site are static assets — files you upload in Kleap or generate with AI. These are hosted by Kleap in your `public/` folder, so you reference them like any local image:
-
-```html
-<img
-  src="/team-photo.jpg"
-  alt="Our team at the office"
-  width="800"
-  height="600"
-  loading="lazy"
-/>
-```
-
-If you need to accept image uploads from your own visitors at runtime, store them in Kleap Database and render them from the stored URL. For most sites, static uploaded or AI-generated assets are all you need.
-
-## Background Images
-
-### CSS Background
-
-For decorative backgrounds:
-
-```html
-<div class="bg-cover bg-center h-96" style="background-image: url(/pattern.svg)">
-  Content here
-</div>
-```
-
-### With Overlay
-
-```html
-<div class="relative h-96">
-  <img src="/hero.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
-  <div class="absolute inset-0 bg-black/50"></div>
-  <div class="relative z-10 text-white">
-    Content here
-  </div>
-</div>
-```
-
-## Icons
-
-### Lucide Icons
-
-Kleap uses Lucide icons via `lucide-react`, rendered inside React islands:
-
-```tsx
-import { Home, Settings, User } from 'lucide-react';
-
-<Home className="w-6 h-6" />
-```
-
-### SVG Icons
-
-For custom icons:
-
-```html
-<svg class="w-6 h-6" viewBox="0 0 24 24">
-  <!-- SVG paths -->
-</svg>
-```
-
-## Alt Text Guidelines
-
-Always provide descriptive alt text:
-
-```html
-<!-- ❌ Bad -->
-<img src="/team.jpg" alt="image" />
-<img src="/team.jpg" alt="" />
-
-<!-- ✅ Good -->
-<img src="/team.jpg" alt="Our team of five developers at the office" />
-```
-
-### When to Use Empty Alt
-
-Decorative images that don't convey information:
-
-```html
-<img src="/decoration.svg" alt="" role="presentation" />
-```
-
-## Common Image Patterns
-
-### Hero with Image
-
-```
-"Create a hero section with a large background image,
-overlay, and centered text content"
-```
-
-### Image Gallery
-
-```
-"Add an image gallery with a grid layout that opens
-images in a lightbox when clicked"
-```
-
-### Avatar
-
-```
-"Add user avatars to the comments section using each
-person's profile image"
-```
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Image not loading">
-    - Check the file path is correct
-    - Verify the image exists in the public folder
-    - For external images, confirm the URL is public and reachable
-  </Accordion>
-
-  <Accordion title="Image looks blurry">
-    - Provide a higher resolution source image
-    - Check width/height props match the aspect ratio
-    - Prefer Astro's `<Image />` so the right size is served
-  </Accordion>
-
-  <Accordion title="Layout shift when loading">
-    - Always specify width and height
-    - Use Astro's `<Image />`, which reserves space automatically
-    - Wrap in a sized container for cover/fill layouts
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Using Videos" icon="video" href="/tips/using-videos">
-  Learn how to embed videos in your app
-</Card>
+If publishing stops with "imported assets too large", the photos and files of the project weigh more than 80 MB in all. The photos that no page uses any more count too, and taking them out of **My library** does not change that. Keep a copy of your photos on your computer, then write in the chat: "Delete the photo files that no page uses." If the message comes back, write to [hello@kleap.co](mailto:hello@kleap.co) with the address of the project.

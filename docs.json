@@ -16,7 +16,7 @@
     "links": [
       {
         "label": "Dashboard",
-        "href": "https://kleap.co/apps"
+        "href": "https://kleap.co/#my-apps"
       }
     ],
     "primary": {
@@ -36,9 +36,19 @@
               "introduction/welcome",
               "introduction/why-kleap",
               "introduction/getting-started",
-              "introduction/plans-and-credits",
+              "introduction/apps",
               "introduction/faq",
               "introduction/contact-support"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "introduction/plans-and-credits",
+              "account/plan-and-billing",
+              "account/your-account",
+              "account/invite-and-earn",
+              "introduction/emails-and-ads"
             ]
           }
         ]
@@ -51,27 +61,26 @@
             "pages": [
               "features/overview",
               "features/ai-chat",
+              "features/templates",
               "features/live-preview",
               "features/element-selection",
               "features/code-editor",
               "features/version-history",
-              "features/videos-images-documents"
-            ]
-          },
-          {
-            "group": "App Foundation",
-            "pages": [
-              "features/templates",
-              "features/templates-gallery"
+              "features/videos-images-documents",
+              "features/background-agents"
             ]
           },
           {
             "group": "Publishing",
             "pages": [
               "features/publishing",
+              "features/share-and-password",
               "features/custom-domains",
+              "features/domains-bought-on-kleap",
               "features/analytics",
-              "features/forms-data"
+              "features/forms-data",
+              "features/discover-and-launches",
+              "features/suspended-site"
             ]
           },
           {
@@ -99,7 +108,6 @@
             "pages": [
               "tips/best-practices",
               "tips/troubleshooting",
-              "tips/sandbox-behavior",
               "tips/error-reference"
             ]
           },
@@ -111,7 +119,6 @@
               "tips/using-images",
               "tips/using-videos",
               "tips/custom-fonts",
-              "tips/npm-packages",
               "tips/email-integration"
             ]
           },
@@ -139,11 +146,15 @@
             "group": "Integrations",
             "pages": [
               "integrations/overview",
-              "integrations/github",
+              "integrations/connect-your-apps",
+              "integrations/ai-in-your-site",
               "integrations/database",
               "integrations/supabase",
               "integrations/stripe",
-              "integrations/ai-models"
+              "integrations/github",
+              "integrations/ai-models",
+              "integrations/chatgpt-claude-mcp",
+              "integrations/api-and-automations"
             ]
           }
         ]
@@ -155,7 +166,6 @@
             "group": "Tutorials",
             "pages": [
               "use-cases/overview",
-              "use-cases/video-tutorials",
               "use-cases/showcase"
             ]
           },
@@ -224,5 +234,23 @@
   "head": [
     "<script>window.datafast=window.datafast||function(){window.datafast.q=window.datafast.q||[];window.datafast.q.push(arguments)};</script>",
     "<script defer data-website-id=\"dfid_HStdIT6rGJpTKR4Nxg2hB\" data-domain=\"docs.kleap.co\" data-api-url=\"https://datafa.st/api/events\" src=\"https://datafa.st/js/script.js\"></script>"
+  ],
+  "redirects": [
+    {
+      "source": "/use-cases/video-tutorials",
+      "destination": "/use-cases/overview"
+    },
+    {
+      "source": "/features/templates-gallery",
+      "destination": "/features/overview"
+    },
+    {
+      "source": "/tips/sandbox-behavior",
+      "destination": "/features/live-preview"
+    },
+    {
+      "source": "/tips/npm-packages",
+      "destination": "/features/code-editor"
+    }
   ]
 }

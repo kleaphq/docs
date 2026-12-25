@@ -1,271 +1,292 @@
 ---
 title: "Troubleshooting"
-description: "Solutions to common problems"
+description: "What to do when something does not work in Kleap: the answer first, then the steps, then what to send us."
 ---
 
-Quick solutions to common issues you might encounter.
+Look for your problem in the titles. Each part gives the answer first, then the steps, then what to write to **hello@kleap.co** if it does not help. To look up the exact words you read on the screen, open [Messages on the screen](/tips/error-reference).
 
-## Preview Issues
+## I can't find my project
 
-### Preview Not Loading
+Your projects are on [kleap.co/#my-apps](https://kleap.co/#my-apps), under "Your apps". Drafts and published sites are together there, with a search.
 
-**Symptoms**: White screen, infinite loading, or error message
+If the list is empty, or if one project is missing, it is one of these cases:
 
-**Solutions**:
+- **You are signed in with another address.** Another e-mail address opens another, empty account. Sign out, then sign in with the address or the Google account you used when you made the project.
+- **You made the site before you had an account.** It is kept in the browser you used that day. Open kleap.co in that same browser, on the same device, and create your account there: the project moves to your account.
+- **You deleted it.** A deleted project cannot be brought back.
+- **You transferred it.** It now belongs to the person who accepted the transfer.
 
-1. **Wait a moment** - The preview rebuilds after each change
-2. **Send a message** - Any message triggers a fresh rebuild
-3. **Check for errors** - Look at the error message in chat
-4. **Refresh** - Click the refresh button in preview panel
-5. **Check internet** - Ensure stable connection
+If you still do not find your project, write to hello@kleap.co with every e-mail address you may have used, the name of the project, and its public address if it was online.
 
-<Frame caption="Use Refresh in the preview toolbar when the build looks stale">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap builder toolbar in English with Refresh" />
+## My conversation has disappeared
+
+Your conversation is not lost. When you open a project more than 4 hours after its last message, Kleap starts a new, empty conversation. Your site has not changed, and the old conversation is still in the project.
+
+- **On a computer:** click the card **Pick up where you left off**, or click the **Chats** icon (speech bubbles, to the right of the project's name) and choose the conversation.
+- **On a phone:** tap **View the conversation**, then the title at the top, and choose the conversation.
+
+If the conversation is not in that list, write to hello@kleap.co with the address of the project and the day of your last message.
+
+## My changes are not on my site
+
+Your changes stay in the draft until you publish again. The public site only changes after the last button, **Deploy live**.
+
+<Steps>
+  <Step title="Open the project">
+    Your projects are on [kleap.co/#my-apps](https://kleap.co/#my-apps).
+  </Step>
+  <Step title="Click Publish, then Publish changes">
+    **Publish** is at the top right. The small panel says "Unpublished changes" when your latest edits are not online.
+  </Step>
+  <Step title="Click Deploy live">
+    The window "Publish site" checks the site first, for up to 2 minutes. If you close it before **Deploy live**, nothing goes online.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/tutorials/deploy-live.webp" alt="The window Publish site, with the checks and the button Deploy live" />
 </Frame>
 
-### Preview Stopped
+If you published and still see the old page, wait a minute, then refresh the page of your site.
 
-**Symptom**: Preview shows an error or won't refresh
+If the change is still missing, write to hello@kleap.co with the public address of the page and the change you expect to see there.
 
-**Cause**: A build may still be running or may have hit an error
+## The Publish button is grey
 
-**Solution**: Send any message or click refresh to rebuild the preview
+The Publish button is grey while Kleap is still working, or while the site is not ready. Wait for the end of the answer in the chat, then try again.
 
-### Changes Not Showing
+- **Publish, at the top right, is pale:** the first version of your site is not finished. If the project shows "Your last request stopped partway", click **Continue** and wait for the end.
+- **The panel says "Wait until Kleap finishes what it's doing":** Kleap is still answering in the chat.
+- **Deploy live is grey:** the checks are running, for 2 minutes at most. If the window shows errors to fix, click **Fix with AI**, which uses some of your usage. If it says "It isn't finished yet", click **Resume generation**.
 
-**Symptoms**: Made changes but preview looks the same
+If the button stays grey when nothing is running, write to hello@kleap.co with the address of the project and a screenshot of the panel or the window.
 
-**Solutions**:
+## Publishing failed
 
-1. Wait for the rebuild to finish (a few seconds)
-2. Click refresh in preview
-3. Hard refresh browser (Cmd/Ctrl + Shift + R)
-4. Check for errors that might prevent rendering
+When publishing fails, the version that was already online does not change. Click **Retry** first.
 
-## Build Errors
+- **"Publishing interrupted":** Kleap was updated while your site was being published. Publish again.
+- **It fails after an error in the checks:** click **Fix with AI**, wait for the end of the answer, then publish again. This uses some of your usage.
+- **It fails each time, and the project holds many photos:** the photos and files of one project may weigh 80 MB in total. A photo that is no longer on any page still counts. Keep a copy of your photos on your computer, then type in the chat: "Delete the photos that no page uses."
 
-### Syntax Errors
+If it still fails, write to hello@kleap.co with the address of the project, the time of your last try and a screenshot.
 
-**Symptom**: Error mentioning unexpected token, syntax, or parsing
+## Kleap stopped in the middle
 
-**Solution**:
-```
-I'm getting a syntax error. Can you check and fix the code?
-[paste error message]
-```
+What Kleap did before it stopped is saved. What to do depends on the words you read:
 
-### Missing Dependencies
+- **"I paused this request before finishing":** answer "continue" in the chat. Do not send your whole request again: it would start from the beginning.
+- **"We got cut off on our side. Nothing is lost.":** click **Continue**.
+- **"Your last request stopped partway":** click **Continue**.
+- **"This is taking longer than it should":** click **Retry**. Your message is safe.
+- **"This stopped before anything was saved. Send your message again.":** send the same message again.
+- **"…because it used up the rest of your usage":** get more usage, then answer "continue". See [Plans and usage](/introduction/plans-and-credits).
 
-**Symptom**: "Cannot find module" or "Module not found"
+If it stops again at the same place, write to hello@kleap.co with the address of the project, the request you typed and the message you read.
 
-**Solution**:
-```
-Getting "Cannot find module 'xyz'" error.
-Can you add this dependency and fix the import?
-```
+## Kleap is slow or stuck
 
-### Type Errors
+A new site takes time: a first page appears after a minute or two, and a whole first site takes about 4 minutes, up to 10 for a big one.
 
-**Symptom**: TypeScript errors about types
+If nothing moves for longer than that:
 
-**Solution**:
-```
-Getting this type error: [error message]
-Can you fix the typing?
-```
+1. Refresh the page. Your project and what is already done are saved.
+2. If the chat shows **Retry** or **Continue**, click it.
+3. If your message was not sent, send it again.
 
-## Database Issues
+If you read "Can't reach Kleap. Check your connection, then try again.", the problem is your internet connection.
 
-### Connection Failed
+If the project stays stuck, write to hello@kleap.co with its address, the time, and a screenshot.
 
-**Symptoms**: "Failed to connect to database"
+## The preview is empty or does not load
 
-**Solutions**:
+When the preview does not load, your work is not lost and your public site is not affected. Click **Try again** under "We can't show the preview right now.", or wait 30 seconds and refresh the page.
 
-Kleap Database is fully managed by Kleap — there's nothing to provision or
-pause. If data calls fail:
+Open **Technical details** under the message to read the cause:
 
-1. Confirm Kleap Database is enabled for this app (it's opt-in)
-2. Re-publish so the latest code is live
-3. Check the error message in chat for the failing query
+- **"This site is too large for the live preview":** publish the site to see it online.
+- **"The preview couldn't be built — I'm fixing the error.":** wait, Kleap is repairing it.
+- **"The preview couldn't be built. Try again, or ask me to fix it.":** type in the chat: "The preview does not load. Find the error and fix it."
 
-```
-The database connection is failing. Can you check the
-Kleap Database queries?
-```
+If you read "This project isn't yours, or it no longer exists.", sign in with the account that owns the project.
 
-### Queries Return Empty
+If the preview stays empty, write to hello@kleap.co with the address of the project and the text under **Technical details**.
 
-**Symptom**: Data exists but queries return empty array
+## I want to undo a change
 
-**Causes**:
-- Per-user data rules blocking access (the row belongs to another user)
-- Wrong table name
-- Query filters too restrictive
+To undo a change, open **Version history**, click the version from before it, then **Restore**. It works on every plan. Kleap saves a version by itself before and after each request that changes your site, and before a series of changes made by hand.
 
-**Solution**:
-```
-This query returns empty but there's data in the table.
-Can you check the data access rules and the query?
-```
+- **On a computer:** Version history is the clock icon to the right of the project's name. If you do not see it, make the window wider.
+- **On a phone:** tap the gear at the top, then **Version history**.
 
-### Auth Not Working
+Restoring brings back the files of the site, not the data the site has saved, such as form messages or orders. Your public site changes only when you publish again. How to undo only the last request is in [Version history](/features/version-history).
 
-**Symptoms**: Can't sign up, login fails, session lost
+## My domain does not work
 
-**Solutions**:
+When a domain does not show your site, one line is usually missing or wrong at the company where you bought it. Open the project, then **Manage > Domains**: the page tells you which line to add, change or delete.
 
-Kleap Database provides built-in email/password accounts — there are no
-external auth dashboards or redirect URLs to configure.
+<Steps>
+  <Step title="Add two A records">
+    One named `@` and one named `www`, both to `178.104.71.55`. For an address such as shop.example.com, add an A record named `shop` with the same number. Do not use a CNAME.
+  </Step>
+  <Step title="Delete the old AAAA records">
+    An old AAAA record sends some visitors somewhere else.
+  </Step>
+  <Step title="Turn off the Cloudflare proxy">
+    Only if you use Cloudflare: the cloud next to the line must be grey, not orange.
+  </Step>
+  <Step title="Wait">
+    The change can take up to 48 hours.
+  </Step>
+</Steps>
 
-1. Confirm Kleap Database (with accounts) is enabled for the app
-2. Check for errors in the browser console
-3. Describe the exact failure to the AI so it can fix the flow
+Other causes:
 
-```
-User authentication isn't working - [describe specific issue].
-Can you debug the auth flow?
-```
+- **The site was never published.** Publish it first, then connect the domain.
+- **You have no paid plan.** A domain shows a Kleap site only with a paid plan. This is also true for a domain bought from Kleap.
+- **Your plan ended or a payment failed.** Your site stays online at its kleap.io address, and the domain comes back by itself with a paid plan or a payment that goes through.
+- **You bought the domain from Kleap and did not confirm your e-mail address.** Click the link in the e-mail you received, or **Resend verification email** in **Manage > Domains**.
 
-## Deployment Issues
+If it still does not work, write to hello@kleap.co with the domain, the company where you bought it, and a picture of the lines you see there. All the details are in [Custom domains](/features/custom-domains).
 
-### Build Failed
+## I can't find the domain I bought on Kleap
 
-**Symptom**: Publish fails with build error
+Every domain you bought on Kleap is on [kleap.co/domains](https://kleap.co/domains), even when no site uses it. In the menu of your account, this page is called **My Domains**. If you do not see your domain there, check that you are signed in with the address you used to buy it.
 
-**Solutions**:
+To show your site at this domain, open the project, then **Manage > Domains**, and click **Connect** next to its name. The site must be published, and you need a paid plan.
 
-1. Check the build log for specific error
-2. Share error message with AI
-3. Common fixes: missing dependencies, type errors
+If the domain is not in the list, write to hello@kleap.co with its name, the day you bought it and the e-mail address you used. More in [Domains bought on Kleap](/features/domains-bought-on-kleap).
 
-```
-Build is failing with this error: [error message]
-Can you fix it?
-```
+## My site does not open for some people
 
-### Environment Variables Missing
+If your site opens for you but not for somebody else, the cause can be the "protection" filter of their internet provider. Ask them to open the site with mobile data, without Wi-Fi.
 
-**Symptom**: Works in preview but fails in production
+- **It opens with mobile data:** the filter of their provider blocks it. They can switch the filter off, or allow the address of your site.
+- **It does not open there either:** write to hello@kleap.co with the address of the site, the country, the name of the internet provider and a screenshot.
 
-**Cause**: Environment variables not set for production
+## I don't receive the messages of my form
 
-**Solution**:
+Every message sent with a form of your site is saved in **Manage > Data**, even when no e-mail reaches you. Open the project and look there first.
 
-1. Go to Manage > Environment variables
-2. Add all required variables
-3. Set them for Production scope
-4. Redeploy
+If the message is in **Data** but not in your mailbox:
 
-<Frame caption="Environment variables is one of the sections of Manage">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Project settings navigation in English showing Environment Variables" />
-</Frame>
+1. Look in your spam folder. The e-mails go to the address of your Kleap account.
+2. In **Data**, open the form, then the **Integrations** tab. "Email me every time someone submits a form on this site" must be on.
+3. To send the messages to other people too, turn on "Get email notifications", write the addresses separated by commas, and click **Save settings**.
+4. On the Free plan, leave "Send confirmation to respondents" and "Enable webhook" off. With one of them on, nothing in that window is saved.
+5. Kleap sends at most 30 of these e-mails a day for one site. The messages after that are only in **Data**.
 
-### Domain Not Working
+If the message is not in **Data** either, send a test with the form on your published site. If it does not arrive, write to hello@kleap.co with the address of the page and the time of your test. More in [Forms and messages](/features/forms-data).
 
-**Symptom**: Custom domain shows error or old site
+## I only see 100 answers of my form
 
-**Solutions**:
+**Manage > Data** shows the 100 most recent answers, and **Export CSV** exports the same 100. The older answers are kept, not deleted.
 
-1. Verify DNS records are correct
-2. Wait for propagation (up to 48 hours)
-3. Check SSL certificate status
-4. Ensure domain is verified in settings
+Export the CSV regularly, before 100 new answers have arrived. To get the complete list, write to hello@kleap.co with the address of the project and the name of the form.
 
-## Visual Issues
+## My visitors do not receive the confirmation e-mail
 
-### Layout Broken
+The confirmation e-mail to people who fill in your form is off until you turn it on, and it needs a paid plan. Open the project, then **Manage > Data** > your form > **Integrations** > "Send confirmation to respondents". Write the subject and the text, then click **Save settings**.
 
-**Symptom**: Elements overlapping, wrong positioning
+It is not sent in two cases:
 
-**Solution**:
-```
-The layout is broken - [describe what's wrong].
-Can you fix the CSS/positioning?
-```
+- the form does not ask for an e-mail address;
+- you test the form with your own address. Test it with another one.
 
-### Not Responsive
+## My videos do not play
 
-**Symptom**: Looks bad on mobile
+When a video does not play on your public site, first publish again: a video added after the last **Deploy live** is only in the draft.
 
-**Solution**:
-```
-This page doesn't work well on mobile. The [specific issue].
-Can you make it responsive?
-```
+- **You are on the Free plan:** your own video files cannot be sent to Kleap. Use a YouTube or Vimeo link, or a video that already has an address. Type in the chat: "Put this video at the top of the home page: https://…"
+- **The file is too big:** keep each video under 100 MB, or 50 MB on Lite.
+- **Your paid plan ended:** your own video files need a paid plan. Kleap keeps the files for 90 days after the plan ends.
 
-### Styling Not Applied
+In the other cases, type in the chat: "The video on the home page does not play. Find out why and fix it."
 
-**Symptom**: CSS changes not appearing
+If it still does not play, write to hello@kleap.co with the address of the page, the phone or computer you use, the name of the browser and a screenshot. More in [Add a video to your site](/tips/using-videos).
 
-**Solutions**:
+## Kleap refuses my file
 
-1. Check for CSS conflicts
-2. Verify class names are correct
-3. Check Tailwind config if using custom values
+Kleap refuses a file when it cannot read its format, or when the file is too big.
 
-## Performance Issues
+- **Read by Kleap:** pictures, PDF, Word (.docx), Excel, CSV and text files.
+- **Not read:** old Word files (.doc), PowerPoint, .odt, .zip and sound files. Save the document as a PDF and send that.
+- **Biggest size:** 25 MB for a document, 10 MB for a picture.
+- **Your own video files:** only in the chat of a project, and only with a paid plan.
 
-### Page Loading Slowly
+## I can't sign in to Kleap
 
-**Solutions**:
+There is no password on Kleap. Open [kleap.co/signin](https://kleap.co/signin) and click **Continue with Google**, or type your e-mail address and then the 6-digit code we send you.
 
-1. Optimize images
-2. Add loading states
-3. Keep components static and only hydrate interactive islands
-4. Lazy load non-critical content
+- **The code does not arrive:** look in your spam or Junk folder, then click **Resend code**.
+- **The code is refused:** use the code of the latest e-mail.
+- **You are signed out again just after signing in:** type the code instead of clicking the link in the e-mail, or use **Continue with Google**. If that fails, try in a private window, or delete the cookies of kleap.co.
+- **Google does not work inside an app such as Instagram or TikTok:** use your e-mail address, or open kleap.co in your normal browser.
+- **You are signed in, but the account is empty:** see "I can't find my project" on this page.
 
-```
-This page is loading slowly. Can you optimize it?
-Consider image optimization, code splitting, and reducing client-side JavaScript.
-```
+If you still cannot sign in, write to hello@kleap.co with the exact address you type and the time of your last try. More in [Your account](/account/your-account).
 
-### Too Many Re-renders
+## I want to change the e-mail address of my account
 
-**Symptom**: Page feels sluggish, constant updates
+You cannot change it alone in the settings. Write to hello@kleap.co **from the current address of your account** and give the new address. Until it is changed, sign in with the old one.
 
-**Solution**:
-```
-The page seems to be re-rendering too often and feels slow.
-Can you optimize the component to prevent unnecessary renders?
-```
+There is one exception: when our e-mails to you come back, Kleap shows "We can't reach you by email". Click **Update email** there to change it yourself.
 
-## Quick Fixes
+## People can't sign in to my own site
 
-| Problem | Quick Fix |
-|---------|-----------|
-| Preview stuck | Send any message to rebuild |
-| Build error | Share error message with AI |
-| Styling broken | Clear browser cache, refresh |
-| Auth not working | Check Kleap Database is enabled |
-| Deploy failed | Check build logs |
-| Data not loading | Check per-user data rules |
-| Changes lost | Use version history to restore |
+The sign-in of your own site is separate from your Kleap account, and it works on the published site, not in the preview. Publish the site, open its public address, and create an account there.
 
-## When Nothing Works
+- **"Publish your site to sign in":** publish the site first.
+- **"Sign in on your published site, outside this preview":** click **Open in a new tab**.
+- **You want to be the only one who can change things:** by default, every person who signs up has the same rights. See [A web app with accounts](/use-cases/saas-dashboard).
 
-### Roll Back
+If it fails on the public address, write to hello@kleap.co with that address, the message you read and the time.
 
-1. Go to version history
-2. Find a working version
-3. Restore it
-4. Try a different approach
+## Card payments do not work on my site
 
-### Start Fresh
+Card payments work on the published site only, once your Stripe account is connected. Open the project, then **Manage > Integrations** > **Stripe**, and read what it says:
 
-For severe issues:
+- **"Connected — your site can take payments":** publish the site again, and test on its public address.
+- **Finish setup:** Stripe still needs something from you. Click it.
+- **"Stripe is reviewing this account":** there is nothing more to do until Stripe has finished.
+- **"Stripe rejected this account":** only Stripe can change that decision.
 
-1. Create a new app
-2. Use a template as base
-3. Re-implement features carefully
-4. Test after each change
+If the shop still shows an order form instead of a card payment, type in the chat: "My Stripe account is connected. Replace the order form of the cart with the card payment." Then publish. More in [Stripe](/integrations/stripe).
 
-### Get Help
+## I reached my usage limit
 
-- **Discord** - Community support
-- **Email** - hello@kleap.co
-- **Docs** - Search for specific error
+When your usage is used up, your message is not lost: it waits in the box of the chat, and your published sites stay online. On the Free plan the usage comes back by itself, and the chat tells you when. With a paid plan, click **Top up** to add usage, or **Upgrade plan**. More in [Plans and usage](/introduction/plans-and-credits).
 
-<Card title="Error Reference" icon="circle-exclamation" href="/tips/error-reference">
-  Detailed guide to specific error messages
-</Card>
+## I bought usage and the bar still says 100%
+
+The usage bar only measures the usage of your plan. What you bought is a separate balance: the bar stays at 100% until its reset date, and your requests run on what you bought. More in [Plans and usage](/introduction/plans-and-credits).
+
+## There is a wrong phone number or address on my site
+
+When you do not give your details, Kleap can write examples in their place. Give the real ones in the chat: "Replace the phone number everywhere with …, the e-mail with … and the address with …". Then publish again.
+
+You can also do it by hand: **Edit**, click the text, then **Edit text**.
+
+## My site is suspended
+
+When a site is suspended, its files are kept and publishing is blocked. A red banner in the project gives the reason.
+
+Click **Contest** in that banner, or answer the e-mail we sent you. Say who you are and what your link with the site is. If the site shows a brand, add the address of that brand's official website. A person reads your message. More in [A site is suspended or publishing is blocked](/features/suspended-site).
+
+## I deleted a project by mistake
+
+A deleted project cannot be brought back, and there is no trash. A ZIP you exported before cannot be put back into Kleap either.
+
+You can start a new project: paste your texts, add your pictures, and attach a screenshot of the old site if you have one. If the site is still open somewhere at another address, see [Move an existing site to Kleap](/tips/migration-guide).
+
+## What to write to hello@kleap.co
+
+A message with these five things is the easiest to understand:
+
+1. The e-mail address of your Kleap account. If you can, write from that address.
+2. The address of the project: the one in your browser when the project is open.
+3. What you did, and what you expected.
+4. The exact words on the screen, or a screenshot.
+5. The day and the time.
+
+Never send a sign-in code, a card number or a secret key. You can also ask on [Discord](https://discord.gg/WhQrT8RneY).

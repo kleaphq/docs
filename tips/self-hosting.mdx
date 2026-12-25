@@ -1,224 +1,57 @@
 ---
-title: "Self Hosting"
-description: "Deploy your app to your own infrastructure"
+title: "Host your site outside Kleap"
+description: "Take the pages or the source files of your site out of Kleap, and see which parts still depend on Kleap."
 ---
 
-Kleap provides built-in hosting when you deliberately publish to
-`https://your-app.kleap.io`. But you own your code — it's a standard **Astro**
-project, so you can build it and host it anywhere that serves static or edge sites.
+## Take your site out of Kleap
 
-<Info>
-  Self-hosting means hosting the static Astro build. Features backed by Kleap
-  services — **Kleap Database**, **KleapForm** submissions, and built-in user
-  accounts — are provided by Kleap. If your site uses them, keeping the site on
-  Kleap Hosting is simplest; self-hosted copies would need those services to stay
-  reachable.
-</Info>
+You can take your site out of Kleap on every plan, and put it at another company. You do not need this to be online: Kleap hosts your site when you [publish](/features/publishing) it.
 
-## Getting Your Code
+| What you need | What to use |
+| --- | --- |
+| The finished pages, to put them at another hosting company | The ZIP file |
+| The source files, for a developer who goes on with the site | GitHub |
 
-### Export to GitHub
+## Download your site as a ZIP file
 
-1. Open **Manage > Integrations**
-2. Choose **GitHub** and click **Connect**
-3. Push your code to a repository
-4. Clone the repository locally
+The ZIP file holds the finished pages of your site: one `.html` file per page.
 
-<Frame caption="Connect GitHub from the Integrations catalog">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English" />
-</Frame>
+<Steps>
+  <Step title="Open the project and wait until you see your site">
+    The site must be loaded in the preview. If it is not, nothing happens when you click.
+  </Step>
+  <Step title="Click Publish, then the … button, then Export">
+    **Publish** is at the top right. The **…** button is called "More actions".
+  </Step>
+  <Step title="Choose ZIP archive">
+    Your browser downloads the file.
+  </Step>
+</Steps>
 
-```bash
-git clone https://github.com/you/your-app.git
-cd your-app
-```
+The styles, the scripts and the pictures of the project are inside the pages. On a page with very heavy pictures, some of them can be missing: open each page and check. Your own videos are not in the file.
 
-### Inspect Before Exporting
+The ZIP file does not hold the source files, and it cannot be put back into Kleap.
 
-Click **Manage**, then **View code**, to inspect the project before pushing it to GitHub.
+## Download one page, or make a PDF
 
-<Frame caption="Use View code to inspect the project source">
-  <img src="/images/tutorials/settings-menu.webp" alt="Kleap Settings menu in English showing View code" />
-</Frame>
+In the same **Export** window, **Export as HTML** downloads one page as a file. **Export as PDF** opens the print window of your browser: choose "Save as PDF" there.
 
-## Running Locally
+## Get the source files with GitHub
 
-### Prerequisites
+To get the source files of your site, connect GitHub: open the project, then **Manage > Integrations** > **GitHub**. Kleap copies the files to your GitHub account when you connect it, and again each time you publish. The site is an Astro project, with Tailwind CSS and React components.
 
-- Node.js 18.20.8+ (or 20+/22+)
-- npm or pnpm
+The secret keys of **Manage > Environment variables** are not copied. The steps are in [GitHub](/integrations/github). To only read the files, open **Manage > View code**.
 
-### Setup
+## What still depends on Kleap
 
-```bash
-npm install
-npm run dev
-```
-Visit `http://localhost:4321` (Astro's default dev port).
+Some parts of a site run on the services of Kleap, not in the files you take:
 
-### Build for Production
+- the forms: the messages kept in **Manage > Data** and the e-mails you receive,
+- the database and the accounts of your visitors,
+- the card payments connected in **Manage > Integrations**.
 
-Astro outputs a static site to the `dist/` folder:
+If your site uses them, the simplest is to leave it on Kleap. At another company, test each of them, or replace it with another service.
 
-```bash
-npm run build      # builds to ./dist
-npm run preview    # preview the production build locally
-```
+## Use your own domain without leaving Kleap
 
-## Hosting Options
-
-Any static or edge host works. Point it at the `dist/` output.
-
-### Cloudflare Pages
-
-1. Connect your GitHub repo
-2. Build command: `npm run build`
-3. Output directory: `dist`
-
-### Netlify
-
-```toml
-[build]
-  command = "npm run build"
-  publish = "dist"
-```
-
-### Vercel
-
-1. Import the GitHub repo
-2. Vercel auto-detects Astro
-3. Output directory: `dist`
-
-### Static Host / VPS
-
-`dist/` is plain static files — serve it with Nginx, Caddy, an S3 bucket +
-CDN, GitHub Pages, or any static host.
-
-```dockerfile
-# Simple static container
-FROM nginx:alpine
-COPY dist/ /usr/share/nginx/html
-EXPOSE 80
-```
-
-## Environment Variables
-
-Astro exposes variables prefixed with `PUBLIC_` to the browser via
-`import.meta.env`. If your site calls any external service, set its variables in
-your hosting platform:
-
-```bash
-PUBLIC_SOME_SERVICE_URL=https://...
-```
-
-<Warning>
-  Never commit `.env` files. Add them to `.gitignore` and configure secrets in
-  your hosting platform.
-</Warning>
-
-## Custom Domains
-
-### On Kleap Hosting
-
-If you stay on Kleap, point your domain with an **A record** to Kleap's proxy:
-
-```
-A record  @    178.104.71.55
-```
-
-Use an **A record on the root/apex domain** (root domains can't use CNAME), keep
-Cloudflare DNS in **DNS-only** mode if you use Cloudflare, and Kleap issues SSL
-automatically. You can also buy a domain directly in-app.
-
-### On Your Own Host
-
-Most platforms support custom domains from their dashboard:
-
-1. Add the domain in your host's dashboard
-2. Configure DNS per that host's instructions (A record for root, CNAME for subdomains)
-3. SSL is usually automatic
-
-## CI/CD Setup
-
-### GitHub Actions
-
-```yaml
-name: Deploy
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npm ci
-      - run: npm run build
-      # Add a step to publish ./dist to your platform
-```
-
-## Monitoring
-
-### Analytics
-
-Add analytics by including their script in your base layout:
-
-- **Plausible** - Privacy-focused
-- **Google Analytics** - Comprehensive
-- **PostHog** - Product analytics
-
-### Uptime Monitoring
-
-- **UptimeRobot** - Free monitoring
-- **Pingdom** - Professional monitoring
-- **Better Uptime** - Status pages
-
-## Performance
-
-A static Astro build is already fast — it ships HTML with minimal JavaScript
-(React only hydrates the interactive islands). To go further:
-
-- Put a **CDN** in front of your static host (Cloudflare, CloudFront, Fastly)
-- Keep images optimized and lazy-loaded
-- Limit interactive islands to what actually needs them
-
-## Comparison
-
-| Platform | Ease | Cost | Control |
-|----------|------|------|---------|
-| **Kleap Hosting** | ⭐⭐⭐ | Included | Low |
-| **Cloudflare Pages** | ⭐⭐⭐ | Free tier | Medium |
-| **Netlify** | ⭐⭐⭐ | Free tier | Medium |
-| **Static host / VPS** | ⭐ | $ | Full |
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Build fails">
-    - Check the Node.js version (18.20.8+, or 20+/22+)
-    - Verify all dependencies install (`npm ci`)
-    - Check any required environment variables are set
-    - Review build logs for the specific error
-  </Accordion>
-
-  <Accordion title="Pages 404 on my host">
-    - Make sure the publish/output directory is set to `dist`
-    - Serve `dist/` at the site root, not a subfolder
-    - Check your host supports clean URLs for static files
-  </Accordion>
-
-  <Accordion title="Kleap features stopped working">
-    - Forms, Kleap Database, and accounts are Kleap-backed services
-    - Self-hosted copies need those services to remain reachable, or you'll need
-      to replace them
-    - Keeping the site on Kleap Hosting avoids this entirely
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Publishing with Kleap" icon="rocket" href="/features/publishing">
-  The easiest deployment option
-</Card>
+You do not have to take your site out of Kleap to have your own address. With a paid plan, a site hosted by Kleap can use a domain you bought anywhere. See [Custom domains](/features/custom-domains).

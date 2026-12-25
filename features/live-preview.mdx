@@ -1,123 +1,78 @@
 ---
-title: "Live Preview"
-description: "See your app in real-time as you build"
+title: "Preview your site"
+description: "Look at your draft on every page, and fix a preview that does not load"
 ---
 
-The live preview shows your site as it's being built. Every change appears instantly, right inside the Kleap editor.
+## See your site while you build it
 
-## How It Works
+The preview shows your site as it is now in your project. On a computer it is on the right of the chat. On a phone it fills the screen. It updates when Kleap or you change something.
 
-Kleap builds your site with a real, ephemeral build and renders it live inside the editor. What you see in the preview is exactly what your visitors get once you publish.
+What you see there is a draft. Visitors see your changes only after you [publish](/features/publishing).
 
-- **Updates instantly** when the AI edits your code or you make a change
-- **Reflects the real build** — the same output as production, not a mockup
-- **Fully interactive** — click, type, and navigate like a live site
-
-Your site is built with **Astro 5** (static HTML), **Tailwind CSS v4**, and **React 19 islands** for interactivity — so the preview is fast and matches the published result.
-
-## Preview Panel
-
-The preview panel on the right side of the editor shows:
-
-- Your rendered site
-- Real-time updates as the AI (or you) edit code
-- Interactive elements (click, type, navigate)
-
-### Controls
-
-| Control | Action |
-|---------|--------|
-| **Refresh** | Reload the preview |
-| **Open in new tab** | View in full browser window |
-| **Device toggle** | Switch between desktop/tablet/mobile |
-| **URL bar** | Navigate to different pages |
-
-<Frame caption="Preview controls sit beside the editing and publishing actions">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap preview toolbar in English showing Refresh, Open, Edit, Settings, and Publish" />
+<Frame caption="An open project: the chat on the left, the preview on the right">
+  <img src="/images/tutorials/builder.webp" alt="A Kleap project with the chat on the left, the site on the right and the buttons at the top" />
 </Frame>
 
-## Keeping the Preview Fresh
+## Look at another page of your site
 
-The preview rebuilds automatically whenever your site changes. If it ever looks out of date:
+The menu above the preview shows the name of the page, for example **Home**. Open it to see every page of the site and choose one. On a phone, tap the gear at the top, then choose the page under **Pages**.
 
-1. **Send a new message** — any chat interaction rebuilds and refreshes it
-2. **Click Refresh** — in the preview panel
-3. **Reopen the app** — from your apps list
+You can also click the links and the menu of your site inside the preview.
 
-## Preview vs. Published Site
+## Reload the preview, or open it in its own tab
 
-The preview lives inside the editor and is only visible to you while you work. To get a permanent, public, shareable URL, [publish your app](/features/publishing).
+Next to the page menu there are two buttons. On a phone, both are in the gear menu at the top.
 
-Publishing is a **deliberate action**. Click **Publish** when the preview is ready. Later, click **Publish** again, then **Publish changes** whenever you want new changes to go live. An eligible published site lives at:
+- **Refresh** loads the preview again.
+- **Open** shows the draft in a new browser tab, on the same page. It is not the public site.
 
-```
-https://your-app.kleap.io
-```
+The address of that tab is made for you. To show the draft to someone else, use the share link, explained below.
 
-<Info>
-  Publishing does not use AI credits. Publishing availability, hosting, and published-project limits depend on your plan. Sites are served on a global edge network with automatic HTTPS. For custom domains, see [custom domains](/features/custom-domains).
-</Info>
+## See how your site looks on a phone
 
-## Testing Your App
+There is no button to switch the preview to a phone. Open your project on your phone, with the same account. Or click **Open** and make the browser window narrow: the site adapts to the width.
 
-### Interactive Testing
+If something does not look right on a phone, say it in the chat: "On a phone, the menu covers the title. Fix it."
 
-In the preview, you can:
+## Show your draft to someone before you publish
 
-- Click buttons and links
-- Fill out forms
-- Navigate between pages
-- Test responsive layouts
+To send a link to your draft, open the project, click **Publish** at the top right, then **…**, **Share link**, **Copy link**. It opens without a Kleap account. Your project must be "Public", which new projects on a paid plan are not. See [Show a site before publishing](/features/share-and-password).
 
-### Mobile Testing
+## What is different between the preview and the public site
 
-Click the device toggle to switch between:
+- **Your last changes**: the preview has them at once. The public site has them after you publish.
+- **Pages for signed-in visitors**: the preview shows them to you directly. On the public site, visitors must sign in first.
+- **Signing in**: the preview may say "Sign-in is not available in this preview frame". Publish the site and sign in there.
+- **Card payments**: they work on the published site only.
 
-- **Desktop** (1280px+)
-- **Tablet** (768px)
-- **Mobile** (375px)
+## The preview is blank or does not load
 
-### Console Access
+During the first minutes of a new project there is nothing to show yet: a first page appears after a minute or two. If the preview of an existing site does not load, your pages are still in the project. Do this:
 
-Open browser DevTools to see:
+<Steps>
+  <Step title="Click Try again or Refresh">
+    When the preview says "We can't show the preview right now.", click **Try again**. If the screen is blank, click **Refresh** at the top. Wait about 30 seconds.
+  </Step>
+  <Step title="Reload the page">
+    Reload Kleap in your browser. If it changes nothing, clear the cache of the browser or try another browser.
+  </Step>
+  <Step title="Ask Kleap to repair it">
+    Write in the chat: "The preview does not load. Find the problem and fix it."
+  </Step>
+</Steps>
 
-- Console logs
-- Network requests
-- JavaScript errors
+**Technical details**, under the message, gives the reason. If it says "This site is too large for the live preview", nothing is broken: publish the site to see it online.
 
-## Common Issues
+"This project isn't yours, or it no longer exists." means that you are signed in with another account, or that the project was deleted.
 
-<AccordionGroup>
-  <Accordion title="Preview not loading">
-    1. Check if you have a stable internet connection
-    2. Try refreshing the preview
-    3. Send a new message to rebuild the preview
-    4. Clear browser cache and reload
-  </Accordion>
+## My last change does not show in the preview
 
-  <Accordion title="Changes not showing">
-    1. Wait a few seconds for the rebuild to finish
-    2. Try refreshing the preview
-    3. Check for errors in the chat
-  </Accordion>
+- Check that Kleap has finished: the chat shows when it is still working.
+- Check that you are on the right page, with the menu above the preview.
+- Click **Refresh**.
 
-  <Accordion title="Slow preview">
-    Large sites or complex operations may take longer. Consider:
-    - Breaking changes into smaller steps
-    - Optimizing images and assets
-    - Removing unused code
-  </Accordion>
-</AccordionGroup>
+When Kleap cannot build the new state of the site, the preview keeps showing the last one that worked. Write in the chat: "The preview does not show the last change. Find the problem and fix it." To go back to an earlier state, use [Version history](/features/version-history).
 
-## Preview vs Production
+## Change something directly in the preview
 
-| Aspect | Preview | Production |
-|--------|---------|------------|
-| Where | Inside the editor | Public URL (`your-app.kleap.io`) |
-| Visibility | Only you, while editing | Public until unpublished, subject to the Terms of Service |
-| Purpose | Build and test | Live for visitors |
-| Output | Real build | Same build, on a global edge network |
-
-<Card title="Ready to go live?" icon="rocket" href="/features/publishing">
-  Publish your app to production
-</Card>
+Click **Edit**, then the text or the picture you want to change. See [Edit a page by hand](/features/element-selection).

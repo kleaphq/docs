@@ -1,154 +1,93 @@
 ---
-title: "Code Editor"
-description: "View and edit your app's source code"
+title: "See and change the code of your site"
+description: "Open the files of your project, change them by hand, and take them out of Kleap"
 ---
 
-While AI handles most code generation, you can view and understand the source code of your app at any time.
+## Open the code of your site
 
-## Accessing the Code
+You never need the code to use Kleap: the chat writes it for you. If you want to look at it or change it yourself, it is open on every plan.
 
-### Open the code view
+<Steps>
+  <Step title="Open View code">
+    Open your project, click **Manage** at the top, then **View code** at the end of the list. On a phone, tap the gear at the top, then **View code**.
+  </Step>
+  <Step title="Find the file">
+    Type a part of its name in "Filter files...". To find a word inside all the files, click the search icon above the list.
+  </Step>
+  <Step title="Click the file">
+    Its content opens next to the list. On a phone, it opens under the list.
+  </Step>
+</Steps>
 
-1. Click **Manage** at the top of the builder
-2. Choose **View code**, at the end of the list
-3. Select a file from the file browser
+To go back to your site, click **Preview** at the top. On a phone, it is in the gear menu.
 
-<Frame caption="View code opens the project files">
-  <img src="/images/tutorials/settings-menu.webp" alt="Kleap Settings menu in English with Project settings and View code" />
+<Frame caption="The entries of Manage, with View code at the end">
+  <img src="/images/tutorials/settings-menu.webp" alt="The list under Manage: Project settings, Integrations, Domains, SEO, Analytics, Data, Resources and limits, People, Environment variables and View code" />
 </Frame>
 
-The code view shows:
+## Change a file by hand
 
-- All project files
-- Folder structure
-- File types (astro, tsx, css, etc.)
+You can change any file of your site in **View code**. It does not use the AI and takes no usage.
 
-### Viewing Files
+<Steps>
+  <Step title="Type your change">
+    Open the file and write in it. An orange dot at the top right of the file means that the change is not saved yet.
+  </Step>
+  <Step title="Save">
+    Click the disk icon next to the dot. The dot disappears when the file is saved. There is no keyboard shortcut.
+  </Step>
+  <Step title="Look at the result">
+    Click **Preview** at the top of the project.
+  </Step>
+  <Step title="Publish">
+    If your site is online, visitors see the change after you [publish](/features/publishing) again.
+  </Step>
+</Steps>
 
-Click any file to view its contents:
+To add, rename or delete a file, right-click in the list of files on a computer. A folder offers **New File** and **New Folder**. A file or a folder offers **Rename** and **Delete**.
 
-- Syntax highlighting
-- Line numbers
-- Code formatting
+If the site no longer works after your change, bring back the copy named "Before file save" in [Version history](/features/version-history), or write in the chat: "The site is broken since I changed the file index.astro. Repair it."
 
-## File Structure
+## Know which file does what
 
-A typical Kleap app follows Astro conventions:
+A site made with Kleap is built with Astro, Tailwind CSS and React. The files you may want to open are these:
 
-```
-├── src/
-│   ├── pages/            # Pages and routes (.astro)
-│   │   └── index.astro   # Homepage
-│   ├── layouts/          # Shared layouts
-│   │   └── Base.astro    # Root layout (header, footer)
-│   ├── components/       # Reusable components (.astro + .tsx islands)
-│   └── styles/
-│       └── global.css    # Global styles (Tailwind v4)
-├── public/               # Static assets
-├── astro.config.mjs      # Astro config (managed by Kleap)
-└── package.json          # Dependencies
-```
+| Folder or file | What it holds |
+|---|---|
+| `src/pages/` | The pages of the site. `index.astro` is the home page |
+| `src/components/` | The blocks used on the pages |
+| `src/layouts/` | What surrounds every page |
+| `src/styles/global.css` | The colours and the fonts of the whole site |
+| `public/` | The pictures you added, and other files used as they are |
 
-## Understanding the Code
+Do not change `package.json`, `astro.config.mjs`, `tsconfig.json` or `wrangler.toml`: Kleap manages them.
 
-### Technologies Used
+You can also name a file in the chat: "In src/pages/index.astro, move the opening hours above the map."
 
-| Technology | Purpose |
-|------------|---------|
-| **Astro 5** | Static-first web framework, routing |
-| **Tailwind CSS v4** | Utility-first styling |
-| **React 19 islands** | Interactive components |
-| **TypeScript** | Type-safe JavaScript |
+## Add a library to your site
 
-### Key Files
+A library is ready-made code for one job, such as a chart or a map. There is nothing to install in Kleap: ask for the result in the chat, and Kleap adds the library when it needs one.
 
-- `src/pages/index.astro` - Your homepage
-- `src/layouts/Base.astro` - Root layout (header, footer)
-- `src/components/` - Your custom components
-- `src/styles/global.css` - Global styling
+- "Show the sales of the year as a bar chart."
+- "Put a map with our address on the Contact page."
+- "Let visitors download the quote as a PDF."
 
-## Editing Code
+You can ask for one by its name. Among those Kleap uses:
 
-<Warning>
-  Direct code editing is for advanced users. For most changes, use the AI chat instead.
-</Warning>
+| For | Libraries |
+|---|---|
+| Charts | Recharts, Chart.js, D3 |
+| Animation and 3D | Motion, GSAP, three.js |
+| Maps | Leaflet, MapLibre, Google Maps |
+| Forms and dates | React Hook Form, date-fns, Day.js |
+| Files | jsPDF, Papa Parse (CSV) |
 
-### When to Edit Directly
+Kleap works with a checked list of libraries. When one is not on the list, it is not added, and Kleap uses another one. You cannot choose the version.
 
-- Fixing typos in text
-- Minor CSS adjustments
-- Understanding how something works
-- Debugging issues
+## Download your site
 
-### How to Edit
+To download the finished pages of your site as HTML, ZIP or PDF, click **Publish** at the top right, then **…**, then **Export**. These files are the finished pages, not the source code. A ZIP cannot be put back into Kleap. See [Host your site outside Kleap](/tips/self-hosting).
 
-1. Open the file in the editor
-2. Make your changes
-3. Save (Ctrl/Cmd + S)
-4. Preview updates automatically
+## Get the source code of your site
 
-## Working with AI
-
-The AI can reference specific files:
-
-```
-Look at src/pages/index.astro and move the hero section
-above the features section
-```
-
-```
-In src/components/Header.astro, change the logo size
-```
-
-```
-Update the color scheme in src/styles/global.css
-```
-
-## Exporting Code
-
-### Push to GitHub
-
-1. Go to **Manage** > **Integrations**
-2. Choose **GitHub** and click **Connect**
-3. Connect your GitHub account
-4. Create or connect a repository
-5. Push your code
-
-<Frame caption="GitHub is available from the Integrations catalog">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English" />
-</Frame>
-
-### Download Files
-
-1. Click **Publish** (top-right), then the **…** button of the panel, then **Export**
-2. Choose **ZIP archive** (the whole site), **Export as HTML** (the current page) or **Export as PDF**
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Let AI handle complex changes">
-    For anything beyond simple text edits, describe what you want in chat. AI understands the full context.
-  </Accordion>
-
-  <Accordion title="Use version history">
-    If you break something, use [version history](/features/version-history) to roll back.
-  </Accordion>
-
-  <Accordion title="Learn the patterns">
-    Review AI-generated code to learn Astro and React patterns.
-  </Accordion>
-</AccordionGroup>
-
-## Code Quality
-
-AI-generated code follows best practices:
-
-- TypeScript for type safety
-- Component-based architecture
-- Responsive design patterns
-- Accessibility standards
-- Performance optimization
-
-<Card title="Export to GitHub" icon="github" href="/integrations/github">
-  Push your code to version control
-</Card>
+To have the source code, connect [GitHub](/integrations/github): **Manage** > **Integrations** > **GitHub**. It works on every plan. The files of the project are copied to your GitHub account when you connect it, then each time you publish. A developer can work on them there, and the changes come back into your project.

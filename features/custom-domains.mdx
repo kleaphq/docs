@@ -1,169 +1,103 @@
 ---
-title: "Custom Domains"
-description: "Connect your own domain to your published app"
+title: "Custom domains"
+description: "Show your Kleap site at your own name, such as yoursite.com."
 ---
 
-Give your app a professional identity by connecting your own domain.
+You can show your site at your own name, such as `yoursite.com`, instead of its kleap.io address. You need a [paid plan](https://kleap.co/pricing), Lite included, and a site that is already [online](/features/publishing).
 
-<Info>
-  Custom domains are available on **Pro plans and above**. [Upgrade to Pro](/features/overview) to unlock this feature.
-</Info>
+| Your case | What to do |
+| --- | --- |
+| You already have a domain, bought at another company | Follow the steps below |
+| You have no domain yet | [Buy one on Kleap](/features/domains-bought-on-kleap): there is nothing to set up |
+| You bought it on Kleap | Open **Manage > Domains** and click **Connect** next to its name |
 
-## Domain Options
+## Connect a domain you bought elsewhere
 
-### Kleap Subdomain (Free)
+To connect a domain bought at another company (GoDaddy, Namecheap, Cloudflare and others), you add two lines in its DNS settings at that company:
 
-Every published app gets a free URL:
+<Steps>
+  <Step title="Open Manage > Domains">
+    Open your project, then click **Manage > Domains**. On a phone, **Manage** is the small gear at the top, next to **Publish**.
+  </Step>
+  <Step title="Type your domain and click Connect">
+    Write it without `https://` or `www`, for example `yoursite.com`.
+  </Step>
+  <Step title="Add two A lines at the company where you bought the domain">
+    Open the DNS settings of the domain there, and add:
 
-```
-https://your-app-name.kleap.io
-```
+    | Type | Name | Value |
+    | --- | --- | --- |
+    | A | `@` | `178.104.71.55` |
+    | A | `www` | `178.104.71.55` |
 
-### Custom Domain (Pro)
+    Delete the other A, AAAA or CNAME lines that have the name `@` or `www`. Do not touch the MX lines: they are for your e-mail.
+  </Step>
+  <Step title="Wait">
+    Kleap checks by itself and marks the domain **Live** when it works. It can take up to 48 hours.
+  </Step>
+</Steps>
 
-Connect your own domain:
-
-```
-https://myapp.com
-https://app.mycompany.com
-```
-
-## Setting Up a Custom Domain
-
-### Step 1: Get a Domain
-
-You can purchase a domain directly in Kleap (**Manage > Domains**), or use one you already own from:
-
-- [Namecheap](https://namecheap.com)
-- [Cloudflare](https://cloudflare.com)
-- [GoDaddy](https://godaddy.com)
-
-### Step 2: Add Domain in Kleap
-
-1. Open your project in the builder and click **Manage** at the top
-2. Choose **Domains**
-3. Choose **Buy New**, **Transfer**, or **Connect Existing**
-4. Enter your domain (e.g., `myapp.com`)
-5. Copy the DNS records shown
-
-<Frame caption="Domains is one of the sections of Manage">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Domains settings in English" />
+<Frame caption="Manage > Domains">
+  <img src="/images/tutorials/domains.webp" alt="The Domains screen of a project, with the box to type a domain and the button Connect" />
 </Frame>
 
-### Step 3: Configure DNS
+Kleap sets up the secure connection (`https`) by itself. Always use A lines, never a CNAME.
 
-Add an **A record** at your domain registrar pointing to Kleap's server:
+## Connect a subdomain, such as shop.yoursite.com
 
-<Tabs>
-  <Tab title="Root Domain (myapp.com)">
-    | Type | Name | Value |
-    |------|------|-------|
-    | A | @ | 178.104.71.55 |
-    | A | www | 178.104.71.55 |
-  </Tab>
-  <Tab title="Subdomain (app.myapp.com)">
-    | Type | Name | Value |
-    |------|------|-------|
-    | A | app | 178.104.71.55 |
-  </Tab>
-</Tabs>
+To use a subdomain, type it in **Manage > Domains** and click **Connect**. Then add one A line at the company where you bought the domain: its name is the first part (`shop` for `shop.yoursite.com`), its value is `178.104.71.55`. The rest of your domain does not change.
 
-<Warning>
-  Kleap only supports **A records**. Do not use CNAME records for your root domain.
-</Warning>
+## My domain does not work
 
-<Info>
-  **Using Cloudflare?** Set the proxy status to **DNS only** (grey cloud icon, not orange). The Cloudflare proxy blocks SSL certificate generation via Let's Encrypt. See the [Cloudflare section](#domain-with-cloudflare) below for details.
-</Info>
+If your domain does not show your site, open the project, then **Manage > Domains**. When a line is wrong, the screen says "This domain needs one change at your registrar" and names the line. The registrar is the company where you bought the domain. The usual causes:
 
-### Step 4: Verify
+| Cause | What to do |
+| --- | --- |
+| An old AAAA line is still there ("Record to delete: AAAA") | Delete it at the registrar. |
+| An A line shows another number ("Record to change: A") | Replace the number by `178.104.71.55`. |
+| The domain uses Cloudflare with the orange cloud | Click the cloud to make it grey (**DNS only**) on both lines. |
+| The site is not online ("Please publish this app first") | [Publish it](/features/publishing), then connect the domain. |
+| Your plan ended, or a payment was refused ("paused because of an unpaid subscription") | Take or renew a paid plan: the domain comes back by itself. See below. |
+| You bought the domain on Kleap and did not confirm your e-mail address | Click the link in the e-mail, or **Resend verification email** in **Manage > Domains**. See [Confirm your e-mail address](/features/domains-bought-on-kleap#confirm-your-e-mail-address). |
+| "This domain is already registered to another app" | It is connected to another Kleap project. Remove it there, then connect it here. |
+| You changed the lines a short time ago | Wait: it can take up to 48 hours. |
 
-1. Return to Kleap settings
-2. Kleap automatically checks your DNS every 10 seconds
-3. Once detected, your SSL certificate is provisioned automatically
+Still not working? Write to hello@kleap.co with the name of the domain and the address of your project.
 
-<Info>
-  DNS changes typically take a few minutes to 48 hours to propagate worldwide.
-</Info>
+## What your visitors see
 
-## SSL Certificates
+Once your domain is connected, `www.yoursite.com` and the kleap.io address take visitors to `yoursite.com`.
 
-Kleap automatically provisions and renews SSL certificates via Let's Encrypt:
+You can connect several domains to the same project. The last one you connected is the main one. The others show the same site.
 
-- **Free SSL** - Included with all custom domains
-- **Auto-renewal** - Certificates renew automatically
-- **HTTPS enforced** - HTTP redirects to HTTPS
+## Move a domain to Kleap
 
-## Multiple Domains
+You do not have to move a domain to use it on Kleap: connecting it is enough. If you want Kleap to manage it, you can transfer it on any paid plan:
 
-You can connect multiple domains to one app:
+<Steps>
+  <Step title="Get the authorization code">
+    At the company where the domain is today, unlock the domain and copy its authorization code, also called EPP code.
+  </Step>
+  <Step title="Open Manage > Domains > Transfer">
+    Type the domain and the code, then click **Check**.
+  </Step>
+  <Step title="Fill in your details and pay">
+    Click **Transfer** and pay. The price adds one year to the domain.
+  </Step>
+</Steps>
 
-- `myapp.com` (primary)
-- `www.myapp.com` (alias)
-- `app.mycompany.com` (alias)
+A transfer usually takes 5 to 7 days. The domain is then connected to the project by itself.
 
-## Troubleshooting
+## What happens to my domain when my plan ends
 
-<AccordionGroup>
-  <Accordion title="Domain not verifying">
-    - Double-check the A record points to `178.104.71.55`
-    - Wait up to 48 hours for propagation
-    - Use [DNS Checker](https://dnschecker.org) to verify
-    - Ensure no conflicting A or CNAME records exist for the same name
-  </Accordion>
+A custom domain needs a paid plan. When the plan stops, your site stays online at its kleap.io address, and the domain stays yours:
 
-  <Accordion title="SSL certificate not issued">
-    - DNS must resolve to `178.104.71.55` first
-    - If using Cloudflare, make sure proxy is **OFF** (grey cloud / DNS only)
-    - Wait 10-15 minutes after DNS propagation
-  </Accordion>
+- **A payment is refused**: the domain is paused after the second refused try. It works again when the payment goes through.
+- **You cancel a plan paid by the month**: the domain does not stop at once. If you pay by card, it works until the end of the month you paid, then about 7 more days. If you pay with PayPal, it works about 7 days after you cancel. Kleap sends you two e-mails before it stops.
+- **You cancel a plan paid by the year**: the domain works until the end of the year you paid.
 
-  <Accordion title="www not working">
-    Add an A record for `www` pointing to `178.104.71.55`, same as the root domain.
-  </Accordion>
+With a new paid plan, the domain comes back by itself.
 
-  <Accordion title="Redirect loop">
-    - If using Cloudflare, disable the proxy (set to DNS only / grey cloud)
-    - Make sure you don't have conflicting CNAME and A records
-  </Accordion>
-</AccordionGroup>
+## Remove a domain
 
-## Domain with Cloudflare
-
-If using Cloudflare as your DNS provider:
-
-1. Add an **A record** pointing to `178.104.71.55`
-2. Set proxy status to **DNS only** (grey cloud icon)
-3. Wait for the SSL certificate to be issued (usually under 10 minutes)
-
-<Warning>
-  **Do not enable the Cloudflare proxy (orange cloud)** when first setting up your domain. The proxy blocks SSL certificate generation via Let's Encrypt. You can re-enable it after your site is live, but DNS only mode is recommended.
-</Warning>
-
-## Removing a Domain
-
-1. Go to **Manage** > **Domains**
-2. Click the trash icon next to the domain
-3. Confirm removal
-4. Update or remove DNS records at your registrar
-
-## Best Practices
-
-<CardGroup cols={2}>
-  <Card title="Use subdomains for apps" icon="sitemap">
-    Keep `mycompany.com` for your main site, use `app.mycompany.com` for the Kleap app.
-  </Card>
-  <Card title="Set up www" icon="arrow-right">
-    Add an A record for both `@` and `www` to cover both variants.
-  </Card>
-  <Card title="Monitor expiration" icon="calendar">
-    Set reminders for domain renewal to avoid losing your URL.
-  </Card>
-  <Card title="Use DNS only on Cloudflare" icon="shield">
-    Keep the grey cloud (DNS only) for reliable SSL certificate provisioning.
-  </Card>
-</CardGroup>
-
-<Card title="Publish Your App First" icon="rocket" href="/features/publishing">
-  You need a published app before adding a custom domain.
-</Card>
+To remove a domain from a project, open **Manage > Domains**, click the trash icon next to the domain and confirm. Your site stays online at its kleap.io address.

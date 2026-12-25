@@ -1,0 +1,87 @@
+---
+title: "Use Kleap from ChatGPT, Claude or Cursor"
+description: "Connect Kleap to your AI assistant, then build, change and publish your sites from its chat."
+---
+
+## What you can do with Kleap in ChatGPT, Claude or Cursor
+
+Once Kleap is connected to your AI assistant, you ask the assistant and it works in your Kleap account. It can build a site, change it, publish it, read its visitors and form messages, and search for a domain. Buying a domain always goes through a payment link that you pay yourself.
+
+Every Kleap account can do it, Free included. The connection uses MCP, a common way to plug a service into an assistant. You sign in to Kleap in your browser: there is no key to copy. The guides are also on [kleap.co/mcp](https://kleap.co/mcp).
+
+## Connect Kleap to Claude
+
+To connect Kleap to Claude, start from your Kleap settings:
+
+<Steps>
+  <Step title="Open your connectors">
+    Signed in to Kleap, open [Settings > Connectors](https://kleap.co/settings/connectors).
+  </Step>
+  <Step title="Click Connect to Claude">
+    Claude opens with Kleap already filled in. Confirm to add it.
+  </Step>
+  <Step title="Approve">
+    Sign in to Kleap and approve.
+  </Step>
+  <Step title="Try it">
+    Ask Claude: "List my Kleap sites."
+  </Step>
+</Steps>
+
+To add it by hand, add a custom connector in Claude's settings with the address `https://kleap.co/api/mcp/claude`. With a Claude Team or Enterprise plan, only an admin of your organization can add a connector.
+
+## Connect Kleap to ChatGPT
+
+To connect Kleap to ChatGPT, use ChatGPT on the web:
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+**, then **Add custom MCP server**.
+2. Name it Kleap, paste the address `https://kleap.co/api/mcp` and choose OAuth.
+3. Accept the warning and create it.
+4. Install it from your plugins, then sign in to Kleap and approve.
+
+Kleap is not in ChatGPT's own app list. OpenAI decides which ChatGPT plans can add a server like this, and it has renamed this screen several times, so the words you see may differ.
+
+## Connect Kleap to Cursor, Claude Code or Codex
+
+Cursor, Claude Code and Codex all use the same address: `https://kleap.co/api/mcp`.
+
+<Tabs>
+  <Tab title="Cursor">
+    Add this to the file `~/.cursor/mcp.json`, then turn on **kleap** in Cursor's MCP settings and sign in.
+
+    ```json
+    {
+      "mcpServers": {
+        "kleap": { "url": "https://kleap.co/api/mcp" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Claude Code">
+    Run this command, then type `/mcp` in Claude Code and sign in.
+
+    ```bash
+    claude mcp add --transport http --scope user kleap https://kleap.co/api/mcp
+    ```
+  </Tab>
+  <Tab title="Codex">
+    Run these two commands. The second one opens the sign-in.
+
+    ```bash
+    codex mcp add kleap --url https://kleap.co/api/mcp
+    codex mcp login kleap
+    ```
+  </Tab>
+</Tabs>
+
+In another assistant, add a remote MCP server (type "Streamable HTTP") with the same address.
+
+## What Kleap costs when you use it from an assistant
+
+Connecting Kleap to an assistant is free. Building a site, or asking Kleap's AI for a change, takes usage from your [Kleap plan](/introduction/plans-and-credits). Publishing takes none, and neither do files the assistant writes itself. When you have no usage left, a new build is refused.
+
+A first build takes several minutes, so let the assistant wait for it.
+
+## Disconnect Kleap from an assistant
+
+To disconnect Kleap from ChatGPT, Claude or Cursor, remove Kleap in that assistant's own settings. There is no button for it in Kleap.

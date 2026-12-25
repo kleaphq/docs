@@ -1,258 +1,91 @@
 ---
 title: "Glossary"
-description: "Definitions of common terms"
+description: "The words you meet in Kleap, each explained in one or two sentences."
 ---
 
-Quick reference for terms used in Kleap and web development.
-
-## A
-
-### API (Application Programming Interface)
-A way for different software applications to communicate. Kleap sites are static-first; server-side logic and data are handled by the built-in Kleap Database when you need them.
-
-### API Route
-A server-side endpoint that handles HTTP requests (a common pattern in traditional web frameworks). Kleap sites are static — use the built-in Kleap Database for dynamic behavior instead.
-
-### app_files
-Kleap's managed store and source of truth for every file in your site. Kleap versions your files for you — there's no repo, sandbox, or local checkout to manage.
-
-### Astro
-The web framework Kleap builds with. Astro 5 produces fast, static-first sites (Tailwind CSS v4, TypeScript) and hydrates interactive React "islands" only where needed.
-
-### Authentication
-The process of verifying a user's identity, typically through login with email/password or OAuth.
-
-### Authorization
-Determining what an authenticated user is allowed to do. Different from authentication.
-
-## B
-
-### Build
-The process of compiling your app into optimized files for production deployment.
-
-### Bundle
-The compiled JavaScript files that are sent to the browser.
-
-## C
-
-### CDN (Content Delivery Network)
-A network of servers distributed globally that serves your content from the nearest location to users.
-
-### Client Component
-A React component that runs in the browser. In Astro, add a `client:*` directive (e.g. `client:load`, `client:visible`) to hydrate it as an island.
-
-### CORS (Cross-Origin Resource Sharing)
-Security mechanism that controls which domains can access your API.
-
-### Credit
-The unit of usage in Kleap. Each AI interaction consumes credits based on complexity.
-
-### CRUD
-Create, Read, Update, Delete - the four basic database operations.
-
-## D
-
-### Deployment
-The process of publishing your app to make it accessible on the internet.
-
-### DNS (Domain Name System)
-The system that translates domain names (example.com) to IP addresses.
-
-### DOM (Document Object Model)
-The programming interface for HTML documents that allows JavaScript to manipulate page content.
-
-## E
-
-### Edge Function
-Serverless functions that run at the edge (close to users) for faster response times.
-
-### Environment Variable
-A variable set outside your code that configures behavior (like API keys).
-
-## F
-
-### Favicon
-The small icon that appears in browser tabs for your website.
-
-### Framework
-A pre-built structure that provides common functionality. Kleap builds sites with Astro.
-
-### Frontend
-The client-side part of an application that users interact with directly.
-
-## G
-
-### Git
-Version control system for tracking code changes.
-
-### GitHub
-A platform for hosting Git repositories and collaborating on code.
-
-## H
-
-### Hook
-In React, functions that let you use state and other features in functional components (useState, useEffect, etc.).
-
-### Hot Reload
-Automatic browser refresh when you make code changes during development.
-
-### HTTPS
-Secure version of HTTP that encrypts data in transit.
-
-### Hydration
-The process where React takes over server-rendered HTML and makes it interactive.
-
-## I
-
-### IDE (Integrated Development Environment)
-A software application for writing code. Kleap has a built-in code editor.
-
-### Island
-An interactive component (such as a React island) hydrated on an otherwise static Astro page. Only islands ship JavaScript, keeping pages fast.
-
-## J
-
-### JSX
-JavaScript XML - syntax extension that lets you write HTML-like code in JavaScript.
-
-### JWT (JSON Web Token)
-A secure way to transmit information between parties, commonly used for authentication.
-
-## K
-
-### Kleap
-AI-powered platform for building Astro websites using natural language.
-
-### Kleap Database
-Kleap's optional built-in database: a managed database that keeps each user's data private, with built-in email/password accounts. Enable it on demand — there's no external database to connect.
-
-## L
-
-### Lazy Loading
-Technique of loading content only when needed, improving initial load time.
-
-### Layout
-A component that wraps pages to share common structure (header, footer, meta). Astro sites use layout components for this.
-
-## M
-
-### Metadata
-Data about your page (title, description) used by search engines and social media.
-
-### Migration
-A database change script that modifies the schema.
-
-### Middleware
-Code that runs between a request and response, often for auth or redirects.
-
-## N
-
-### Node.js
-JavaScript runtime that allows JavaScript to run on servers.
-
-### NPM (Node Package Manager)
-Tool for installing and managing JavaScript packages.
-
-## O
-
-### OAuth
-Standard for authorization that allows users to grant access without sharing passwords.
-
-### OG (Open Graph)
-Protocol for controlling how your content appears when shared on social media.
-
-## P
-
-### Preview
-The live view of your site while you build in Kleap — a real, ephemeral Astro build rendered in the editor.
-
-### Production
-The live version of your app that real users access.
-
-### Props
-Properties passed to React components.
-
-### PWA (Progressive Web App)
-A web app that can be installed on devices and work offline.
-
-## R
-
-### React
-JavaScript library for building user interfaces. In Kleap, React powers interactive islands on Astro pages.
-
-### Responsive Design
-Design approach that adapts to different screen sizes.
-
-### REST (Representational State Transfer)
-Architectural style for designing networked applications.
-
-### Route
-A URL path that maps to a specific page or API endpoint.
-
-## S
-
-### SaaS (Software as a Service)
-Software delivered over the internet on a subscription basis.
-
-### Sandbox
-An isolated environment for running code. Kleap previews Astro sites with an ephemeral in-editor build, so there's no persistent sandbox to manage.
-
-### Schema
-The structure of your database (tables, columns, relationships).
-
-### SEO (Search Engine Optimization)
-Practices to improve your site's visibility in search results.
-
-### Server Component
-A React component that renders on the server (a concept in some frameworks). Kleap sites are static Astro, rendered ahead of time.
-
-### Serverless
-Computing model where the cloud provider manages servers automatically.
-
-### SSR (Server-Side Rendering)
-Rendering pages on the server before sending to the browser.
-
-### State
-Data that determines a component's behavior and rendering.
-
-## T
-
-### Tailwind CSS
-Utility-first CSS framework. Kleap styles Astro sites with Tailwind CSS v4.
-
-### Template
-Pre-built starting point for creating new apps.
-
-### TypeScript
-JavaScript with static type checking, used by Kleap apps.
-
-## U
-
-### UI (User Interface)
-The visual elements users interact with.
-
-### URL (Uniform Resource Locator)
-Web address that points to a specific resource.
-
-### UX (User Experience)
-The overall experience a user has with your application.
-
-## V
-
-### Version Control
-System for tracking changes to code over time (like Git).
-
-### Version History
-Record of changes made to your app over time.
-
-## W
-
-### Webhook
-HTTP callback that sends data when an event occurs.
-
-### WebSocket
-Protocol for real-time, two-way communication between client and server.
-
-## Need More Terms?
-
-Missing a definition? Let us know on Discord or email hello@kleap.co.
+## Words about a project
+
+These words name what you see when you open a project in Kleap:
+
+- **Project**: everything about one site, with its pages, its conversations, its files and its settings. Your projects are at [kleap.co/#my-apps](https://kleap.co/#my-apps).
+- **Chat**: the place where you write to Kleap to ask for a change. See [The chat of your project](/features/ai-chat).
+- **Preview**: your site as it looks now, inside the project. See [Preview your site](/features/live-preview).
+- **Draft**: the changes that your visitors do not see yet. They see them after you publish.
+- **Manage**: the button that opens the settings of the project. On a phone, it is the small gear at the top.
+- **Edit**: the button to change a text, a picture or a button by hand, without the AI. See [Edit a page by hand](/features/element-selection).
+- **Theme**: a set of colours for the whole site. The button appears only on sites whose colours can be swapped.
+- **Comment**: a remark that you pin on the page. **Send to Kleap** sends all your remarks in one message.
+- **Version**: a copy of your site that Kleap saved. **Restore** brings it back. See [Version history](/features/version-history).
+- **Skill**: a set of instructions that you add to a site. Kleap follows it each time it works on this site.
+
+## Words about putting a site online
+
+These words are on the screens you use to publish a site. See [Publish your site](/features/publishing).
+
+- **Publish**: to put your site online, so that everybody can open it.
+- **Publish changes**: to put your latest changes online, when the site is already online.
+- **Deploy live**: the last button to click. Nothing is online before it.
+- **Unpublish**, or **Take offline**: to stop showing the site. The project stays in Kleap.
+- **kleap.io address**: the free address of a published site, such as `your-project.kleap.io`.
+- **"Made with Kleap" badge**: the small mark on a published site. Pro customers can hide it.
+- **Export**: to take a copy of your site out of Kleap.
+
+## Words about domain names
+
+These words appear when you show a site at your own address. See [Custom domains](/features/custom-domains) and [Domains bought on Kleap](/features/domains-bought-on-kleap).
+
+- **Domain**: your own address on the internet, such as `yoursite.com`.
+- **Subdomain**: an address made from your domain, such as `shop.yoursite.com`.
+- **Registrar**: the company where you bought the domain.
+- **DNS**: the settings of a domain, at the company where you bought it. They say which site the domain shows.
+- **A line**, or A record: one line of these settings. For a site made with Kleap, its value is `178.104.71.55`.
+- **https**: the secure connection between your site and your visitors. Kleap sets it up by itself.
+
+## Words about who can see or change a project
+
+These words say who can see, copy or change a project in Kleap:
+
+- **Public**: Kleap can show the project on its own pages. On the Free plan, every project is Public.
+- **Personal**: the project has no page on Kleap, and nobody else can copy it. Its published site stays online. It needs a paid plan.
+- **Kleap community**: the projects that other people can see on Kleap and copy. You can take yours out on every plan.
+- **Remix**: to make your own copy of somebody else's project.
+- **Discover** and **Launches**: the gallery of Kleap, and its monthly contest. See [Discover, Launches and Remix](/features/discover-and-launches).
+- **Owner, Admin, Editor, Viewer**: what a person can do in a project. See [Work with other people](/features/collaboration).
+
+## Words about plans and usage
+
+These words are about what you pay and what you use. See [Plans and usage](/introduction/plans-and-credits).
+
+- **Free, Lite, Pro**: the three plans of Kleap.
+- **Usage**: the work the AI does for you, shown as a percentage of what your plan includes.
+- **Top-up**: usage that you buy once, on top of a paid plan.
+- **AI model**: the AI that answers in the chat. See [AI models](/integrations/ai-models).
+- **Kleap Turbo**: the model that Kleap chooses first on Free and Pro. While the chat shows **Free Turbo**, your messages take no usage.
+
+## Names you meet at Kleap
+
+- **Casper**: the AI that answers in the [support chat](/introduction/contact-support).
+- **Kleo**: the name at the end of the letters Kleap sends you about your site. See [Your account](/account/your-account#you-received-a-letter-signed-kleo).
+- **Background agent**: a task that Kleap does for you on a schedule. See [Ask Kleap to work on a schedule](/features/background-agents).
+
+## Words about data and other services
+
+These words appear when your site keeps data, or works with another service:
+
+- **Form**: the boxes a visitor fills in to write to you. You read the messages in **Manage > Data**. See [Forms and messages](/features/forms-data).
+- **Kleap Database**: the place where a site keeps its data and the accounts of its visitors. See [Kleap Database](/integrations/database).
+- **Integration**: a service that you connect in **Manage > Integrations**. See [Integrations](/integrations/overview).
+- **Composio**: the service Kleap uses to connect other apps. Its name can appear on the sign-in page when you connect one.
+- **Stripe**: the service that takes the payments of your customers. The money goes to your own Stripe account. See [Payments](/integrations/stripe).
+- **API key**: a secret code that lets one service use another. Never put it on a page of your site.
+- **Environment variables**: the place where a project keeps its secret codes, in **Manage > Environment variables**. A name that starts with `PUBLIC_` can be read by your visitors.
+- **Webhook**: an address where Kleap sends each new form message, for another tool. See [API key, Zapier, Make and n8n](/integrations/api-and-automations).
+- **MCP**: what lets ChatGPT, Claude or Cursor work on your Kleap sites. See [Use Kleap from ChatGPT, Claude or Cursor](/integrations/chatgpt-claude-mcp).
+- **GitHub**: a service that keeps the source files of your site, for a developer. See [GitHub](/integrations/github).
+
+## Words about Google and phones
+
+- **SEO**: the work that helps people find your site on Google. See [Be found on Google](/tips/seo).
+- **Sitemap**: the list of your pages, for Google. Kleap makes it when you publish, at `/sitemap-index.xml`.
+- **Google Search Console**: the service of Google that shows how your site appears in its results. To connect it, your site needs its own domain.
+- **Web app on the home screen**, or PWA: a site that people add to the home screen of their phone. It opens there like an app. See [Phones](/tips/mobile-apps).

@@ -1,279 +1,78 @@
 ---
-title: "E-commerce Store"
-description: "Build an online store"
+title: "Make an online shop"
+description: "The messages to write, what works before you connect Stripe, how to take card payments, and what a shop made with Kleap does not do."
 ---
 
-Create an online store to sell products with shopping cart and checkout.
+You can make a shop with a cart, delivery and card payment, on every plan. Card payment needs your own Stripe account. Kleap takes no commission on your sales.
 
-## What We're Building
+## Write the first message for your shop
 
-An e-commerce store with:
-
-- Product catalog with categories
-- Product detail pages
-- Shopping cart
-- Checkout with Stripe
-- Order confirmation
+Give your real products, prices and delivery rules from the start. Write the message in the box of [kleap.co](https://kleap.co), and add your photos and your price list (Excel, CSV or PDF) with **Add photos & files**.
 
-## Prerequisites
-
-- Kleap account
-- Stripe account (for checkout)
-
-Product data can be hardcoded in your site or stored in **Kleap Database** — a managed database built into Kleap (no separate account to connect).
-
-## Step 1: Store Your Products
+You can start from this example: "An online shop for my handmade mugs. Products, prices and photos are in the files. Each mug exists in blue and white. Delivery in France and Belgium, 5 euros. Pages: home, one page for each product, cart, about me, contact."
 
-<Frame caption="Start the store from a focused product prompt and choose Web app or site">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
+If you give no price, Kleap can write example prices. Replace them before you open the shop.
 
-Your catalog can live in one of two places:
-
-- **Static data** — hardcode the product list in your site. Simplest, great for a small catalog that rarely changes.
-- **Kleap Database** — a managed database built into Kleap (no separate account). Best when you want to add or edit products without redeploying.
-
-### Option: Kleap Database
-
-```
-Enable Kleap Database and create a products table:
-
-products
-   - id (uuid, primary key)
-   - name (text)
-   - description (text)
-   - price (numeric)
-   - image_url (text)
-   - category (text)
-   - inventory (integer)
-   - created_at (timestamp)
-
-Make products publicly readable.
-```
-
-Orders and payments are handled by Stripe's hosted checkout (Step 5), so you don't need orders tables in your site — Stripe records every order for you.
-
-### Add Sample Products
-
-```
-Add 6 sample products (static data or in Kleap Database):
-- Mix of different categories
-- Realistic prices
-- AI-generated or your own product images
-```
-
-## Step 2: Product Catalog
+## What your shop does before you connect Stripe
 
-### Homepage
+A new shop takes orders without a payment. Visitors put several products in the cart, choose a size or a colour, see the total with the delivery fee, then send an order form with their address.
 
-```
-Create an e-commerce homepage with:
-- Hero banner with featured products or sale
-- Category navigation
-- Featured products grid (4-6 items)
-- "View All Products" link
-```
-
-### Products Page
-
-```
-Create a products page that:
-- Shows all products in a responsive grid
-- Has category filter tabs
-- Has sort options (price, newest)
-- Shows product cards with image, name, price, add to cart
-- Handles empty state
-```
-
-### Product Card
-
-```
-Create a product card component with:
-- Product image (hover zoom effect)
-- Product name
-- Price display
-- "Add to Cart" button
-- Quick view option
-- Sale badge (if discounted)
-```
+You receive each order by e-mail, and you find it in **Manage > Data**. You agree on the payment with the buyer yourself.
 
-## Step 3: Product Detail Page
+## Take card payments in your shop
 
-```
-Create a product detail page at /products/[id] with:
-- Large product image gallery
-- Product name and price
-- Full description
-- Quantity selector
-- "Add to Cart" button
-- Related products section
-- Back to products link
-```
+To be paid by card, connect your Stripe account. Only the owner of the project can do it, and there is no key to copy.
 
-### Image Gallery
+<Steps>
+  <Step title="Open Manage > Integrations > Stripe">
+    Open the project first. In the chat, the card "Connect Stripe to get paid" opens the same screen.
+  </Step>
+  <Step title="Choose your country, then click Enable payments">
+    The country of the account cannot be changed later. If Stripe is already connected to another of your projects, click **Use my existing Stripe account**.
+  </Step>
+  <Step title="Finish the steps on Stripe">
+    Come back when Stripe says it is done. The screen must say "Connected — your site can take payments".
+  </Step>
+  <Step title="Ask for the card payment in the chat">
+    "My Stripe account is connected. Replace the order form of the cart with the card payment, with delivery in France and Belgium."
+  </Step>
+  <Step title="Publish, then buy something">
+    Card payment works on the published site only. Place a real order on the public address to check it.
+  </Step>
+</Steps>
 
-```
-Add an image gallery to product pages:
-- Main large image
-- Thumbnail strip below
-- Click thumbnail to change main image
-- Lightbox on click
-```
+After each paid order, the buyer and you receive an e-mail. Yours gives the products, the total, the buyer and the delivery address.
 
-## Step 4: Shopping Cart
-
-### Cart State
-
-```
-Implement shopping cart functionality:
-- Store cart in localStorage (persists across sessions)
-- Add to cart function
-- Remove from cart function
-- Update quantity function
-- Calculate totals
-```
-
-### Cart Sidebar
-
-```
-Create a cart sidebar/drawer that:
-- Opens when clicking cart icon
-- Shows list of cart items
-- Each item shows: image, name, quantity, price, remove button
-- Shows subtotal
-- Has "Continue Shopping" and "Checkout" buttons
-- Shows empty cart message when empty
-```
-
-### Cart Icon
-
-```
-Add a cart icon to the navigation that:
-- Shows current item count badge
-- Opens cart sidebar on click
-- Updates dynamically when items added
-```
+## The shop still shows an order form
 
-## Step 5: Checkout with Stripe
+If the order form is still there after you connected Stripe, at least one product has no price in Stripe. Type in the chat: "Every product must be paid by card. Create the missing prices in Stripe and remove the order form." Then publish again.
 
-Your store is a static Astro site, so checkout runs on Stripe's hosted pages. You only ever use your Stripe **publishable** key — no secret key (`sk_...`) and no server code live in your site.
+## Follow your orders and give a refund
 
-### Set Up Stripe
+The orders paid by card are in your own Stripe account: open the Stripe website to see the payments, give a refund or change your bank account. The orders sent with the order form are in **Manage > Data**.
 
-1. In your Stripe Dashboard, create a **Payment Link** or **Buy Button** for each product (or a **Pricing Table** for a set of products).
-2. Copy each product's link or Buy Button embed snippet.
-
-### Add Checkout
-
-```
-Wire up checkout:
-- Point each product's "Buy" action to its Stripe Payment Link (or embed the Buy Button)
-- Clicking Buy sends the shopper to Stripe's hosted checkout page
-- Stripe collects payment and shipping details, then emails a receipt
-- After payment, Stripe redirects back to a success page on your store
-```
-
-<Note>
-  Stripe Payment Links and Buy Buttons each sell one product (or a fixed bundle). A fully dynamic cart that totals arbitrary items into a single Stripe Checkout Session needs a backend beyond a static site — for that, use a Payment Link per product, a Stripe Pricing Table, or add a small server/serverless function as an advanced step.
-</Note>
-
-### Order Confirmation
-
-```
-Create an order confirmation / success page that:
-- Shows after Stripe redirects back from a successful payment
-- Thanks the customer
-- Includes a "Continue Shopping" button
-```
-
-Stripe emails the receipt and records the order in your Stripe Dashboard.
-
-## Step 6: Orders (Optional)
-
-Every order and payment lives in your **Stripe Dashboard** — view orders, payment status, and customer details there without adding anything to your site.
-
-An in-app orders page or admin panel (past orders, status updates, sales stats) needs to read payment data from a backend, which is beyond a static site. Use the Stripe Dashboard for order management, or add a small server/serverless layer as an advanced step.
-
-## Step 7: Polish
-
-### Loading States
-
-```
-Add loading states:
-- Product grid skeleton while loading
-- Button spinner when adding to cart
-- Checkout button loading state
-```
-
-### Error Handling
-
-```
-Add error handling:
-- Show error if product fails to load
-- Handle out of stock items
-- Display payment errors gracefully
-```
-
-### Mobile Optimization
-
-```
-Optimize for mobile:
-- Full-screen cart on mobile
-- Touch-friendly product gallery
-- Mobile-optimized checkout
-- Easy quantity adjustments
-```
-
-## Step 8: Launch
-
-### Pre-Launch Checklist
-
-- [ ] All products display correctly
-- [ ] Add to cart works
-- [ ] Cart updates correctly
-- [ ] Buy buttons open Stripe checkout
-- [ ] Payment processes successfully
-- [ ] Order confirmation shows
-- [ ] Mobile works well
-
-### Deploy
-
-1. Click **Publish**
-2. Test checkout in Stripe test mode
-3. Switch your Payment Links / Buy Buttons to live mode
-4. Connect a custom domain
-
-<Frame caption="Publish the reviewed store from the English deployment panel">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
-
-<Frame caption="Connect the final domain from Manage > Domains">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Domains settings in English" />
-</Frame>
-
-## Enhancements
-
-After launching, consider adding:
-
-- **User accounts** - Save shipping info, order history
-- **Reviews** - Product ratings and reviews
-- **Wishlists** - Save products for later
-- **Search** - Search products by name
-- **Inventory tracking** - Update stock on purchase
-- **Email notifications** - Order confirmation emails
-- **Discount codes** - Coupon system
-
-## Complete Prompt Flow
-
-1. Database setup
-2. Homepage with featured products
-3. Products listing page
-4. Product detail page
-5. Shopping cart functionality
-6. Stripe checkout (Payment Links / Buy Buttons)
-7. Order confirmation
-8. Polish and mobile optimization
-
-<Card title="Stripe Integration" icon="credit-card" href="/integrations/stripe">
-  Complete Stripe setup guide
-</Card>
+## Sell files, courses or subscriptions
+
+Your shop can also sell things that are not shipped, with the card payment connected:
+
+- **A file or an access:** the buyer gets the link on the thank-you page and by e-mail. Type: "After the payment, give this file to the buyer."
+- **A subscription:** type "Sell this course as a subscription of 15 euros a month."
+- **Products you already have in Stripe:** type "Use the products of my Stripe account."
+
+## Show the products of a Shopify store
+
+If you already have a Shopify store, you can show its products on your Kleap site and keep the payment at Shopify. Type in the chat: "Connect my Shopify store and show its products." A card asks for the public address of the store and its public storefront token, which you find in Shopify.
+
+## What a shop made with Kleap does not do
+
+- **Count the stock.** There is no ready-made stock counter. You can ask for one in the chat, as a special part of your site.
+- **Import a shop.** Products, orders and customers of another shop are not imported. Give your list of products in a file: see [Move an existing site to Kleap](/tips/migration-guide).
+- **Connect PayPal.** You can only add a link or a button that opens your PayPal page.
+- **Supply products.** Kleap makes the site. You find, store and send the products.
+
+## Before you open your shop
+
+- The prices, the delivery fees and the photos are the real ones, and no example is left.
+- Your name, your address and a way to contact you are on the site.
+- The pages your country asks for are there, such as the terms of sale and the return rules. Kleap can write a first version. Read it, and ask a professional if you are not sure.
+- You have placed an order yourself, on the published site.
