@@ -1,133 +1,74 @@
 ---
 title: "Welcome to Kleap"
-description: "Turn an idea into a live website, app, store, or internal tool with AI"
+description: "What Kleap makes, how it works, and where to start."
 ---
 
-Kleap is an AI builder for real digital products. Describe what you want in plain language, refine it through conversation, and publish it without setting up a development stack or deployment pipeline.
+Kleap is an AI that builds what you describe: a website, an online shop, a web app, a video, pictures, slides, a document or a logo. You write what you want on [kleap.co](https://kleap.co), in your own words. You do not need to know how to code.
 
-<Frame caption="One idea can become a website, a web app, or a mobile-friendly storefront">
-  <img
-    src="/images/kleap-from-idea-to-products.webp"
-    alt="An idea flowing from a conversational prompt into a website, an app dashboard, and a mobile storefront"
-  />
+<Frame caption="A project in Kleap: the chat on the left, the site on the right">
+  <img src="/images/tutorials/builder.webp" alt="An open project in Kleap, with the chat on the left, the site on the right and the buttons at the top" />
 </Frame>
 
-## What can you build?
+## What you can make with Kleap
+
+Everything starts from the same box on [kleap.co](https://kleap.co). Kleap understands from your words what to make.
 
 <CardGroup cols={2}>
-  <Card title="Websites & landing pages" icon="browser">
-    Launch a fast, responsive site for a business, campaign, portfolio, or new idea.
+  <Card title="Websites" icon="browser" href="/introduction/getting-started">
+    A site for a business, a portfolio, a blog, a landing page
   </Card>
-  <Card title="Web apps & SaaS products" icon="window">
-    Build interactive products with pages, dashboards, accounts, and application logic.
+  <Card title="Online shops" icon="store" href="/integrations/stripe">
+    Products, cart and orders, with card payments through your Stripe account
   </Card>
-  <Card title="Internal tools" icon="screwdriver-wrench">
-    Turn a workflow into a focused tool for your team, customers, or operations.
+  <Card title="Web apps" icon="window" href="/integrations/database">
+    Tools with accounts and saved data, for your customers or your team
   </Card>
-  <Card title="Stores & directories" icon="store">
-    Create structured, searchable experiences for products, services, listings, or content.
+  <Card title="Videos and pictures" icon="video" href="/features/videos-images-documents">
+    Short clips, films with a paid plan, new pictures, and changes to your own photos
   </Card>
-  <Card title="Videos & images" icon="video" href="/features/videos-images-documents">
-    Adverts, product films, Reels, edited photos and logos, from a sentence or from your own photos.
+  <Card title="Slides and documents" icon="file-lines" href="/features/videos-images-documents">
+    PowerPoint, PDF, Word, Excel and CSV files to download
   </Card>
-  <Card title="Slides & documents" icon="file-lines" href="/features/videos-images-documents">
-    PowerPoint, PDF, Word and Excel files, ready to download.
+  <Card title="Logos" icon="palette" href="/features/videos-images-documents">
+    A logo to download, with its icon and its colour codes
   </Card>
 </CardGroup>
 
-## From prompt to live product
+To know what Kleap does not do, see [What Kleap does and does not do](/introduction/why-kleap).
+
+## How Kleap works
+
+You make a site with Kleap in three moments:
 
 <Steps>
-  <Step title="Describe the outcome">
-    Start with the audience, the goal, and the essential pages or features. You do not need to choose a template or write code.
+  <Step title="Describe">
+    Write what you want in the box of kleap.co. You can add your photos, your logo or your documents.
   </Step>
-  <Step title="Review and refine">
-    Kleap builds a first version that you can preview immediately. Continue the conversation to change the copy, layout, styling, or functionality.
+  <Step title="Correct">
+    Ask for changes in the chat of your project, or click a text or a picture to change it yourself.
   </Step>
-  <Step title="Publish and grow">
-    Publish to your `kleap.io` address, connect a custom domain, then add forms, a database, accounts, analytics, or integrations when you need them.
+  <Step title="Publish">
+    Click **Publish**, then **Deploy live** in the window that opens. Your site is online at `name.kleap.io`, or at your own domain with a paid plan.
   </Step>
 </Steps>
 
-<Frame caption="Describe, refine, and publish — all in one workflow">
-  <img
-    src="/images/kleap-build-flow.webp"
-    alt="A three-stage illustration showing a prompt becoming an edited responsive product and then a published result"
-  />
-</Frame>
+## What Kleap costs
 
-## Start with a clear prompt
+You can start for free, without a card, and stay on the Free plan as long as you want. The paid plans, Lite and Pro, are described in [Plans and usage](/introduction/plans-and-credits).
 
-You can begin with a rough idea. A little context helps Kleap produce a stronger first version.
-
-<Frame caption="The English creation screen keeps the prompt, format, visibility, and Create action together">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English with Describe your idea and Create" />
-</Frame>
-
-<Tabs>
-  <Tab title="Website">
-    ```text
-    Create a welcoming website for a neighborhood coffee shop.
-    Include the menu, opening hours, location, and a contact form.
-    Use warm colors and make it easy to read on mobile.
-    ```
-  </Tab>
-  <Tab title="Web app">
-    ```text
-    Build a client portal for a small design studio.
-    Clients should be able to sign in, view project milestones,
-    download deliverables, and send feedback.
-    ```
-  </Tab>
-  <Tab title="Internal tool">
-    ```text
-    Create an inventory dashboard for a three-location bakery.
-    Show current stock, low-stock alerts, and a form for recording
-    deliveries. Make each location easy to filter.
-    ```
-  </Tab>
-</Tabs>
-
-<Tip>
-  Describe the result you want before prescribing the implementation. You can always refine individual sections and features after the first version appears.
-</Tip>
-
-## Everything stays in one place
+## Where to go next
 
 <CardGroup cols={2}>
-  <Card title="AI building" icon="sparkles" href="/features/ai-chat">
-    Create and change your product through conversation.
+  <Card title="Make your first site" icon="play" href="/introduction/getting-started">
+    From the first sentence to a site online
   </Card>
-  <Card title="Live preview" icon="eye" href="/features/live-preview">
-    Test the real result while you build, including responsive layouts and interactions.
+  <Card title="Write a good request" icon="message" href="/prompting/best-practices">
+    What to say to get what you want
   </Card>
-  <Card title="Data & accounts" icon="database" href="/integrations/database">
-    Add stored data, user login, dashboards, and per-user access when your product needs them.
-  </Card>
-  <Card title="Publishing & domains" icon="globe" href="/features/publishing">
-    Go live on Kleap hosting, then connect your own domain with HTTPS.
-  </Card>
-  <Card title="Forms & submissions" icon="inbox" href="/features/forms-data">
-    Collect leads, messages, signups, and structured information.
-  </Card>
-  <Card title="Code access & GitHub" icon="github" href="/integrations/github">
-    Inspect the source and keep a copy in GitHub when you want more control.
-  </Card>
-</CardGroup>
-
-## Choose your next step
-
-<CardGroup cols={2}>
-  <Card title="Build your first product" icon="play" href="/introduction/getting-started">
-    Follow the practical guide from first prompt to published result.
-  </Card>
-  <Card title="See what Kleap can create" icon="grid" href="/features/templates-gallery">
-    Explore websites, apps, stores, and other starting points.
-  </Card>
-  <Card title="Write better prompts" icon="message" href="/prompting/best-practices">
-    Learn how to give useful context and iterate with precision.
+  <Card title="Questions people ask" icon="circle-question" href="/introduction/faq">
+    Short answers about projects, publishing, payments and domains
   </Card>
   <Card title="Get help" icon="life-ring" href="/introduction/contact-support">
-    Find the support channels when you need a hand.
+    The support chat, our e-mail address and Discord
   </Card>
 </CardGroup>

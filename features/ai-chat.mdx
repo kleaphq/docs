@@ -1,163 +1,82 @@
 ---
-title: "AI Chat"
-description: "Build applications through natural conversation"
+title: "The chat of your project"
+description: "Ask for changes, add files, choose the AI model and find your earlier conversations"
 ---
 
-The AI Chat is your main interface for building apps with Kleap. Simply describe what you want, and the AI generates the code.
+## Ask Kleap to change something
 
-## How It Works
+Every project has a chat. You write what you want in plain words, in your own language, and Kleap changes the site.
 
-1. **Describe your request** in the chat input
-2. **AI processes** your request and generates code
-3. **Preview updates** in real-time
-4. **Iterate** by sending follow-up messages
+<Steps>
+  <Step title="Open your project">
+    Your projects are on [kleap.co/#my-apps](https://kleap.co/#my-apps), under "Your apps".
+  </Step>
+  <Step title="Write your request">
+    On a computer, the message box is at the bottom left. On a phone, tap the bar "Describe the change…" at the bottom.
+  </Step>
+  <Step title="Look at the result">
+    The preview updates when Kleap has finished. If something is not right, say it in the next message.
+  </Step>
+</Steps>
 
-<Frame caption="Start from the English creation screen, then continue refining in chat">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English with a prompt field and Create button" />
+Kleap may ask you a question before it starts. Click one of the answers, or write your own.
+
+What to write, with examples: [Write a good request](/prompting/best-practices).
+
+<Frame caption="An open project: the chat on the left, the site on the right">
+  <img src="/images/tutorials/builder.webp" alt="A Kleap project with the chat on the left, the site on the right and the buttons at the top" />
 </Frame>
 
-## Writing Effective Prompts
+## Add a photo, a document or another file to your message
 
-### Be Specific
+Click the **+** at the left of the message box, then **Attach a file**. You can also paste a file, or drop it on the chat. Kleap reads pictures, PDF, Word, Excel and text files.
 
-<Tabs>
-  <Tab title="Good">
-    ```
-    Create a contact form with fields for name, email,
-    and message. Add a submit button that shows a
-    success toast when clicked.
-    ```
-  </Tab>
-  <Tab title="Too Vague">
-    ```
-    Add a form
-    ```
-  </Tab>
-</Tabs>
+Say what the file is for: "This is our logo, put it in the menu" or "Use the prices of this Excel file on the Services page". The formats and sizes are in [Limits](/reference/limits).
 
-### Include Context
+## What the + menu of the chat does
 
-Tell the AI where and how:
+| Line | What it does |
+|---|---|
+| **Project Settings** | Opens the settings of the project, under **Manage** |
+| **Skills** | Adds instructions that Kleap follows on this site |
+| **Connectors** | Opens **Manage** > **Integrations**. See [Integrations](/integrations/overview) |
+| **GitHub** | Opens **Manage** > **Integrations**, where you connect [GitHub](/integrations/github) |
+| **Attach a file** | Adds files from your computer or phone |
+| **Google Drive** | Adds a file from your Google Drive |
+| **Image gallery** | Opens your pictures and videos, to use them again |
 
-```
-Add a testimonials section to the homepage, below
-the features section. Use a carousel with 3 cards
-showing customer photos, names, and quotes.
-```
+<Frame caption="The + menu of the chat">
+  <img src="/images/tutorials/chat-plus.webp" alt="The + menu of a project's chat, with Skills, Connectors, GitHub, Attach a file, Google Drive and Image gallery" />
+</Frame>
 
-### Reference Existing Elements
+## Choose the AI model of the chat
 
-```
-Change the header background to match the footer color
-```
+The button next to the **+** shows the model that answers, for example **Kleap Turbo**. Click it to see the models you can use and choose another one. The choice depends on your plan. On Lite, Kleap chooses the model for you. See [AI models](/integrations/ai-models).
 
-```
-Make the pricing cards look like the feature cards above
-```
+## What a message uses
 
-## Example Prompts
+A message takes a part of your usage. How much depends on the work and on the model. Messages sent with **Kleap Turbo** take no usage as long as the message box shows **Free Turbo**. The changes you make [by hand](/features/element-selection) take no usage either. See [plans and usage](/introduction/plans-and-credits).
 
-### Creating Components
+## Speak instead of typing
 
-```
-Create a pricing table with 3 tiers: Free, Pro, and
-Enterprise. Include feature lists and CTA buttons.
-```
+Click the microphone (**Dictate**) in the message box and speak. Your words are written in the box. Read them, correct them if needed, then send the message.
 
-### Styling Changes
+## Write while Kleap is working, or stop it
 
-```
-Make the hero section full-height with a gradient
-background from purple to blue
-```
+You can write a message while Kleap is working: it reads it at its next step. The stop button takes the place of the send button while Kleap works. If a request stopped before the end, reply "continue". See [When a request stops or goes wrong](/prompting/debugging).
 
-### Adding Functionality
+## Start a new conversation in the same project
 
-```
-Add user authentication with email/password login
-and a sign-up form
-```
+Click the **+** to the right of the project's name (**New conversation**). On a phone, it is in the gear menu at the top. The site does not change: only the conversation is new. It is a good habit when you start on a different subject.
 
-### Fixing Issues
+## Find an earlier conversation
 
-```
-The button on mobile is too small. Increase the
-padding and font size on screens below 768px
-```
+Click the **Chats** icon, two speech bubbles to the right of the project's name, to see all the conversations of the project. On a phone, tap **View the conversation**, then the title at the top.
 
-## Chat Features
+When you open a project more than 4 hours after the last message, Kleap shows an empty conversation. Nothing is lost: click the card "Pick up where you left off".
 
-### Message History
+## Teach Kleap a skill for your site
 
-Your conversation is saved automatically. Scroll up to see previous messages and the AI's responses.
+A skill is a set of instructions, for example for animations or for Google. Click **+** > **Skills**, choose one in the list and add it to your site. From then on, Kleap follows it each time it works on this site. You can remove it in the same window.
 
-### Regenerate Response
-
-If you're not happy with a response, you can ask the AI to try again:
-
-```
-That's not quite right. Can you try a different approach?
-```
-
-### Credit Usage
-
-Each message consumes credits based on complexity:
-
-| Request Type | Typical Cost |
-|--------------|--------------|
-| Small text or style change | Under 1 credit |
-| New section or component | 1–3 credits |
-| Full page creation | 3–8 credits |
-| Large, complex feature | 8+ credits |
-
-_Estimates — actual usage depends on the request. Image generation and text editing are free._
-
-<Info>
-  You can see your remaining credits in the top navigation bar.
-</Info>
-
-## Tips for Better Results
-
-<AccordionGroup>
-  <Accordion title="Break complex requests into steps">
-    Instead of asking for an entire app at once, build incrementally:
-    1. "Create the homepage layout"
-    2. "Add a navigation header"
-    3. "Create the hero section"
-    4. "Add the features grid"
-  </Accordion>
-
-  <Accordion title="Reference design systems">
-    Mention styles you like:
-    - "Use a clean, minimal design like Linear"
-    - "Make it colorful and playful like Notion"
-    - "Professional and corporate like Stripe"
-  </Accordion>
-
-  <Accordion title="Provide examples">
-    Share references:
-    - "Similar to how Airbnb shows listings"
-    - "Like a Trello board layout"
-  </Accordion>
-
-  <Accordion title="Iterate in small steps">
-    Make one change at a time for precise control:
-    - "Increase the heading size"
-    - "Add more spacing between sections"
-    - "Change the button color to green"
-  </Accordion>
-</AccordionGroup>
-
-## Common Issues
-
-<Warning>
-  If the AI seems stuck or gives unexpected results:
-  1. Be more specific in your request
-  2. Break it into smaller steps
-  3. Reference specific files or components
-  4. Refresh and try again
-</Warning>
-
-<Card title="Learn Prompt Engineering" icon="lightbulb" href="/prompting/overview">
-  Master the art of prompting for better results
-</Card>
+For your own rules, such as "always write in French", see [Write a good request](/prompting/best-practices).

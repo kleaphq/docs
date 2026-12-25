@@ -1,309 +1,51 @@
 ---
-title: "Mobile Apps"
-description: "Turn your web app into a mobile app"
+title: "Phones: your site and the Kleap app"
+description: "Put the site you made on the home screen of a phone, and work on your project from an iPhone or an Android phone."
 ---
 
-Transform your Kleap web app into a native mobile app using Capacitor.
+This page is about two different things: the site **you** made with Kleap, opened on a phone, and the Kleap app, with which you work on your projects.
 
-## What is Capacitor?
+## Put your site in the App Store or Google Play
 
-Capacitor is a framework that wraps your web app in a native container, allowing it to run as a mobile app on iOS and Android.
+Kleap does not make an app for the App Store or Google Play, on any plan. A site or a web app made with Kleap opens in the browser of the phone, at its address. Your visitors can put it on their home screen instead: see the next part.
 
-Benefits:
-- **One codebase** - Your existing Kleap app
-- **Native features** - Camera, push notifications, etc.
-- **App store distribution** - Publish to App Store and Play Store
+## Put your site on the home screen of a phone
 
-## Requirements
+You and your visitors can add a published site to the home screen of a phone. The site gets its own icon there, and it opens without the bar of the browser, like an app.
 
-To build mobile apps, you'll need:
+<Steps>
+  <Step title="Open the public address of the site on the phone">
+    The site must be [published](/features/publishing).
+  </Step>
+  <Step title="On an iPhone">
+    In Safari, open the Share menu and choose "Add to Home Screen".
+  </Step>
+  <Step title="On an Android phone">
+    In Chrome, open the menu with three dots and choose "Add to Home screen" or "Install app".
+  </Step>
+</Steps>
 
-- **macOS** - Required for iOS builds
-- **Xcode** - For iOS (free from App Store)
-- **Android Studio** - For Android
-- **Your exported code** - From GitHub or ZIP download
+To help your visitors, ask in the chat of your project: "On phones, add a short message that explains how to put this site on the home screen."
 
-## Getting Started
+## Check how your site looks on a phone
 
-### 1. Export Your App
+Every site made with Kleap adapts to the screen of a phone. To check yours, open the project on your phone and look at each page. If something is not right, say it in the chat: "On a phone, the text is too small. Make it bigger." More in [Preview your site](/features/live-preview).
 
-First, get your code locally:
+## Get the Kleap app on an iPhone
 
-1. Open **Manage > Integrations**
-2. Choose **GitHub** and click **Connect**
-3. Push to GitHub
-4. Clone the repository
+The Kleap app for iPhone is called "Kleap: AI Website & App Maker". It is free on the [App Store](https://apps.apple.com/app/kleap/id6798883693). You need iOS 15 or later and a Kleap account, and you find the same projects as on your computer.
 
-<Frame caption="Connect GitHub from Kleap's Integrations catalog before exporting">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English" />
-</Frame>
+A plan bought in the app is paid through Apple. You cannot buy a domain in the app: do it on kleap.co. More in [Kleap on iPhone, Mac and Windows](/introduction/apps).
 
-```bash
-git clone https://github.com/you/your-app.git
-cd your-app
-```
+## Use Kleap on an Android phone
 
-### 2. Install Capacitor
+There is no Kleap app for Android today. Open [kleap.co](https://kleap.co) in the browser of the phone and sign in. You can create, change and publish your site there.
 
-```bash
-npm install @capacitor/core @capacitor/cli
-npx cap init
-```
+## Work on your project in the browser of a phone
 
-Follow the prompts:
-- **App name**: Your app's name
-- **App ID**: com.yourcompany.yourapp
+When you open a project on a phone, your site fills the screen:
 
-### 3. Build Your Web App
-
-```bash
-npm run build
-```
-
-### 4. Add Platforms
-
-```bash
-npm install @capacitor/ios
-npx cap add ios
-npm install @capacitor/android
-npx cap add android
-```
-### 5. Sync Changes
-
-After any code changes:
-
-```bash
-npm run build
-npx cap sync
-```
-
-## iOS Development
-
-### Open in Xcode
-
-```bash
-npx cap open ios
-```
-
-### Configure
-
-1. Select your team in Xcode
-2. Set bundle identifier
-3. Configure app icons
-
-### Run on Simulator
-
-1. Select simulator in Xcode
-2. Click Run (▶️)
-
-### Run on Device
-
-1. Connect your iPhone
-2. Trust the developer certificate
-3. Select device and Run
-
-## Android Development
-
-### Open in Android Studio
-
-```bash
-npx cap open android
-```
-
-### Configure
-
-1. Wait for Gradle sync
-2. Set application ID in `build.gradle`
-3. Configure app icons
-
-### Run on Emulator
-
-1. Create virtual device in AVD Manager
-2. Click Run (▶️)
-
-### Run on Device
-
-1. Enable Developer Mode on Android phone
-2. Enable USB debugging
-3. Connect via USB
-4. Select device and Run
-
-## Native Features
-
-### Camera
-
-```bash
-npm install @capacitor/camera
-```
-
-```typescript
-import { Camera, CameraResultType } from '@capacitor/camera';
-
-const takePhoto = async () => {
-  const image = await Camera.getPhoto({
-    quality: 90,
-    resultType: CameraResultType.Uri,
-  });
-  return image.webPath;
-};
-```
-
-### Push Notifications
-
-```bash
-npm install @capacitor/push-notifications
-```
-
-```typescript
-import { PushNotifications } from '@capacitor/push-notifications';
-
-// Request permission
-await PushNotifications.requestPermissions();
-
-// Register for push
-await PushNotifications.register();
-
-// Listen for notifications
-PushNotifications.addListener('pushNotificationReceived', notification => {
-  console.log('Push received:', notification);
-});
-```
-
-### Geolocation
-
-```bash
-npm install @capacitor/geolocation
-```
-
-```typescript
-import { Geolocation } from '@capacitor/geolocation';
-
-const getLocation = async () => {
-  const position = await Geolocation.getCurrentPosition();
-  return {
-    lat: position.coords.latitude,
-    lng: position.coords.longitude,
-  };
-};
-```
-
-### Storage
-
-```bash
-npm install @capacitor/preferences
-```
-
-```typescript
-import { Preferences } from '@capacitor/preferences';
-
-// Save
-await Preferences.set({ key: 'user', value: JSON.stringify(user) });
-
-// Load
-const { value } = await Preferences.get({ key: 'user' });
-const user = JSON.parse(value);
-```
-
-## App Store Submission
-
-### iOS App Store
-
-1. **Apple Developer Account** - $99/year
-2. **Build Archive** - Product → Archive in Xcode
-3. **App Store Connect** - Create app listing
-4. **Upload** - Via Xcode or Transporter
-5. **Submit for Review** - Usually 24-48 hours
-
-### Google Play Store
-
-1. **Google Play Developer Account** - $25 one-time
-2. **Build APK/Bundle** - Build → Generate Signed Bundle
-3. **Play Console** - Create app listing
-4. **Upload** - Upload AAB file
-5. **Submit for Review** - Usually few hours
-
-## Configuration Tips
-
-### Splash Screen
-
-```bash
-npm install @capacitor/splash-screen
-```
-
-```typescript
-// capacitor.config.ts
-const config: CapacitorConfig = {
-  plugins: {
-    SplashScreen: {
-      launchShowDuration: 2000,
-      backgroundColor: '#ffffff',
-    },
-  },
-};
-```
-
-### Status Bar
-
-```bash
-npm install @capacitor/status-bar
-```
-
-```typescript
-import { StatusBar, Style } from '@capacitor/status-bar';
-
-// Dark content for light backgrounds
-StatusBar.setStyle({ style: Style.Dark });
-```
-
-### Safe Areas
-
-Handle notches and home indicators:
-
-```css
-.app-container {
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-```
-
-## Common Issues
-
-<AccordionGroup>
-  <Accordion title="White screen on launch">
-    - Check console for errors
-    - Verify build completed successfully
-    - Check `capacitor.config.ts` webDir matches output
-  </Accordion>
-
-  <Accordion title="Native features not working">
-    - Run `npx cap sync` after changes
-    - Check permissions in platform config
-    - Verify plugin is installed
-  </Accordion>
-
-  <Accordion title="App rejected from store">
-    - Read rejection reason carefully
-    - Common: missing privacy policy, incomplete metadata
-    - iOS: ensure proper permissions explanations
-  </Accordion>
-</AccordionGroup>
-
-## PWA Alternative
-
-If native apps are too complex, consider a PWA:
-
-```
-"Make this app installable as a PWA with offline support"
-```
-
-PWAs can be installed on phones without app stores, though with some limitations.
-
-## Resources
-
-- [Capacitor Documentation](https://capacitorjs.com/docs)
-- [Apple Developer](https://developer.apple.com)
-- [Google Play Console](https://play.google.com/console)
-
-<Card title="Self Hosting" icon="server" href="/tips/self-hosting">
-  Deploy your web app to custom infrastructure
-</Card>
+- **To ask for a change:** tap the bar "Describe the change…" at the bottom.
+- **To read the chat:** tap **View the conversation**.
+- **To change something by hand:** tap **Edit**, then the text or the picture.
+- **To open the settings:** tap the small gear at the top, next to **Publish**. It also holds the pages, the version history and the domains.

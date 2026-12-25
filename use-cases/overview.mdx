@@ -1,90 +1,57 @@
 ---
-title: "Use Cases Overview"
-description: "Tutorials and examples for common app types"
+title: "What you can make with Kleap"
+description: "Guides for a landing page, a portfolio, an online shop and a web app, what works at once, and what a site cannot do by itself."
 ---
 
-Learn how to build common types of applications with Kleap.
+## Choose a guide for your site
 
-<Frame caption="Every tutorial starts from the same English prompt composer">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
-
-## Tutorials
+There are four guides to make a site with Kleap. Each one gives messages to copy into the chat, says what Kleap does by itself, and what you must connect.
 
 <CardGroup cols={2}>
-  <Card title="SaaS Dashboard" icon="gauge" href="/use-cases/saas-dashboard">
-    Build a complete SaaS with authentication, dashboard, and billing
+  <Card title="Landing page" icon="rocket" href="/use-cases/landing-page">
+    One page with one goal: get contacts, or sell one thing
   </Card>
-  <Card title="Portfolio Site" icon="user" href="/use-cases/portfolio">
-    Create a professional portfolio to showcase your work
+  <Card title="Portfolio" icon="user" href="/use-cases/portfolio">
+    Show your work with pictures and videos
   </Card>
-  <Card title="E-commerce Store" icon="shopping-cart" href="/use-cases/ecommerce">
-    Set up an online store with products and checkout
+  <Card title="Online shop" icon="cart-shopping" href="/use-cases/ecommerce">
+    Products, cart, delivery and card payment
   </Card>
-  <Card title="Landing Page" icon="rocket" href="/use-cases/landing-page">
-    Design a marketing page that converts visitors
+  <Card title="Web app with accounts" icon="gauge" href="/use-cases/saas-dashboard">
+    People sign in and find what they have saved
   </Card>
 </CardGroup>
 
-## Learning Resources
+For any other site, such as a restaurant, an association or an event, start with [Make your first site](/introduction/getting-started). If you already have a site, see [Move an existing site to Kleap](/tips/migration-guide).
 
-<CardGroup cols={2}>
-  <Card title="Video Tutorials" icon="video" href="/use-cases/video-tutorials">
-    Watch step-by-step guides on YouTube
-  </Card>
-  <Card title="Showcase" icon="images" href="/use-cases/showcase">
-    Apps built with Kleap for inspiration
-  </Card>
-</CardGroup>
+## Other things you can make with Kleap
 
-## What You'll Learn
+Kleap also makes videos, pictures, logos, slides and documents: see [Videos, images and documents](/features/videos-images-documents). To put a chatbot or another AI tool on your site, see [Put an AI in your own site](/integrations/ai-in-your-site).
 
-Each tutorial covers:
+## What works at once on your site, and what you must connect
 
-- **Planning** - How to approach the project
-- **Step-by-step building** - Prompts to use
-- **Best practices** - Tips for success
-- **Common pitfalls** - What to avoid
+Forms, accounts and saved data work at once on a site made with Kleap. Payments, your own domain and a few other things need a step from you.
 
-## Difficulty Levels
+| Your site needs | What you have to do |
+| --- | --- |
+| A form that sends you messages | Nothing. You receive an e-mail, and the messages are in **Manage > Data** |
+| Accounts for your visitors, and saved data | Nothing. Ask for it in the chat |
+| Several languages | Nothing. Ask in the chat: "Add the site in French and German, with a language button." |
+| Card payments | Connect your Stripe account in **Manage > Integrations**. See [Stripe](/integrations/stripe) |
+| Your own domain name | Take a paid plan, then open **Manage > Domains**. See [Custom domains](/features/custom-domains) |
+| Your own video files | Take a paid plan. A YouTube or Vimeo video works on every plan. See [Add a video to your site](/tips/using-videos) |
+| E-mails after a booking or a sign-up | Connect Resend and your own domain. See [E-mails from your site](/tips/email-integration) |
+| Google Analytics or a Meta Pixel | Connect it in **Manage > Integrations**, then publish again |
 
-| Tutorial | Difficulty | Time | Features |
-|----------|------------|------|----------|
-| Landing Page | Beginner | 30 min | Static content, forms |
-| Portfolio | Beginner | 1 hour | Multiple pages, gallery |
-| E-commerce | Intermediate | 2-3 hours | Products, cart, checkout |
-| SaaS Dashboard | Advanced | 4-6 hours | Auth, database, billing |
+## What a site made with Kleap cannot do by itself
 
-## Prerequisites
+A site made with Kleap does not do the things on the left. On the right is what works in their place.
 
-Before starting tutorials:
-
-1. **Basic Kleap knowledge** - Complete [Getting Started](/introduction/getting-started)
-2. **Kleap account** - For building and deployment
-3. **Stripe account** (optional) - Only for tutorials that add payments
-
-## How to Use These Tutorials
-
-<Steps>
-  <Step title="Read through first">
-    Understand the full flow before building
-  </Step>
-  <Step title="Follow step by step">
-    Don't skip ahead; build incrementally
-  </Step>
-  <Step title="Customize as you go">
-    Adapt to your specific needs
-  </Step>
-  <Step title="Test frequently">
-    Verify each step works before continuing
-  </Step>
-</Steps>
-
-## Request a Tutorial
-
-Want a tutorial for a specific use case?
-
-- Share your idea on Discord
-- Email us at hello@kleap.co
-
-We prioritize tutorials based on community interest.
+| You want | What works instead |
+| --- | --- |
+| Bookings with real time slots | Connect Calendly or Cal.com and put its page on your site, or use a form to ask for a booking that you confirm |
+| Your last Instagram or TikTok posts, or your Google reviews, updated by themselves | Put a link to your page, and give Kleap the posts and the reviews you want to show |
+| Files that everybody can download | Keep the files on Google Drive or Dropbox, and put their links on your site |
+| An app in the App Store or Google Play | Visitors can put your site on the home screen of their phone: see [Phones](/tips/mobile-apps) |
+| The whole shop or blog of your old site, imported at once | Rebuild the pages one by one: see [Move an existing site to Kleap](/tips/migration-guide) |
+| A mailbox with your own domain name | Take one at an e-mail company, and use it with your domain: see [E-mails from your site](/tips/email-integration) |

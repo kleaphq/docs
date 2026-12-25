@@ -1,101 +1,67 @@
 ---
-title: "Payments"
-description: "Accept payments on your Kleap site with Stripe"
+title: "Get paid on your site with Stripe"
+description: "Connect Stripe to sell products, subscriptions or services on your site and receive the money on your own account."
 ---
 
-You can accept payments on your Kleap site using **Stripe**. Because Kleap sites are fast, mostly-static websites, the simplest and safest way to sell is with **Stripe Payment Links** and **Buy Buttons** — no server or secret keys required.
+Your visitors can pay by card on your site once you connect Stripe, the company that handles the payments. It works on every plan. There is no key to copy, and Kleap takes 0% of your sales. Stripe takes its own fees.
 
-<Frame caption="Stripe is available from Manage > Integrations">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English showing Stripe and other integrations" />
-</Frame>
+## Connect Stripe to get paid
 
-<Info>
-  Stripe Payment Links and Buy Buttons are hosted by Stripe and embed with a public key only. That means no sensitive keys ever live in your site's code — which is safer and works perfectly with a static site.
-</Info>
-
-## The Easy Way: Payment Links
-
-A **Payment Link** is a Stripe-hosted checkout page you can link to from any button.
+Only the owner of the project can connect Stripe:
 
 <Steps>
-  <Step title="Create products in Stripe">
-    In your [Stripe Dashboard](https://dashboard.stripe.com), create a product and price (one-time or subscription).
+  <Step title="Open the Stripe card">
+    Open your project, then **Manage > Integrations > Stripe**. When you ask the chat for a payment, a card "Connect Stripe to get paid" also opens there.
   </Step>
-  <Step title="Create a Payment Link">
-    Go to **Payment Links** → **New**, pick your product, and copy the link (looks like `https://buy.stripe.com/...`).
+  <Step title="Choose your country">
+    Take the country where your business is based. You cannot change it later.
   </Step>
-  <Step title="Add it to your site">
-    Ask the AI to add a buy button:
-
-    ```
-    Add a "Buy now" button in the pricing section that links to
-    https://buy.stripe.com/your-link-here
-    ```
+  <Step title="Click Enable payments">
+    Stripe opens and asks for your identity and your bank account. If you already connected Stripe to another of your projects, click **Use my existing Stripe account** instead.
+  </Step>
+  <Step title="Ask in the chat for what you sell">
+    For example: "Add a button to buy this course for 49 euros."
+  </Step>
+  <Step title="Publish and test">
+    [Publish the site](/features/publishing), then try to buy on the public address. Card payment does not work in the preview.
   </Step>
 </Steps>
 
-That's it — clicks go to Stripe's secure checkout, and Stripe handles payment, receipts, and (for subscriptions) recurring billing.
+Kleap has no test mode for payments: a purchase on your site is a real one.
 
-## Buy Buttons & Pricing Tables
+## What the Stripe card says
 
-Stripe also offers embeddable **Buy Buttons** and **Pricing Tables** you can drop into a page. Create one in Stripe, then:
+Open **Manage > Integrations > Stripe** to see where your account stands:
 
-```
-Embed this Stripe pricing table on my Pricing page:
-<stripe-pricing-table pricing-table-id="..." publishable-key="pk_live_...">
-</stripe-pricing-table>
-```
+| The card says | What to do |
+| --- | --- |
+| "Connected — your site can take payments" | Nothing. **Update Stripe details** changes your bank account or your address at Stripe. |
+| "Setup to finish" | Click **Finish setup** and give Stripe the missing information. |
+| "Stripe is reviewing this account" | Wait for Stripe's answer. |
+| "Stripe rejected this account" | Click **Contact Stripe support**. The decision is Stripe's, and Kleap cannot change it. |
 
-<Warning>
-  Only ever use your **publishable key** (`pk_live_...` / `pk_test_...`) in your site. **Never** put a **secret key** (`sk_...`) in a website — it must stay private.
-</Warning>
+## Sell several products with a cart
 
-## Test vs Live Mode
+Ask in the chat: "Add a cart to my shop." Your customers choose several products, with sizes and quantities, give their delivery address and pay once. You can add a delivery fee. Ask for each thing you need: "Add 5 euros for delivery."
 
-| Mode | Keys / Links | Use |
-|------|-------------|-----|
-| **Test** | Test-mode payment links, `pk_test_` | Try the flow safely |
-| **Live** | Live payment links, `pk_live_` | Real payments |
+Kleap has no ready-made stock counter.
 
-### Test Card Numbers
+## Sell a subscription, a file or an access
 
-Use these in test mode:
+- **A subscription**: ask, for example, "Sell this membership for 10 euros a month."
+- **A file or a private page**, such as an e-book or a course: give Kleap the link of the file or the page, for example on Google Drive or Notion, and ask "Send this link to the buyer after the payment." The buyer receives it by e-mail and sees it on the thank-you page, only once the payment is made. A document that Kleap made for you in the chat, such as a PDF, can be sold in the same way.
 
-| Card Number | Result |
-|-------------|--------|
-| `4242 4242 4242 4242` | Success |
-| `4000 0000 0000 0002` | Declined |
-| `4000 0000 0000 3220` | Requires 3D Secure |
+## Where to find your sales and make a refund
 
-## Advanced: Custom Checkout
+Your payments, your refunds and the transfers to your bank are in your own [Stripe dashboard](https://dashboard.stripe.com). Kleap never holds your money. For each sale, Kleap sends an e-mail to you and one to the buyer.
 
-Fully custom, server-side Stripe flows (dynamic carts, metered billing, custom webhooks) require a backend to hold your secret key. That's beyond a static site — if you need it, you'd pair your site with your own backend or a serverless function. For most sites, Payment Links and Buy Buttons cover selling products, plans, and services.
+## Take orders without card payment
 
-## Best Practices
+Without Stripe, a shop still works: the order reaches you by e-mail and in **Manage > Data**, and you agree on the payment with your customer. See [Forms and messages](/features/forms-data).
 
-<AccordionGroup>
-  <Accordion title="Use Payment Links for most cases">
-    They're the fastest, safest way to sell on a static site — no keys in your code.
-  </Accordion>
-  <Accordion title="Keep secret keys out of your site">
-    Only publishable keys belong in a website. Secret keys stay in Stripe / a backend.
-  </Accordion>
-  <Accordion title="Test before going live">
-    Run a test-mode purchase end to end before switching to live links.
-  </Accordion>
-</AccordionGroup>
+## Use PayPal or your own Stripe key
 
-## Troubleshooting
+- **PayPal** cannot be connected to a site. You can add a link or a button to your PayPal page: ask in the chat and give its address.
+- **Your own Stripe key**: if you prefer to use it, save it in **Manage > Environment variables**. See [Save a secret key in the right place](/tips/security-tips#save-a-secret-key-in-the-right-place).
 
-<AccordionGroup>
-  <Accordion title="Button doesn't open checkout">
-    Make sure the button links to a valid `https://buy.stripe.com/...` Payment Link, and that the link is set to **live** mode when you're ready for real payments.
-  </Accordion>
-  <Accordion title="Pricing table not showing">
-    Confirm you used your **publishable** key (`pk_...`) and the correct pricing-table ID from Stripe.
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Selling something bigger?" icon="database" href="/integrations/database">
-  Add Kleap Database for orders, accounts, and saved data
-</Card>
+This page is about the money your site receives. For what you pay to Kleap, see [Your plan, payments and invoices](/account/plan-and-billing).

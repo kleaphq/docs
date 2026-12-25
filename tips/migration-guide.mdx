@@ -1,229 +1,92 @@
 ---
-title: "Migration Guide"
-description: "Moving from Lovable, Bolt, or v0 to Kleap"
+title: "Move an existing site to Kleap"
+description: "Rebuild your site from its address or with the free Chrome extension, add your texts and lists, then connect its domain."
 ---
 
-Coming from another AI app builder? Here's how to get started with Kleap.
+You can rebuild in Kleap a site made with WordPress, Wix, Shopify or another tool. Kleap makes a new site from the pages you show it. It works on every plan.
 
-<Info>
-  Kleap builds **Astro** websites (Astro 5, Tailwind CSS, React islands for
-  interactivity, TypeScript). You don't hand-migrate code — you describe or
-  paste your existing site and Kleap rebuilds it as a fast, static Astro site.
-</Info>
+## What moves to Kleap, and what does not
 
-## How Migration Works
+Kleap rebuilds pages. It does not import a shop, a blog or a database by itself.
 
-There's no import tool that lifts another framework's code over verbatim. Instead:
+| From your old site | In Kleap |
+| --- | --- |
+| The texts of a page | Yes, one page at a time |
+| The look of a page | Copied by the Chrome extension. Close, but not identical, from the address |
+| A list of products, prices or services | Yes, when you give the list in a file or in the chat |
+| Blog posts | One by one: there is no import of a whole blog |
+| Orders, customer accounts, a database | No |
+| Your domain name | Yes, at the end |
+| Your e-mail addresses, such as contact@yoursite.com | They stay with the company that runs them today |
 
-1. **Describe your existing site** to the AI — its pages, sections, and style
-2. **Or paste content/screenshots** so the AI can recreate the look and copy
-3. **Kleap rebuilds it as an Astro site** you can then refine with chat
-4. **Publish** — click Publish when you're ready to deploy to `https://your-app.kleap.io`
+## Rebuild a site from its address
 
-<Frame caption="Recreate the first page from a clear English prompt">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
+To rebuild a site from its address, put the address in the first message of a new project. Kleap reads that page and makes a new site with its real texts. The result is close to the old page, not identical.
 
-<Frame caption="When the preview is ready, open Publish and deploy it">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
+<Steps>
+  <Step title="Open kleap.co and paste the address">
+    For example: "Here is my site: https://www.example.com. Rebuild it with the same texts and a more modern look."
+  </Step>
+  <Step title="Wait for the first version">
+    A first page appears after a minute or two.
+  </Step>
+  <Step title="Add the other pages, one by one">
+    In the chat of the project: "Add a Services page with the texts of https://www.example.com/services."
+  </Step>
+  <Step title="Compare with the old site">
+    Kleap does not read a very long page to the end. Paste the missing text in the chat and say where it goes.
+  </Step>
+</Steps>
 
-You don't connect an external database or "adapt" old code. If you need data,
-accounts, or form submissions, Kleap has those built in (see below).
+Kleap cannot read a page that needs a sign-in. Copy its text and paste it in the chat.
 
-## From Lovable
+## Copy a page with the free Chrome extension
 
-Lovable and Kleap are similar in concept. Here's what to know:
+To get a copy that looks like the original, use the free extension "Kleap – AI Website Cloner". It works on a computer, in Chrome, Edge and Brave.
 
-### What's the Same
+<Steps>
+  <Step title="Install the extension">
+    Open [kleap.co/website-cloner](https://kleap.co/website-cloner) and click **Add to Chrome, it's free**.
+  </Step>
+  <Step title="Open the page you want to copy">
+    Click the Kleap icon of your browser. The first time, sign in to Kleap.
+  </Step>
+  <Step title="Click Copy this page">
+    To take only one part of the page, click **Recreate a section**, then the part. You can add it to a new site or to one you already have.
+  </Step>
+  <Step title="Finish the site in Kleap">
+    The copy opens in Kleap. Ask for your changes in the chat, then publish.
+  </Step>
+</Steps>
 
-- AI-powered chat interface
-- Real-time preview
-- Built-in data/accounts (no external database to wire up)
-- One-click publishing when you decide the site is ready
-- Tailwind CSS styling
+The extension copies the layout, the colours, the fonts, the pictures and the phone version. What moves, such as a slider, is copied as it looks at that moment. It cannot copy a page that needs a sign-in. On a phone, paste the address in the chat instead.
 
-### Key Differences
+<Warning>
+  Copy only pages that are yours, or that you are allowed to use. Replace the names, logos, photos and texts that belong to somebody else.
+</Warning>
 
-| Feature | Lovable | Kleap |
-|---------|---------|-------|
-| **Framework** | Vite + React | Astro 5 (static, React islands) |
-| **Styling** | Tailwind | Tailwind CSS |
-| **Hosting** | Lovable Cloud | Kleap Hosting (a global edge network) |
-| **Database** | External database | Kleap Database (built-in, opt-in) |
-| **Pricing** | Message-based | Credit-based |
+## Bring your products, prices and documents
 
-### Migration Steps
+To bring a list from your old site, export it there as an Excel or CSV file, then add it in the chat of your project: **+** > **Attach a file**. Say what to do with it: "This file is our price list. Make one page per category, with the names and the prices."
 
-1. **Note your app's pages and features** (export from Lovable if you can)
-2. **Create a new Kleap app**
-3. **Describe or paste each page** so the AI recreates it in Astro
-4. **Add data or accounts** with Kleap Database only if you need them
-5. **Publish** — click Publish to deploy to `your-app.kleap.io`
+Kleap also reads PDF and Word (.docx) files, and pictures. Sizes and formats are in [Videos, images and documents](/features/videos-images-documents).
 
-### Lovable → Kleap Concepts
+## Move a shop
 
-| Lovable | Kleap Equivalent |
-|---------|------------------|
-| Chat | AI Chat |
-| Preview | Live Preview |
-| Deploy | Publish when ready |
-| External database | Kleap Database |
-| Forms | KleapForm (built-in forms) |
+Kleap does not import the products, orders or customers of a shop. You can keep a Shopify store and show its products on your Kleap site, or make the shop again in Kleap from a list of your products. Both are explained in [An online shop](/use-cases/ecommerce).
 
-## From Bolt.new
+## Move your domain to the new site
 
-Bolt and Kleap both use AI for development.
+Connect your domain last, when the new site is published and checked. You need a paid plan. Until you change the domain, your visitors still see the old site.
 
-### Key Differences
+You can leave the domain at the company where it is and change two lines there, or move it to Kleap. Do not touch the MX lines: they are for your e-mail. The steps are in [Custom domains](/features/custom-domains).
 
-| Feature | Bolt | Kleap |
-|---------|------|-------|
-| **Output** | Various frameworks | Astro static site |
-| **Preview** | StackBlitz | In-editor live build |
-| **Database** | Manual setup | Kleap Database (built-in) |
-| **Deployment** | Netlify/Manual | Kleap Hosting from the Publish action |
+## Before you close your old site
 
-### Migration Steps
+Check these points before you stop paying for the old site:
 
-1. **Note your site structure** — pages, sections, features
-2. **Create a Kleap app** — start fresh or from a template
-3. **Describe what to build** — tell the AI each page and section
-4. **Add data or forms** if you need them (Kleap Database / KleapForm)
-5. **Publish** — click Publish when your site is ready
-
-### Reusing Content
-
-If you have content or a component you like from Bolt, describe it or paste it:
-
-```
-Here's the hero section from my old site. Recreate something
-similar for this page:
-[paste the content, copy, or a screenshot]
-```
-
-Kleap will rebuild it as Astro — you don't need it to run the original code.
-
-## From v0 (Vercel)
-
-v0 generates UI components. Kleap builds full websites.
-
-### Differences
-
-| Feature | v0 | Kleap |
-|---------|-----|-------|
-| **Output** | Components | Full sites |
-| **Data** | No | Kleap Database (built-in) |
-| **Accounts** | No | Built-in (opt-in) |
-| **Hosting** | Manual | Kleap Hosting from the Publish action |
-| **Interactivity** | Limited | React islands |
-
-### Using v0 Designs in Kleap
-
-If you have a v0 component design you like, describe it or paste the markup so
-the AI can recreate it as an Astro component or React island:
-
-```
-I have this component design from v0.
-Can you recreate it as a section on my homepage?
-[paste component code or describe it]
-```
-
-Or describe what you saw:
-
-```
-Create a pricing table with three tiers, similar to v0's
-pricing component style with cards and feature lists
-```
-
-## From an Existing Website
-
-Already have a live site (WordPress, Webflow, Squarespace, a custom build)?
-
-### How to Migrate
-
-1. **Create a new Kleap app**
-2. **Paste your current site's URL, content, or screenshots**
-3. **Ask the AI to recreate it** page by page as an Astro site
-4. **Refine** colors, copy, and layout with follow-up messages
-
-### Example
-
-```
-Recreate my current homepage. It has:
-- Logo on the left, nav links in the center, a "Book a call" button on the right
-- A hero with a headline, subtext, and two buttons
-- A three-column features section
-- A testimonials row and a footer
-
-[paste your current copy or a screenshot]
-```
-
-## Data, Accounts & Forms
-
-You do **not** connect an external database. Kleap provides these when you need them:
-
-- **Kleap Database** — a built-in, managed database with built-in email/password
-  user accounts, where each user only sees their own data. It's opt-in and added
-  on demand, so simple sites stay purely static.
-- **KleapForm** — built-in forms. Submissions land in your dashboard's Data
-  panel and can trigger email notifications, no backend to set up.
-- **Payments** — connect Stripe Payment Links or Buy Buttons (publishable key
-  only) for checkout.
-
-Ask for them in chat, for example:
-
-```
-Add a contact form that emails me each submission
-```
-
-```
-Add a members area with email/password login backed by Kleap Database
-```
-
-## Feature Parity Checklist
-
-When migrating, decide which of these your new site needs:
-
-- [ ] All pages and sections
-- [ ] Navigation and footer
-- [ ] Contact / lead forms (KleapForm)
-- [ ] User accounts (Kleap Database) — only if needed
-- [ ] Stored data (Kleap Database) — only if needed
-- [ ] Payment / checkout (Stripe links)
-- [ ] Custom domain
-
-## Tips for Smooth Migration
-
-<AccordionGroup>
-  <Accordion title="Rebuild, don't port">
-    Kleap doesn't run your old framework's code. It's faster to describe what
-    you have and let the AI recreate it as Astro.
-  </Accordion>
-
-  <Accordion title="Document what you have">
-    Before migrating, write down all pages, sections, and integrations. Use this
-    as a checklist.
-  </Accordion>
-
-  <Accordion title="Migrate incrementally">
-    Don't try to recreate everything at once. Build the homepage first, then add
-    pages and sections one at a time.
-  </Accordion>
-
-  <Accordion title="Keep old site running">
-    Keep your old site live until the new one is fully tested and your custom
-    domain is pointed over.
-  </Accordion>
-</AccordionGroup>
-
-## Getting Help
-
-Migration questions? We can help:
-
-- **Discord** - Community support and tips
-- **Email** - hello@kleap.co for complex migrations
-
-<Card title="Getting Started" icon="rocket" href="/introduction/getting-started">
-  Begin building your Kleap app
-</Card>
+- Every page you need is in the new site, with the right phone number and address.
+- The form works: send a test, then look in **Manage > Data**.
+- Your domain opens the new site.
+- You have saved the orders, the customers and the posts you want to keep.
+- Your domain and your e-mail addresses do not depend on the old company, or you have moved them.

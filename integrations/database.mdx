@@ -1,106 +1,68 @@
 ---
-title: "Kleap Database"
-description: "A built-in database and user accounts for your app"
+title: "Database and accounts on your site"
+description: "What your site keeps in the Kleap Database, how to see it, and how people sign in on your site."
 ---
 
-**Kleap Database** is a built-in database and authentication system for your site. When your app needs to save data or let people log in, Kleap can add a real database — a built-in database, kept private per user — without you managing any infrastructure.
+The Kleap Database keeps what your site has to remember: products, orders, listings, reviews, member accounts. It is part of Kleap, on every plan. There is nothing to connect and no key to copy.
 
-<Info>
-  Kleap Database is **optional and added on demand**. A simple marketing or landing site doesn't need it — it stays fast and static. You add a database only when your app needs stored data or user accounts.
-</Info>
+## Add a database to your site
 
-## When to Use It
+To add a database, ask in the chat for what your site has to keep. Kleap creates the database the first time your site needs one. For example:
 
-Use **Kleap Database** when your app needs to:
+- "Let my customers leave a review, and show the reviews on the home page."
+- "Add accounts, so that each person sees only their own orders."
 
-- Save records that persist (bookings, orders, reviews, submissions you query)
-- Let visitors **create accounts and log in**
-- Show each user their own private data
+A contact form does not need a database: its messages already reach you. See [Forms and messages](/features/forms-data).
 
-Use **[Forms & Data](/features/forms-data)** instead when you just need to collect contact/lead/newsletter submissions — forms already save to your dashboard and send email notifications, with zero setup.
+## See and change the data of your site
 
-## Adding a Database
+To see what your site has stored, open the project and click **Data** at the top. On a phone, it is in the menu of the small gear. The button shows as soon as your site has data.
 
-The easiest way is to ask the AI:
+- Each table is a list, for example the products or the orders. You can change a value, add a line with **New row** or delete one. What you change is saved by itself.
+- The people who signed up on your site are in the table **Members**.
+- The messages of your forms are in **Manage > Data**. They can be exported as a file (CSV), the tables cannot.
 
-<Frame caption="Describe the data and account behavior in the prompt composer">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap prompt composer in English" />
-</Frame>
+## Let people create an account on your site
 
-```
-Add a booking system where visitors pick a date and time,
-and store the bookings in a database
-```
+To let visitors sign up, ask in the chat: "Add accounts to my site." The sign-in screen is ready to use: e-mail address and password, **Continue with Google**, and **Forgot password?**, which sends a link by e-mail. You have nothing to set up.
 
-```
-Add user accounts with email and password login,
-and a dashboard where each user sees their own data
-```
+- These accounts are only for your site. Your own Kleap account does not open it, and theirs do not open Kleap.
+- Everybody who signs up has the same rights, unless you ask for something else. See [Limit what people see on a site with accounts](/tips/security-tips#limit-what-people-see-on-a-site-with-accounts).
 
-Kleap provisions the database for that app and wires up the code. You can also enable it from the **Database** integration in your project settings.
+## Sign in as the owner of your site
 
-## User Accounts
+No account and no password are prepared for you: on your own site, you create your account like everybody else, with **Create account**.
 
-Kleap Database includes ready-made authentication for **your site's visitors** — email and password sign-up and login, with pre-built UI components.
+On a site where only you add and change things, such as a menu or a portfolio, Kleap also gives you an **owner code** in the chat. To use it:
 
-```
-Add a login and signup page, and protect the /dashboard
-page so only logged-in users can see it
-```
+<Steps>
+  <Step title="Open your site and create your account">
+    Use the account that you will keep.
+  </Step>
+  <Step title="Type the owner code">
+    Once you are signed in, the page shows a box named "Is this your site?". Type the code in it and click **Confirm**.
+  </Step>
+</Steps>
 
-Behind the scenes each user only sees their own data, so it stays private by default.
+The code works once. After that, only your account can add, change and delete things. Keep the code for yourself. If you cannot find it, or if another account must become the owner, ask in the chat.
 
-<Warning>
-  Your site's user accounts (visitors logging into **your** app) are separate from your **Kleap account** (how you log in to build). They're two different systems.
-</Warning>
+## How much the Kleap Database can hold
 
-## Viewing Your Data
+The limits are for one month and for all your sites together:
 
-Once a database is added, open **Manage > Data** to browse the project's data — no SQL required.
+| Plan | Time the database is active | Storage |
+| --- | --- | --- |
+| Free | 10 hours | 0.5 GB |
+| Any paid plan | 40 hours | 1 GB |
 
-<Frame caption="Project data is available from Manage > Data">
-  <img src="/images/tutorials/data-management.webp" alt="Kleap Data Management settings in English" />
-</Frame>
+You see what a project uses in **Manage > Resources & limits**. If you go over, your site stays online. If a site no longer saves anything, write to hello@kleap.co with the address of the project.
 
-## Working with Data
+This is separate from the usage of the AI. See [Plans and usage](/introduction/plans-and-credits).
 
-You describe changes in plain language and Kleap handles the schema and queries:
+## An earlier version of the site does not bring the data back
 
-```
-Add a "status" field to bookings with values pending, confirmed, cancelled
-```
+When you restore an earlier version, only the pages and the files of the site come back. The data stays as it is today. See [Version history](/features/version-history).
 
-```
-Create a reviews table with name, rating, and comment
-```
+## Use your own Supabase project
 
-Generated pages read and write data with a simple client (each user only sees their own data):
-
-```tsx
-// Illustrative — Kleap writes this for you
-import { db } from "@/lib/kleap-db";
-
-// Read
-const { data: bookings } = await db.from("bookings").select("*");
-
-// Write
-await db.from("bookings").insert({ date, time, name });
-```
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Only add a database when you need one">
-    Static sites are faster and simpler. Add Kleap Database when your app genuinely needs stored data or logins.
-  </Accordion>
-  <Accordion title="Use Forms for simple submissions">
-    Contact and lead forms are better served by built-in Forms, which notify you by email automatically.
-  </Accordion>
-  <Accordion title="Keep private data private">
-    Each user sees only their own data by default. Keep it that way for anything private.
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Collect submissions with Forms" icon="table" href="/features/forms-data">
-  For contact and lead forms, use built-in Forms
-</Card>
+If you already have a Supabase project, you can use it in place of the Kleap Database. See [Supabase](/integrations/supabase).

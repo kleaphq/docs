@@ -1,250 +1,54 @@
 ---
 title: "GitHub"
-description: "Version control and code backup with GitHub"
+description: "Keep a copy of the code of your site on GitHub, and work on it with a developer."
 ---
 
-Push your Kleap app code to GitHub for version control, backup, and code ownership.
+GitHub is a service where developers keep code. If you connect it, Kleap keeps a copy of the source files of your site there, on every plan. GitHub does not put your site online: only [publishing](/features/publishing) does.
 
-## Why GitHub?
+## Copy the code of your site to GitHub
 
-- **Version control** - Track every change with Git
-- **Backup** - Code stored safely in the cloud
-- **Collaboration** - Work with developers
-- **Two-way sync** - Changes flow both directions automatically
-- **Portability** - Own and take your Astro source code anywhere
+You need a GitHub account, which is free. Then:
 
-<Info>
-  GitHub is for **backup, code ownership, and two-way sync** — it is **not** how your
-  site goes live. Kleap deploys your app automatically to Kleap's global edge at
-  `{your-app}.kleap.io` whenever you publish. Pushing to GitHub does **not** deploy
-  anything.
-</Info>
+<Steps>
+  <Step title="Open Manage > Integrations > GitHub">
+    Open your project first. **Publish** > **…** > **Export** > **Connect GitHub** opens the same screen.
+  </Step>
+  <Step title="Click Connect to GitHub">
+    Kleap shows a link and a code. Open the link, type the code and accept.
+  </Step>
+  <Step title="Choose the repository">
+    A repository is the folder of your site on GitHub. Click **Create new repo**, give it a name, then **Create Repo**: the new repository is private. If you already have one, click **Connect to existing repo**, choose the repository and the branch, then **Connect to Repo**.
+  </Step>
+</Steps>
 
-## Connecting GitHub
+Kleap sends the files at once. After that, it sends your latest files each time you publish. To send them without publishing, click **Sync to GitHub** on the same screen.
 
-### One-Time Setup
+## My repository already has files
 
-1. Go to **Manage** > **Integrations**
-2. Choose **GitHub** and click **Connect**
-3. Authorize Kleap in the popup
-4. Select repository access
+If the repository you choose is not empty, Kleap asks what to do ("Repository Has Existing Files"):
 
-<Frame caption="Open the Integrations catalog to connect GitHub">
-  <img src="/images/tutorials/integrations.webp" alt="Kleap Integrations catalog in English with GitHub among the available services" />
-</Frame>
+- **Use a separate branch**: Kleap writes to a new branch. The files of your own branch are never touched.
+- **Push to GitHub**: Kleap adds its files to the branch you chose. If a file exists on both sides with a different content, Kleap does not replace it: you choose for each one.
+- **Cancel**: nothing happens.
 
-### Permissions Requested
+## Work on my site with a developer
 
-- Read your profile
-- Create repositories
-- Push to repositories
-- Read repository contents
+Give the developer access to the repository, on GitHub. The files are an Astro project, which they can open on their computer.
 
-<Info>
-  We only access repositories you explicitly connect. Your other repos remain private.
-</Info>
+What the developer sends to the connected branch arrives in your Kleap project by itself. Look at the result in your project, then [publish](/features/publishing): the public site does not change before that.
 
-## Pushing Code to GitHub
+Two things that come from GitHub are ignored, because they could break the site: the deletion or the emptying of the home page, of the main layout or of the configuration file, and the build folders and `.env` files.
 
-### Create New Repository
+## The same file changed in Kleap and on GitHub
 
-1. Open your app
-2. Go to **Manage** > **Integrations** > **GitHub**
-3. Click **Create Repository**
-4. Enter repository name
-5. Choose public or private
-6. Click **Create & Push**
+When a file is different on the two sides, nothing is overwritten. In **Manage > Integrations > GitHub**, Kleap lists the files. For each one, click **Keep Kleap's** or **Use GitHub's**. For the whole list, click **Keep all Kleap's** or **Use all GitHub's**.
 
-### Connect Existing Repository
+## Kleap can no longer reach my repository
 
-1. Open your app
-2. Go to **Manage** > **Integrations** > **GitHub**
-3. Click **Connect Repository**
-4. Select from your repositories
-5. Confirm connection
+If Kleap says that it can no longer reach the repository, your changes are not being saved to GitHub. The repository was deleted or renamed, or it belongs to another GitHub account. Connect the right account again, or disconnect and choose another repository.
 
-<Warning>
-  Connecting to an existing repo will overwrite its contents. Make sure it's empty or a backup exists.
-</Warning>
+## Disconnect GitHub
 
-## Syncing Changes
+In **Manage > Integrations > GitHub**, click **Disconnect from repo**. Your project stays in Kleap, and the repository stays on GitHub.
 
-Sync works in both directions: push to GitHub and Kleap syncs the changes in, and
-changes made in Kleap are pushed back to GitHub. A last-commit-sha guard prevents
-sync loops between the two sides.
-
-### Push to GitHub
-
-After making changes in Kleap:
-
-1. Go to **Manage** > **Integrations** > **GitHub**
-2. Click **Push Changes**
-3. Enter a commit message (optional)
-4. Changes are pushed to your repo
-
-### Auto-Push
-
-Enable automatic syncing:
-
-1. Go to **Manage** > **Integrations** > **GitHub**
-2. Toggle **Auto-push on publish**
-3. Every publish also pushes to GitHub
-
-## Repository Structure
-
-Your GitHub repo contains the full Astro project — an Astro 5 static site with
-Tailwind v4, React 19 islands, and TypeScript:
-
-```
-your-app/
-├── src/
-│   ├── pages/            # .astro pages and routes
-│   ├── components/       # .astro and .tsx (React island) components
-│   ├── layouts/
-│   │   └── Base.astro    # Shared page layout
-│   └── styles/
-│       └── global.css    # Tailwind v4 styles
-├── public/               # Static assets
-├── astro.config.mjs      # Astro config
-├── package.json          # Dependencies
-└── tsconfig.json         # TypeScript config
-```
-
-## Working with Developers
-
-### Share with a Developer
-
-1. Push your code to GitHub
-2. Share the repository URL
-3. Developer clones and runs locally:
-
-```bash
-git clone https://github.com/you/your-app
-cd your-app
-npm install
-npm run dev
-```
-
-### Merge Developer Changes
-
-When a developer pushes changes:
-
-1. Go to **Manage** > **Integrations** > **GitHub**
-2. Click **Pull Changes**
-3. Changes are synced to Kleap
-
-<Info>
-  Manual merges may be needed if both sides have changes. Advanced Git knowledge helps here.
-</Info>
-
-## Branches
-
-### Default Branch
-
-Kleap works with your default branch (usually `main` or `master`).
-
-### Feature Branches
-
-For experimental changes:
-
-1. Developer creates branch locally
-2. Makes changes and commits
-3. Creates pull request
-4. Merge to main when ready
-5. Pull changes into Kleap
-
-## GitHub Actions
-
-Your repository can use GitHub Actions for:
-
-- **Automated testing** - Run tests on push
-- **Code quality** - Lint and format checks
-- **Build checks** - Verify the Astro build passes
-
-<Note>
-  GitHub Actions run inside GitHub only. They don't publish your Kleap site —
-  deployment stays automatic through Kleap (to Kleap's global edge at `{your-app}.kleap.io`).
-</Note>
-
-### Example Workflow
-
-```yaml
-name: CI
-on: [push, pull_request]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-```
-
-## Private vs Public
-
-| Type | Visibility | Use Case |
-|------|------------|----------|
-| **Private** | Only you and collaborators | Client projects, proprietary code |
-| **Public** | Anyone can view | Open source, portfolios |
-
-## Disconnecting GitHub
-
-To disconnect:
-
-1. Go to **Manage** > **Integrations** > **GitHub**
-2. Click **Disconnect**
-
-Your repository remains on GitHub. Only the Kleap connection is removed.
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Push failed">
-    - Check your GitHub connection is active
-    - Ensure you have write access to the repo
-    - Try disconnecting and reconnecting
-  </Accordion>
-
-  <Accordion title="Merge conflicts">
-    - Pull changes before pushing
-    - Resolve conflicts manually if needed
-    - Consider using a developer for complex merges
-  </Accordion>
-
-  <Accordion title="Repository not showing">
-    - Ensure you granted access during OAuth
-    - Go to GitHub settings and update Kleap's permissions
-    - Try reconnecting your account
-  </Accordion>
-
-  <Accordion title="Large files rejected">
-    - GitHub has a 100MB file limit
-    - Use Git LFS for large assets
-    - Consider using a CDN for large images/videos
-  </Accordion>
-</AccordionGroup>
-
-## Best Practices
-
-<CardGroup cols={2}>
-  <Card title="Push regularly" icon="cloud-arrow-up">
-    Don't wait too long between pushes. Regular backups are safer.
-  </Card>
-  <Card title="Write good commits" icon="message">
-    Describe what changed in commit messages for future reference.
-  </Card>
-  <Card title="Use private repos" icon="lock">
-    Keep client work and proprietary code in private repositories.
-  </Card>
-  <Card title="Review before merge" icon="code-compare">
-    Always review developer changes before pulling into Kleap.
-  </Card>
-</CardGroup>
-
-<Card title="Version History" icon="clock-rotate-left" href="/features/version-history">
-  Use Kleap's built-in version history alongside GitHub
-</Card>
+To go back to an earlier version of your site, you do not need GitHub: see [Version history](/features/version-history).

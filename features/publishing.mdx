@@ -1,103 +1,141 @@
 ---
-title: "Publishing"
-description: "Deploy a web project to its production URL"
+title: "Publish your site"
+description: "Put a site online in three clicks, publish later changes, change its address, export it or take it offline."
 ---
 
-Kleap hosts published web projects for you — one click gives you a production URL with no build step to manage.
+Your site is not online until you publish it. Publishing at a kleap.io address is free on every plan and takes no usage, and you can publish as many sites as you like. You need an account. If Kleap shows you the plans when you click **Publish**, see [the one exception](/introduction/plans-and-credits#kleap-asks-for-a-plan-when-you-publish).
 
-## Publishing is a deliberate action
+## Put your site online
 
-Your site is **not public until you publish it**. Building and refining in the editor changes nothing for visitors — that way an unfinished site never goes live under your name.
+To put a site online, open the project and make three clicks:
 
-When you're ready, click **Publish** (top-right in the builder). Kleap builds your site and deploys it to a permanent URL.
+<Steps>
+  <Step title="Click Publish, at the top right">
+    A small panel opens and says **Not published**.
+  </Step>
+  <Step title="Click Publish in the panel">
+    The window **Publish site** opens and checks your site: the pages, the links, the basics for Google, and whether everyone can use it. It takes up to 2 minutes.
+  </Step>
+  <Step title="Click Deploy live">
+    Your site goes online only after this last click.
+  </Step>
+</Steps>
 
-<Frame caption="Open the Publish panel, check the address, then click Publish">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English showing the site address and Publish button" />
+<Frame caption="The last click is Deploy live">
+  <img src="/images/tutorials/deploy-live.webp" alt="The window Publish site, with the checks and the button Deploy live" />
 </Frame>
 
-<Warning>
-  Later changes are **not** pushed live automatically. Each time you want the public site to catch up with your edits, click **Publish** again, then **Publish changes** in the panel that opens.
-</Warning>
+Your site gets its own address, such as `https://your-project.kleap.io`. To find it later, click **Publish**: one icon copies the address, the other opens the site.
 
-<Info>
-  Publishing does not consume AI credits. Publishing availability, hosting, and published-project limits depend on your plan; see [current pricing](https://kleap.co/pricing).
-</Info>
+You only want to show a draft to somebody? See [Show a site before publishing](/features/share-and-password).
 
-## Your Production URL
+## Publish your changes
 
-Once published, your site is live at a permanent URL:
+Changes you make in a project that is already online stay in the draft. Your visitors see them after three clicks: **Publish** (top right), **Publish changes**, then **Deploy live**.
 
-```
-https://your-app-name.kleap.io
-```
+The panel tells you where you are:
 
-This URL:
+- **Published**: "Online and up to date."
+- **Unpublished changes**: your latest changes are not online yet.
 
-- Remains available until you unpublish it, subject to the [Terms of Service](https://kleap.co/tos)
-- Is **publicly accessible**
-- Supports **HTTPS** automatically
-- Is served on a **global edge network** for fast loading worldwide
-- Can be **shared** with anyone
-
-## Preview vs Production
-
-| Aspect | Preview | Production |
-|--------|---------|------------|
-| Where | In the Kleap editor | `your-app.kleap.io` |
-| Intended use | Building session | Live visitors |
-| Access | You (and your team) | Public |
-| Purpose | Building and testing | Live visitors |
-
-<Info>
-  The preview is a real build of your current files, so what you see is what visitors get.
-</Info>
-
-## Updating Your Site
-
-After the initial publish:
-
-1. Make changes in Kleap (or ask the AI)
-2. Review the updated preview
-3. Click **Publish**, then **Publish changes**, when you want the new version to go live
-
-<Frame caption="The first publication and the next ones use the same top-right button">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap builder toolbar in English with the Publish control at the top right" />
+<Frame caption="The Publish panel of a site already online">
+  <img src="/images/tutorials/publish.webp" alt="The Publish panel of a site already online, with the button Publish changes" />
 </Frame>
 
-<Tip>
-  Each publish creates a new version. Use [Version History](/features/version-history) to roll back anytime.
-</Tip>
+To go back to an earlier state of the site, use the [version history](/features/version-history), then publish again.
 
-## Deployment Status
+## The Publish button is grey
 
-Track your deployment:
+The **Publish** button is grey while your site cannot go online yet. What you read tells you what to do:
 
-- **Building** — your site is compiling
-- **Deploying** — uploading to the edge
-- **Ready** — live and accessible
-- **Error** — build failed (see the error and re-try)
+| What you see | What to do |
+| --- | --- |
+| **Publish** is pale at the top right: "Your site will be publishable once its first version is ready" | Wait until Kleap has made the first version. |
+| "Wait until Kleap finishes what it's doing" | Kleap is still working on your last request. Wait for its answer in the chat. |
+| "It isn't finished yet. Let Kleap pick up where it stopped." | Click **Resume generation**, wait for the end, then publish. |
+| "Fix the blocking errors before publishing." | Click **Fix with AI**. See the next section. |
+| "Site suspended" or "Publishing blocked" | See [A site is suspended or publishing is blocked](/features/suspended-site). |
 
-If a deployment fails, the error is shown in the chat. Ask the AI to fix it, then publish again when the preview is ready.
+## The checks found an error
 
-## Custom Domains & Going Further
+Before a site goes online, the window **Publish site** checks it. Only errors stop you:
+
+- **Everything's perfect** or **Ready to publish**: click **Deploy live**. If the window recommends improvements, you can make them later.
+- **Error(s) to fix**: **Deploy live** stays grey. Click **Fix with AI**: Kleap repairs the errors in the chat, which uses usage, then the window comes back.
+- **Checks incomplete**: a check did not finish. You can still publish.
+
+## Publishing failed
+
+If publishing fails, you read **Publish failed**, or "That didn't work on our side. Try again." Click **Retry**. The version that was online before stays online.
+
+The photos and files stored in one project can weigh 80 MB in total, including photos that no page uses any more. If you read "imported assets too large", the project is above that. Keep a copy of your photos on your computer, then type in the chat: "Delete the photos that no page uses." If the message comes back, write to hello@kleap.co with the address of your project.
+
+## I published and I still see the old site
+
+If your changes are not on the public site, the last click is usually missing: a site goes online only after **Deploy live**. Click **Publish**: if the panel says **Unpublished changes**, publish again up to **Deploy live**. If it says **Published**, wait a minute and refresh the page of the site.
+
+## My site opens for me but not for somebody else
+
+If a published site does not open for one person, ask them to try with the mobile data of their phone. If it opens there, the protection filter of their internet provider blocks the address. They can allow the address in this filter, or switch the filter off.
+
+## Change the kleap.io address
+
+You can change the kleap.io address of a published site, on every plan:
+
+<Steps>
+  <Step title="Open Manage > Project settings">
+    Find **Web address**.
+  </Step>
+  <Step title="Type the new name">
+    3 to 63 characters: lowercase letters, numbers and hyphens.
+  </Step>
+  <Step title="Click Change URL, then Yes, change it">
+    The old address still works: it takes people to the new one.
+  </Step>
+</Steps>
+
+- Your own domain is connected? Disconnect it first, change the address, then connect the domain again.
+- Your site has a password? Kleap asks you to type it again.
+- To use a name without `kleap.io`, such as `yoursite.com`, see [Custom domains](/features/custom-domains).
+
+## Remove the "Made with Kleap" badge
+
+A published site shows a small "Made with Kleap" badge. Pro customers can hide it: open **Manage > Project settings** and switch on **Hide the Kleap badge**. The badge leaves the site in about a minute.
+
+On Free and Lite the switch is locked. If you leave Pro, the badge comes back. Asking the chat does not remove it: the badge is added when the site is published, it is not in your pages. See the [plans](https://kleap.co/pricing).
+
+## Export your site
+
+You can take a copy of your site on every plan. Open the project, wait until the site shows, then click **Publish** > **…** (**More actions**) > **Export**:
+
+| Choose | You get |
+| --- | --- |
+| **Export as HTML** | The page you are looking at, as one file |
+| **ZIP archive** | All the finished pages of the site |
+| **Export as PDF** | The site opens in a new tab: print it from your browser and choose "Save as PDF" |
+| **Connect GitHub** | The source files, copied to your GitHub account. See [GitHub](/integrations/github) |
+
+On another host, the forms, the database and the payments of your site must be connected again to another service. A ZIP cannot be put back into Kleap.
+
+## Take a site offline
+
+To take a site offline, click the project's name (top left) > **Unpublish**, or **Publish** > **…** > **Take offline**. Only the owner of the project can do it.
+
+The kleap.io address and your own domain stop showing the site. Nothing is deleted: you can publish it again at any time.
+
+## Go further
 
 <CardGroup cols={2}>
-  <Card title="Custom Domains" icon="globe" href="/features/custom-domains">
-    Connect your own domain with free SSL
+  <Card title="Custom domains" icon="globe" href="/features/custom-domains">
+    Use your own name, such as yoursite.com
   </Card>
-  <Card title="Analytics" icon="chart-line" href="/features/analytics">
-    Track your site's visitors
+  <Card title="Share and password" icon="lock" href="/features/share-and-password">
+    Show a draft, or protect a site with a password
+  </Card>
+  <Card title="Visitors" icon="chart-line" href="/features/analytics">
+    See how many people come to your site
+  </Card>
+  <Card title="Be found on Google" icon="magnifying-glass" href="/tips/seo">
+    What to do once your site is online
   </Card>
 </CardGroup>
-
-## Unpublishing
-
-To take your site offline:
-
-1. Open the project and click its name (top-left)
-2. Choose **Unpublish**
-3. Your site is no longer publicly accessible
-
-<Info>
-  Unpublishing doesn't delete your site — you can republish anytime.
-</Info>

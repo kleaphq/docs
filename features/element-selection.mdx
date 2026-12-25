@@ -1,161 +1,82 @@
 ---
-title: "Element Selection"
-description: "Click on any element to select and edit it"
+title: "Edit a page by hand"
+description: "Click a text, a picture or a button in the preview and change it yourself, or point Kleap at it"
 ---
 
-Element selection lets you click on any part of your app to select it, then make changes through the AI chat.
+You can change a page of your site directly in the preview. These changes are available on every plan, do not use the AI and take no usage.
 
-## How It Works
+## Click an element and choose what to change
 
-1. Click **Edit** in the builder toolbar
-2. **Click** on any element in the preview
-3. The element gets **highlighted** with a blue border
-4. The AI knows **what you selected**
-5. **Ask for changes** - "Make this bigger", "Change the color"
+<Steps>
+  <Step title="Click Edit">
+    Open your project and click the big **Edit** button at the bottom of the preview. On a computer, there is also an **Edit** button at the top. If Kleap is working, wait until it has finished.
+  </Step>
+  <Step title="Click the element">
+    Click a text, a button, a picture or a block. A pink frame shows what you selected, and a small menu opens.
+  </Step>
+  <Step title="Choose in the menu">
+    **Edit text** changes the words, **Appearance** changes the look, **Delete element** removes it, after you confirm. On a picture you also find **Choose from library**, **Upload image** and **Change URL**. **Change with Kleap** asks the AI.
+  </Step>
+  <Step title="Publish">
+    Your changes are saved in the project. If your site is online, visitors see them after you [publish](/features/publishing) again.
+  </Step>
+</Steps>
 
-<Frame caption="Click Edit, then tap an element in the preview">
-  <img src="/images/tutorials/edit-elements.webp" alt="Kleap Edit elements control in English with the instruction Tap an element to edit" />
+<Frame caption="The small menu after a click on a title">
+  <img src="/images/tutorials/edit-elements.webp" alt="Menu with Change with Kleap, Edit text, Appearance and Delete element next to a selected title" />
 </Frame>
 
-## Selecting Elements
+## Change a text
 
-### Single Element
+Click **Edit**, click the text, then **Edit text**. Type on the page. Press Enter or click somewhere else to save. Press Escape to cancel. The words of a button are changed the same way.
 
-Click directly on the element you want to modify:
+## Replace a picture
 
-- Text blocks
-- Buttons
-- Images
-- Containers
-- Forms
-- Navigation items
+Click **Edit**, then the picture. The menu gives three ways:
 
-### Visual Feedback
+- **Choose from library**: take a picture that is already in your library.
+- **Upload image**: add a picture from your computer or phone, then choose it.
+- **Change URL**: paste the address of a picture that is online, then click **Apply**.
 
-When selected:
+More ways to use pictures in [Add pictures to your site](/tips/using-images).
 
-- **Blue border** shows the selected element
-- **Element info** appears (tag, class)
-- The AI references this element in responses
+## Change colours, font, size and spacing
 
-## Making Changes
+Click **Edit**, click the element, then **Appearance**. The "Edit element" panel opens, with two tabs:
 
-Once selected, describe your change:
+- **Appearance**: font, size, colour and alignment of the text, background colour, border, corners, opacity.
+- **Layout**: width, height and spacing.
 
-### Styling
+On a picture, the panel also has **Edit image**. This is where you write the image description (the alt text), which Google and screen readers read. Click **Save** when you are done.
 
-```
-Make this text larger
-```
+When the page repeats the same element, for example a row of cards, the panel says that the change applies to all the identical elements outlined on the page.
 
-```
-Change the background color to blue
-```
+To use a font that is not in the list, see [Change the font of your site](/tips/custom-fonts).
 
-```
-Add more padding around this section
-```
+## Change where a button or a link leads
 
-### Content
+The menu has no field for the address of a link. Click **Edit**, click the button or the link, then **Change with Kleap**, and write where it must lead. For example: "This button must open the Contact page" or "This link must open `https://example.com` in a new tab".
 
-```
-Change this heading to "Welcome to My App"
-```
+## Ask Kleap to change one precise element
 
-```
-Replace this image with a placeholder
-```
+Click **Edit**, click the element, then **Change with Kleap**. The element is attached above the message box and the chat asks "What should change here?". Write what you want and send it. For example: "Make this button wider and move it under the text".
 
-### Layout
+This is a normal message to the AI, and it counts like one. See [plans and usage](/introduction/plans-and-credits).
 
-```
-Center this content
-```
+## Change the colours of the whole site
 
-```
-Make this a 3-column grid
-```
+Click **Theme** at the top of the project (on a phone, in the gear menu) and choose a set of colours. It applies at once and takes no usage. **Theme** appears only on sites whose colours can be swapped. On other sites, ask in the chat: "Use dark green and cream on the whole site".
 
-### Functionality
+## Leave comments on the page and send them together
 
-```
-Make this button open a modal
-```
+Click **Comment** at the top of the project (on a phone, in the gear menu under **Tools**). Click a spot on the page and write your remark. **Add comment** keeps it, so that you can write others. **Send to Kleap** sends them all in one message, and Kleap makes the changes.
 
-```
-Add a click animation to this card
-```
+## Undo a change made by hand
 
-## Examples
+Click **Undo** in the message "Change saved", or use **Undo saved edit** in the "Edit element" panel. If Kleap says "Couldn't undo: the page changed since", bring back an earlier state with [Version history](/features/version-history).
 
-<Tabs>
-  <Tab title="Change Button">
-    1. Click the button in preview
-    2. Type: "Make this button green with white text"
-    3. AI updates the button styling
-  </Tab>
-  <Tab title="Edit Section">
-    1. Click anywhere in a section
-    2. Type: "Add a gradient background to this section"
-    3. AI applies the gradient
-  </Tab>
-  <Tab title="Modify Card">
-    1. Click on a card component
-    2. Type: "Add a shadow and round the corners more"
-    3. AI updates the card styles
-  </Tab>
-</Tabs>
+## A change by hand does not work
 
-## Tips for Better Selection
-
-<AccordionGroup>
-  <Accordion title="Be precise with clicks">
-    Click directly on the element you want. If you hit a parent container, try clicking closer to the content.
-  </Accordion>
-
-  <Accordion title="Use descriptions when selection is tricky">
-    If clicking doesn't select the right element:
-    ```
-    The third button in the navigation bar
-    ```
-    ```
-    The hero section heading
-    ```
-  </Accordion>
-
-  <Accordion title="Reference multiple elements">
-    You can describe multiple elements:
-    ```
-    Make all buttons in this section rounded
-    ```
-    ```
-    Change the color of all headings to blue
-    ```
-  </Accordion>
-</AccordionGroup>
-
-## Limitations
-
-- Some deeply nested elements may be harder to select
-- Dynamic elements (modals, dropdowns) need to be visible to select
-- For complex selections, describe the element in chat
-
-## Without Selection
-
-You can still make changes without selection by being descriptive:
-
-```
-Change the main heading on the homepage to "Welcome"
-```
-
-```
-Update the footer background to dark gray
-```
-
-```
-Make all buttons have rounded corners
-```
-
-<Card title="Learn Effective Prompting" icon="lightbulb" href="/prompting/overview">
-  Get better at describing changes
-</Card>
+- "This one is changed by asking Kleap: say what you want.": this element cannot be changed by hand. Click **Change with Kleap** and describe the change.
+- "This text couldn't be saved.": click **Refresh** at the top and try again, or ask for the change in the chat.
+- The wrong element is selected: click closer to the text or the picture you want, or describe it in the chat by the words written on it.

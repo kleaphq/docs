@@ -1,300 +1,61 @@
 ---
-title: "From Idea to App"
-description: "Complete guide to building an app from scratch"
+title: "From an idea to a site online"
+description: "The order of the work for a new project: what to prepare, what to ask first, what to check, and what to do once it is online."
 ---
 
-A step-by-step guide to taking your idea from concept to launched product.
+This page gives the order of the work for a bigger project, such as a web app or a shop. For a first simple site, follow [Make your first site](/introduction/getting-started).
 
-## Phase 1: Planning
+## Write down your idea first
 
-### Define Your Goal
+Before you open Kleap, answer these questions, one line for each. Your answers will be your first message.
 
-Before opening Kleap, answer:
+1. Who is it for?
+2. What must people be able to do there?
+3. Which pages do they need?
+4. What must be saved: messages, orders, accounts, lists?
+5. What do you already have: a logo, photos, texts, a price list, an old site?
 
-1. **What problem does this solve?**
-2. **Who is it for?**
-3. **What are the must-have features?**
-4. **What can wait for later?**
+For example: "An app for our running club. Members create an account and add their runs, with the date, the distance and the time. Everybody sees the runs of the month. Pages: home, my runs, runs of the month."
 
-### Feature Prioritization
+## Start with the smallest useful version
 
-Use the MoSCoW method:
+In your first message, ask only for what people need on the first day. Keep your other ideas for later: each one can be another message in the chat of the project.
 
-| Priority | Features |
-|----------|----------|
-| **Must Have** | Core functionality that makes it work |
-| **Should Have** | Important but not essential at launch |
-| **Could Have** | Nice to have if time permits |
-| **Won't Have** | Save for future versions |
+Then open [kleap.co](https://kleap.co), write your message in the box and add your files with **Add photos & files**. A first page appears after a minute or two.
 
-### Example: Task Manager App
-
-| Priority | Features |
-|----------|----------|
-| **Must Have** | Create tasks, mark complete, delete |
-| **Should Have** | Due dates, categories |
-| **Could Have** | Reminders, sharing |
-| **Won't Have** | Mobile app, integrations |
-
-## Phase 2: Setup
-
-### Choose Your Starting Point
-
-<Tabs>
-  <Tab title="Use Template">
-    Start with a template if one matches your idea:
-    - **SaaS Template** - User auth, dashboard, billing
-    - **Landing Page** - Marketing sites
-    - **E-commerce** - Product sales
-  </Tab>
-  <Tab title="Start Blank">
-    Start from scratch for unique ideas:
-    1. Create new app
-    2. Choose "Blank" template
-    3. Describe your first page
-  </Tab>
-</Tabs>
-
-### Initial Prompt
-
-Start with a high-level description:
-
-<Frame caption="Describe the product, choose the format, then click Create">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
+<Frame>
+  <img src="/images/tutorials/create-from-prompt.webp" alt="The home page of Kleap, with the box to describe the site and the button Add photos & files" />
 </Frame>
 
-```
-I'm building a task management app for freelancers.
-Create the basic structure with:
-- A clean landing page
-- Navigation with Home, Features, Pricing, Login
-- Footer with links and social icons
-```
+## Add the rest one part at a time
 
-## Phase 3: Build Core Features
+Try the first version before you ask for more. Then ask for one part in each message, and look at the result every time: "Add a page where each member sees the total distance of the year."
 
-### Work in Layers
+If you do not like a change, go back with [Version history](/features/version-history).
 
-<Steps>
-  <Step title="Layout First">
-    Build navigation, footer, page structure
-  </Step>
-  <Step title="Pages Next">
-    Create main pages with placeholder content
-  </Step>
-  <Step title="Components">
-    Build reusable UI components
-  </Step>
-  <Step title="Data Layer">
-    Connect database, define schema
-  </Step>
-  <Step title="Functionality">
-    Add interactions, forms, logic
-  </Step>
-</Steps>
+## Show your draft to somebody
 
-### Example Build Sequence
+You can show your project before it is online: click **Publish**, then the **…** button, then **Share link**. The person who opens the link needs no account. On a paid plan, the project must be set to **Public** for the link to work. More in [Show a site before publishing](/features/share-and-password).
 
-```
-1. "Create a dashboard layout with sidebar navigation"
+## Check your site before you put it online
 
-2. "Add a tasks list component showing task name, due date, and status"
+Look at these points before you publish:
 
-3. "Add a database table for tasks with fields: id, title,
-   description, due_date, status, user_id"
+- Your real name, phone number, address and prices are everywhere, and no example is left.
+- Each menu, link and button leads to the right place.
+- Each page is easy to read on a phone.
+- The photos and texts are yours, or you are allowed to use them.
 
-4. "Connect the tasks list to fetch from the database"
+The sign-in and the card payments of your site work on the published site only: test them after publishing.
 
-5. "Add a form to create new tasks"
+## Put your site online
 
-6. "Add the ability to mark tasks as complete"
-```
+To put your site online, click **Publish** at the top right, **Publish** again in the small panel, then **Deploy live**. It is free on every plan. More in [Publish your site](/features/publishing).
 
-### One Feature at a Time
+## What to do once your site is online
 
-Don't rush. Complete each feature before moving on:
-
-1. Build it
-2. Test it
-3. Fix any issues
-4. Then move on
-
-## Phase 4: User Authentication
-
-If your app needs users:
-
-```
-"Add user authentication with:
-- Sign up with email/password
-- Login page
-- Protect the dashboard route
-- Show user's name in the header"
-```
-
-### Link Data to Users
-
-Ensure data belongs to users:
-
-```
-"Update the tasks table to include user_id and scope it
-so users only see their own tasks"
-```
-
-## Phase 5: Polish
-
-### Visual Refinement
-
-```
-"Improve the overall design:
-- Add consistent spacing between sections
-- Use a cohesive color palette (blue primary)
-- Add hover states to buttons and links
-- Ensure good contrast for accessibility"
-```
-
-### Responsive Design
-
-```
-"Make sure all pages work well on mobile:
-- Collapsible navigation
-- Stacked layouts on small screens
-- Appropriate text sizes"
-```
-
-### Loading States
-
-```
-"Add loading skeletons while data is being fetched"
-```
-
-### Error Handling
-
-```
-"Add proper error handling:
-- Show error messages if data fails to load
-- Validate forms before submission
-- Handle network errors gracefully"
-```
-
-## Phase 6: Testing
-
-### Manual Testing Checklist
-
-- [ ] All pages load without errors
-- [ ] Forms submit correctly
-- [ ] Data saves and loads properly
-- [ ] Auth flow works (signup → login → logout)
-- [ ] Protected routes redirect properly
-- [ ] Mobile layout works
-- [ ] All buttons/links work
-
-### Test Edge Cases
-
-- Empty states (no data)
-- Long content
-- Invalid input
-- Slow network
-- Different browsers
-
-## Phase 7: Launch Prep
-
-### Environment Variables
-
-Ensure all secrets are in environment variables:
-
-```
-"Move any hardcoded API keys to environment variables"
-```
-
-### SEO
-
-```
-"Add SEO metadata to all pages including title,
-description, and Open Graph tags"
-```
-
-### Analytics
-
-```
-"Add analytics to track page views"
-```
-
-## Phase 8: Launch
-
-### Deploy to Production
-
-1. Click **Publish**
-2. Wait for build to complete
-3. Test the live site
-
-<Frame caption="Check the address in the Publish panel before going live">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
-
-### Custom Domain (Optional)
-
-1. Add domain in settings
-2. Configure DNS
-3. Wait for SSL certificate
-
-<Frame caption="Custom domains are managed under Manage > Domains">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Domains settings in English" />
-</Frame>
-
-### Announce Your Launch
-
-- Share on social media
-- Post on relevant communities
-- Tell your network
-
-## Phase 9: Iterate
-
-### Gather Feedback
-
-- Watch how users interact
-- Collect feature requests
-- Track errors with monitoring
-
-### Plan Next Features
-
-Go back to your "Should Have" list:
-
-```
-"Now add due date reminders that notify users
-via email one day before"
-```
-
-## Common Mistakes to Avoid
-
-<AccordionGroup>
-  <Accordion title="Building too much at once">
-    Launch with minimum viable features. You can always add more.
-  </Accordion>
-
-  <Accordion title="Not testing enough">
-    Test thoroughly before launch. First impressions matter.
-  </Accordion>
-
-  <Accordion title="Ignoring mobile">
-    Many users browse on phones. Always check mobile layout.
-  </Accordion>
-
-  <Accordion title="Skipping auth security">
-    Always scope data to the signed-in user so each person sees only their own. One security hole can ruin your app.
-  </Accordion>
-</AccordionGroup>
-
-## Timeline Expectations
-
-A simple app can go from idea to launch in:
-
-- **Landing page**: 1-2 hours
-- **Simple app (no auth)**: 2-4 hours
-- **App with auth & database**: 4-8 hours
-- **Complex app**: Multiple sessions
-
-Build incrementally. Don't rush.
-
-<Card title="Best Practices" icon="star" href="/tips/best-practices">
-  More tips for successful building
-</Card>
+- Read the messages of your forms in **Manage > Data**. See [Forms and messages](/features/forms-data).
+- See how many people visit your site in **Manage > Analytics**. See [Analytics](/features/analytics).
+- Help Google find your site. See [SEO](/tips/seo).
+- Use your own domain name, with a paid plan. See [Custom domains](/features/custom-domains).
+- After each change, publish again: your visitors see only what you have published.

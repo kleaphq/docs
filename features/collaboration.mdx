@@ -1,160 +1,62 @@
 ---
-title: "Collaboration"
-description: "Work together with your team on apps"
+title: "Work with other people on a project"
+description: "Invite somebody to see or change your project, choose what they can do, or give the project to somebody else."
 ---
 
-Build apps together with team members using Kleap's collaboration features.
+You can invite other people to your project on every plan. They use their own Kleap account, and each person sees only the project you share, not your other projects.
 
-## Team Features
+## Invite somebody to your project
 
-- **Shared apps** - Multiple people can work on the same app
-- **Role management** - Control who can do what
-- **App transfer** - Move apps between accounts
-- **Team billing** - Centralized credit management
+To invite somebody, you must be the owner of the project:
 
-## Inviting Team Members
+<Steps>
+  <Step title="Open Manage > People">
+    Open your project, then click **Manage > People** and **Invite someone**.
+  </Step>
+  <Step title="Type the e-mail address and choose a role">
+    The roles are explained below.
+  </Step>
+  <Step title="Click Send Invite">
+    The person receives an e-mail.
+  </Step>
+</Steps>
 
-### Add to an App
-
-1. Open your app
-2. Go to **Manage** > **People**
-3. Click **Invite Member**
-4. Enter their email address
-5. Select their role
-6. Send invitation
-
-<Frame caption="People is one of the sections of Manage">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Project settings navigation in English showing the People section" />
+<Frame caption="Manage > People">
+  <img src="/images/tutorials/people.webp" alt="The People screen of a project, with its members and the button Invite someone" />
 </Frame>
 
-### Invitation Flow
+- **The person already has a Kleap account** with this address: they can open the project at once. It is in their own list, [Your apps](https://kleap.co/#my-apps).
+- **The person has no account**: the e-mail holds a link that works for 7 days. Until they accept, you see them under **Pending Invitations**, where **Resend** sends the e-mail again.
 
-1. Team member receives email
-2. They click the invite link
-3. Sign up or log in to Kleap
-4. Access is granted automatically
+## What each person can do
 
-<Info>
-  Team members need their own Kleap account to collaborate.
-</Info>
+| Role | What it allows |
+| --- | --- |
+| **Owner** | Everything. Only the owner can invite and remove people, take the site offline or give the project away |
+| **Admin** and **Editor** | Change the site and publish it |
+| **Viewer** | Look at the project, without changing anything |
 
-## Roles & Permissions
+Choose **Editor** for somebody who helps you with the site.
 
-| Role | View | Edit | Deploy | Settings | Billing |
-|------|------|------|--------|----------|---------|
-| **Viewer** | ✓ | - | - | - | - |
-| **Editor** | ✓ | ✓ | ✓ | - | - |
-| **Owner** | ✓ | ✓ | ✓ | ✓ | ✓ |
+## Change a role or remove somebody
 
-### Role Details
+To change what a person can do, open **Manage > People** and choose another role next to their name. To take their access away, click **Remove** and confirm: they can no longer open the project. Only the owner can do it.
 
-<AccordionGroup>
-  <Accordion title="Viewer">
-    Can view the app, code, and preview. Cannot make changes.
-  </Accordion>
+## Whose usage is used when several people work
 
-  <Accordion title="Editor">
-    Can edit the app using AI chat and code editor, and deploy to production. Cannot change app settings.
-  </Accordion>
+What the people you invite ask in the chat takes usage from the owner's plan, not from theirs. When the owner has none left, they read "The project owner has reached their usage limit". Only the owner can add usage. See [Plans and usage](/introduction/plans-and-credits).
 
-  <Accordion title="Owner">
-    Complete control including billing, settings, deletion, and transfer.
-  </Accordion>
-</AccordionGroup>
+## What the other people see
 
-## Managing Team Members
+- **The chat**: each person sees their own conversations. The owner sees all the conversations of the project.
+- **Your connected apps**, such as Google Drive or Notion: the project's agents cannot use them on a shared project, unless you allow it. See [Connect the apps you already use](/integrations/connect-your-apps).
 
-### Change Role
+To show a site to somebody who does not have to change it, you do not need to invite them: [send the link of the draft](/features/share-and-password).
 
-1. Go to **Manage** > **People**
-2. Find the team member
-3. Click their role dropdown
-4. Select new role
+## Give a project to a client or to another account
 
-### Remove Member
+To give a project to somebody else, the owner opens **Manage > People** and goes to **Transfer Ownership**. Type the exact e-mail address of the other person, then click **Send Invitation**.
 
-1. Go to **Manage** > **People**
-2. Find the team member
-3. Click **Remove**
-4. Confirm removal
-
-<Warning>
-  Removed members lose access immediately but their previous edits remain.
-</Warning>
-
-## App Transfer
-
-Transfer a project to another account, for example to hand a finished site to your client. Only the project owner can do it.
-
-1. Open the project, then **Manage** > **People**
-2. In the **Transfer Ownership** block, enter the recipient's email and click **Send Invitation**
-3. The recipient gets an email with a link. They must sign in (or sign up) with that exact email address and click accept
-4. The link is valid for 7 days. Until it is accepted you can cancel it from the same block. Only one pending transfer per project is allowed
-
-<Info>
-  After the transfer you stay on the project as an **admin** member, so it stays in your project list. The new owner can remove you from the project's user list at any time. Connected-app access you had enabled for that project's agents does not carry over to the new owner.
-</Info>
-
-## Working Together
-
-### Best Practices
-
-<CardGroup cols={2}>
-  <Card title="Communicate changes" icon="comments">
-    Let team members know when you're making big changes.
-  </Card>
-  <Card title="Use version history" icon="clock-rotate-left">
-    Check history to see what others have changed.
-  </Card>
-  <Card title="Assign clear roles" icon="user-tag">
-    Give appropriate permissions for each person's job.
-  </Card>
-  <Card title="Review before deploy" icon="eye">
-    Have someone review changes before publishing.
-  </Card>
-</CardGroup>
-
-### Avoiding Conflicts
-
-Currently, Kleap doesn't have real-time collaboration (like Google Docs). To avoid conflicts:
-
-1. **Communicate** when you're working on the app
-2. **Work on different parts** at the same time
-3. **Refresh** before starting to get latest changes
-4. **Use version history** to recover if needed
-
-## Team Billing
-
-### Credit Usage
-
-- Each edit uses credits from the **app owner's** account
-- Team members don't need their own credits to edit
-- Owner can view credit usage per team member
-
-### Pro Team Features
-
-On Pro and Enterprise plans:
-
-- More team members allowed
-- Priority support for all members
-
-## Limits
-
-| Plan | Team Members per App |
-|------|---------------------|
-| Free | 2 |
-| Pro | 10 |
-| Enterprise | Unlimited |
-
-## Enterprise Features
-
-For larger teams, contact us about:
-
-- **SSO** - Single sign-on integration
-- **Audit logs** - Track all team activity
-- **Custom roles** - Define your own permissions
-- **Organization** - Manage multiple teams
-
-<Card title="Need more team features?" icon="building">
-  [Contact us](mailto:hello@kleap.co) about Enterprise plans.
-</Card>
+- The person receives a link that works for 7 days. They must accept it with a Kleap account that has this same address. Until then, **Cancel** stops the transfer.
+- The project then belongs to them, and their plan decides what is included. A site that has its own domain needs a [paid plan](https://kleap.co/pricing) on the new account.
+- You stay in the project as **Admin**. The new owner can remove you.

@@ -1,323 +1,51 @@
 ---
-title: "Using Videos"
-description: "Embed and display videos in your app"
+title: "Add a video to your site"
+description: "Show a YouTube or Vimeo video, your own video file, or a video made by Kleap"
 ---
 
-Add video content to your Kleap app for tutorials, demos, and media-rich experiences.
-
-## Embedding YouTube
-
-The easiest way to add video:
-
-<Frame caption="Paste the video URL and describe where it should appear">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap prompt composer in English" />
-</Frame>
-
-```
-"Embed this YouTube video in the hero section:
-https://youtube.com/watch?v=xxxxx"
-```
-
-### Implementation
-
-```typescript
-<iframe
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/VIDEO_ID"
-  title="Video title"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-  className="rounded-lg"
-/>
-```
-
-### Responsive YouTube
-
-```typescript
-<div className="aspect-video">
-  <iframe
-    src="https://www.youtube.com/embed/VIDEO_ID"
-    className="w-full h-full rounded-lg"
-    allowFullScreen
-  />
-</div>
-```
-
-## Embedding Vimeo
-
-Similar to YouTube:
-
-```
-"Embed this Vimeo video: https://vimeo.com/xxxxx"
-```
-
-```typescript
-<iframe
-  src="https://player.vimeo.com/video/VIDEO_ID"
-  className="aspect-video w-full rounded-lg"
-  allowFullScreen
-/>
-```
-
-## Self-Hosted Videos
-
-### HTML5 Video
-
-For videos in your public folder:
-
-```typescript
-<video
-  src="/demo.mp4"
-  controls
-  className="w-full rounded-lg"
->
-  Your browser doesn't support video.
-</video>
-```
-
-### With Poster
-
-Show an image before playing:
-
-```typescript
-<video
-  src="/demo.mp4"
-  poster="/video-thumbnail.jpg"
-  controls
-  className="w-full rounded-lg"
-/>
-```
-
-### Autoplay (Muted)
-
-Autoplay requires muted for most browsers:
-
-```typescript
-<video
-  src="/background.mp4"
-  autoPlay
-  muted
-  loop
-  playsInline
-  className="w-full"
-/>
-```
-
-## Video Backgrounds
-
-### Hero with Video Background
+## Show a YouTube or Vimeo video on a page
 
-```
-"Create a hero section with a video background,
-dark overlay, and centered text"
-```
+To show a video that is on YouTube or Vimeo, paste its address in the chat of the project and say where it goes. It works on every plan.
 
-```typescript
-<div className="relative h-screen">
-  <video
-    autoPlay
-    muted
-    loop
-    playsInline
-    className="absolute inset-0 w-full h-full object-cover"
-  >
-    <source src="/hero-bg.mp4" type="video/mp4" />
-  </video>
-  <div className="absolute inset-0 bg-black/50" />
-  <div className="relative z-10 flex items-center justify-center h-full">
-    <h1 className="text-white text-5xl">Welcome</h1>
-  </div>
-</div>
-```
+"Under the title of the home page, show this video:" followed by the address you copied from YouTube or Vimeo.
 
-## Hosting Larger Videos
+You can also click **+** in the chat, then **Image gallery** > **Videos**. Paste the address, click **Add**, write where the video goes, then send the message. The address of a video file that is online, such as one that ends with `.mp4`, works in the same way.
 
-Short clips can live in your `public/` folder and play with a standard `<video>`
-tag (see [Self-Hosted Videos](#self-hosted-videos) above). But video files are
-large, and bundling big files into your site bloats the build and slows page
-loads.
-
-For anything beyond a short clip, host the video on a dedicated video platform
-and embed it. This offloads bandwidth, adds adaptive streaming, and keeps your
-site fast:
-
-```typescript
-// Embed from a video host instead of shipping a large file
-<iframe
-  src="https://www.youtube.com/embed/VIDEO_ID"
-  className="aspect-video w-full rounded-lg"
-  allowFullScreen
-/>
-```
-
-### Rough Guidance
-
-| Video size | Best approach |
-|------------|---------------|
-| Short clip (up to ~10 MB) | Static file in `public/` |
-| Longer or high-resolution video | Embed from a video host (YouTube, Vimeo) |
-
-Keeping large media off your static build is the single biggest win for load time.
-
-## Video Optimization
-
-### File Formats
-
-| Format | Support | Best For |
-|--------|---------|----------|
-| **MP4** | Universal | General use |
-| **WebM** | Modern browsers | Better compression |
-
-### Provide Multiple Sources
-
-```typescript
-<video controls>
-  <source src="/video.webm" type="video/webm" />
-  <source src="/video.mp4" type="video/mp4" />
-</video>
-```
-
-### Compression Tips
-
-- **Resolution**: 1080p max for web
-- **Bitrate**: 5-8 Mbps for 1080p
-- **Duration**: Keep short for fast loading
-- **Tools**: HandBrake, FFmpeg for compression
-
-## Video Players
-
-### Custom Player UI
-
-```
-"Create a custom video player with play/pause button,
-progress bar, and fullscreen toggle"
-```
-
-### Third-Party Players
+## Put your own video file on your site
 
-For advanced features:
+Your own video files need a [paid plan](https://kleap.co/pricing), Lite included. Kleap takes MP4, MOV, WebM and OGG files.
 
-- **Video.js** - Full-featured player
-- **Plyr** - Simple, accessible
-- **React Player** - Supports multiple sources
-
-```
-"Add react-player to handle both YouTube and self-hosted videos"
-```
-
-## Lazy Loading Videos
-
-Don't load videos until needed:
-
-```typescript
-const [isVisible, setIsVisible] = useState(false);
-
-{isVisible ? (
-  <iframe src={videoUrl} />
-) : (
-  <button onClick={() => setIsVisible(true)}>
-    <Image src="/thumbnail.jpg" alt="Play video" />
-    <PlayIcon />
-  </button>
-)}
-```
-
-## Video SEO
-
-### Schema Markup
-
-```
-"Add VideoObject schema markup for the demo video"
-```
-
-```typescript
-<script type="application/ld+json">
-{JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Product Demo",
-  "description": "A demo of our product",
-  "thumbnailUrl": "/thumbnail.jpg",
-  "uploadDate": "2024-01-15",
-  "duration": "PT2M30S"
-})}
-</script>
-```
-
-## Accessibility
-
-### Captions
-
-Always provide captions:
-
-```typescript
-<video controls>
-  <source src="/video.mp4" type="video/mp4" />
-  <track
-    kind="captions"
-    src="/captions.vtt"
-    srcLang="en"
-    label="English"
-    default
-  />
-</video>
-```
-
-### Transcripts
-
-Provide text alternatives:
-
-```
-"Add a transcript below the video that users can expand"
-```
-
-## Common Patterns
-
-### Product Demo Section
-
-```
-"Create a product demo section with a video on the left
-and feature highlights on the right"
-```
-
-### Video Testimonials
-
-```
-"Add a video testimonials carousel with thumbnail previews"
-```
-
-### Tutorial Gallery
-
-```
-"Create a video tutorial gallery with categories
-and search functionality"
-```
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Video not playing">
-    - Check file path is correct
-    - Ensure video format is supported
-    - Check browser console for errors
-    - Verify video isn't blocked by CORS
-  </Accordion>
-
-  <Accordion title="Autoplay not working">
-    - Must be muted for autoplay
-    - Add playsInline for mobile
-    - Some browsers block all autoplay
-  </Accordion>
-
-  <Accordion title="Video loads slowly">
-    - Compress the video file
-    - Use appropriate resolution
-    - Consider streaming services for long videos
-    - Add poster image while loading
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Using Images" icon="image" href="/tips/using-images">
-  Image best practices
-</Card>
+<Steps>
+  <Step title="Open the videos of the project">
+    In the chat of the project, click **+**, then **Image gallery**, then the tab **Videos**.
+  </Step>
+  <Step title="Add the file">
+    Click **Upload** and choose your video. Wait until it says **Ready**.
+  </Step>
+  <Step title="Place it">
+    Click **Use** on the video, write where it goes, then send the message.
+  </Step>
+</Steps>
+
+The number and the size of the videos depend on your plan: see [Limits](/reference/limits). The videos of all your projects count together. If a video is too heavy, make it shorter or put it on YouTube or Vimeo.
+
+The box on the home page of Kleap takes no video file. Start your project first, then add the video in its chat.
+
+## I am on the Free plan and I have a video file
+
+On the Free plan, Kleap does not host your own video files: it says "Video uploads are on paid plans — upgrade to add videos." Put the video on YouTube or Vimeo, then paste its address in the chat.
+
+## Put a video made by Kleap on your site
+
+Ask for the video in the chat of the project. When it is ready, write: "Put this video at the top of the home page." What Kleap can make, and how long it takes, is in [Videos, images and documents](/features/videos-images-documents).
+
+## Play a video behind the title of a page
+
+Ask in the chat: "Use this video as the background of the top of the home page, without sound, again and again." Keep it without sound: most browsers do not start a video with sound by themselves. Ask also for the text to stay easy to read over it.
+
+## A video does not play on the site
+
+- **It is not ready**: in **Image gallery** > **Videos**, wait until the video says **Ready**. If it says **Failed**, add it again.
+- **It is on YouTube or Vimeo**: check there that the video is not private and that other sites may show it.
+- **Your paid plan has ended**: your own video files need a paid plan. Kleap keeps them for 90 days, then it can delete them. To keep a video on your site, put it on YouTube or Vimeo and paste its address in the chat, or take a paid plan again.
+- **It plays in the project but not on the public site**: [publish](/features/publishing) again.

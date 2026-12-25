@@ -1,277 +1,77 @@
 ---
-title: "SaaS Dashboard"
-description: "Build a complete SaaS application"
+title: "Make a web app with accounts"
+description: "The messages to write for an app where people sign in and save things, who can see and change what, and how to test it."
 ---
 
-Create a software-as-a-service application with user authentication, dashboard, and subscription billing.
+A web app is a site where people create an account, sign in and find what they have saved: a members' area, a customer portal, a booking list, a dashboard. You can make one on every plan.
 
-## What We're Building
+## Write the first message for your app
 
-A project management SaaS with:
+Say who signs in, what they save and what they must see. Start with one simple version, then add the rest message by message.
 
-- User authentication (signup, login, logout)
-- Dashboard with projects overview
-- Project creation and management
-- Team collaboration
-- Subscription billing with Stripe
+You can start from this example: "An app for my music school. Each pupil creates an account and writes down their practice: date, piece, minutes. Each pupil sees only their own list, and the total of the week. Pages: home, sign in, my practice."
 
-## Prerequisites
+Then ask for the next parts in the chat of the project:
 
-- Kleap account
-- Stripe account (for payment links)
+- "Add a page where pupils can change or delete a line."
+- "Show a bar chart with the minutes of the last four weeks."
+- "Add a page with the lessons of the month, that everybody can read."
 
-Dynamic data and user accounts use **Kleap Database** — a managed database built into Kleap (with built-in email/password accounts, where each user only sees their own data). It's opt-in: enable it when a step needs it. You don't connect your own database.
+## What Kleap sets up by itself in your app
 
-## Step 1: Start with Template
+You do not connect or configure anything for the accounts and the saved data. When your app needs them, Kleap adds:
 
-Start with the SaaS template for a head start:
+- the pages to create an account and to sign in, with an e-mail address and a password, or with Google,
+- a database, called Kleap Database, that keeps what people save.
 
-1. Create new app
-2. Select **SaaS Template**
-3. Name your project
+There is no ready-made account and no first password to look for. Each person, you included, creates an account on the site. These accounts are not Kleap accounts. More in [Kleap Database](/integrations/database).
 
-<Frame caption="Choose the starting format and describe the SaaS before clicking Create">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap creation screen in English" />
-</Frame>
-
-The template includes:
-- Authentication setup
-- Dashboard layout
-- Basic pages
+## Decide who can see and change what
 
-## Step 2: Customize the Landing Page
-
-```
-Update the landing page:
-- Change the headline to "Project Management Made Simple"
-- Update the subheadline to describe project management features
-- Modify the feature cards to show: Task Tracking, Team Collaboration, Progress Reports
-- Update the pricing section with three tiers: Starter ($9/mo), Pro ($29/mo), Team ($79/mo)
-```
+By default, every person who creates an account on your site has the same rights. Kleap does not make you the administrator of your own site unless you ask. Say in the chat what you want:
 
-## Step 3: Set Up the Database
+| You want | Type in the chat |
+| --- | --- |
+| Each person sees only their own things | "Each member sees and changes only their own entries." |
+| Everybody reads, only the author changes | "Everybody can read the posts. Only the person who wrote a post can change or delete it." |
+| You are the only one who changes the site's lists | "Only I can add, change and delete. Visitors can only look." |
 
-Enable **Kleap Database** for this app. It's a managed database with built-in email/password accounts, so you can link data to the signed-in user and keep it private so each user only sees their own data — no external database to connect.
-
-### Create Tables
-
-```
-Create these database tables:
-
-1. projects
-   - id (uuid, primary key)
-   - name (text)
-   - description (text)
-   - user_id (uuid, references the signed-in Kleap account)
-   - created_at (timestamp)
-
-2. tasks
-   - id (uuid, primary key)
-   - title (text)
-   - description (text)
-   - status (text: 'todo', 'in_progress', 'done')
-   - project_id (uuid, references projects)
-   - assigned_to (uuid, nullable)
-   - due_date (date, nullable)
-   - created_at (timestamp)
+## Become the owner of your own app
 
-Add access rules so each user only sees their own projects and tasks.
-```
+When you ask to be the only one who can change things, Kleap gives you an **owner code** in the chat.
 
-## Step 4: Build the Dashboard
+<Steps>
+  <Step title="Publish the site and open its public address">
+    The sign-in does not work inside the preview.
+  </Step>
+  <Step title="Create your account on the site">
+    Use the account you want to keep: the code works once.
+  </Step>
+  <Step title="Type the owner code">
+    Once you are signed in, the site asks "Is this your site?". Type the code in **Owner code**, then click **Confirm**.
+  </Step>
+</Steps>
 
-### Projects List
+Keep the code for yourself until you have used it: the first person who types it becomes the owner. If the site says "This code doesn't match", copy it again from the chat.
 
-```
-Create a projects dashboard that shows:
-- Grid of project cards
-- Each card shows: name, description preview, task count, last updated
-- "New Project" button in the top right
-- Empty state if no projects exist
-```
+## Test the accounts of your app
 
-### Project Detail Page
+Test on the published site, not in the preview. Create two accounts with two e-mail addresses, for example one in a private window. Save something with each of them, and check that each account sees only what it should. Do this again after each big change.
 
-```
-Create a project detail page at /dashboard/projects/[id] that shows:
-- Project name and description at top
-- Task list with columns: To Do, In Progress, Done (Kanban style)
-- Ability to drag tasks between columns
-- Add task button that opens a modal
-```
+## See your members and what they saved
 
-### Create Project Modal
+Open the project and click **Data** at the top (on a phone: the gear, then **Data**). The button appears once your site has data. The people who created an account are in the table "Members". These tables cannot be exported as a file: only the messages of the forms can, in **Manage > Data**.
 
-```
-Add a "Create Project" modal with:
-- Name input (required)
-- Description textarea
-- Cancel and Create buttons
-- Save to database on create
-- Redirect to the new project after creation
-```
-
-## Step 5: Task Management
-
-### Task Card
-
-```
-Create a task card component showing:
-- Task title
-- Due date (if set)
-- Assignee avatar (if assigned)
-- Status indicator
-- Click to open detail view
-```
-
-### Add Task
-
-```
-Create an "Add Task" form with:
-- Title (required)
-- Description
-- Due date picker
-- Status dropdown
-- Save to the project's task list
-```
-
-### Task Actions
-
-```
-Add task actions:
-- Click to edit task details
-- Mark as complete (moves to Done column)
-- Delete task (with confirmation)
-```
-
-## Step 6: Team Features
-
-### Invite Team Members
-
-```
-Add team invitation:
-- Settings page with "Team" tab
-- Invite by email input
-- Pending invitations list
-- Team member list with remove option
-```
+## Ask people to pay for your app
 
-### Assign Tasks
-
-```
-Update tasks to support assignment:
-- Dropdown to select team member
-- Show assignee on task card
-- Filter tasks by assignee
-```
-
-## Step 7: Stripe Billing
-
-Your Kleap app is a static Astro site, so billing runs on Stripe's hosted pages. You only use your Stripe **publishable** key — never put a secret key (`sk_...`) or webhook handler in a static site.
-
-### Set Up Stripe
-
-1. In your Stripe Dashboard, create a **Payment Link** for each plan (or a subscription **Pricing Table** / **Buy Button**).
-2. Copy each plan's link (or the Pricing Table / Buy Button embed snippet).
-
-### Add Subscribe Buttons
-
-```
-Add Stripe billing to the pricing section:
-- Pricing page comparing the plans (Starter, Pro, Team)
-- Each plan's CTA points to its Stripe Payment Link (or embed a Stripe Pricing Table / Buy Button)
-- Stripe hosts the checkout page and collects payment
-- After payment, Stripe redirects back to a success page on your site
-```
-
-### Manage Subscription
-
-```
-Let customers manage their plan:
-- Add a "Manage Subscription" button linking to the Stripe customer portal
-- Stripe handles upgrades, downgrades, and cancellations on its hosted portal
-```
-
-<Note>
-  Reacting to payment events server-side (Stripe webhooks) or writing the paid plan back into your database needs a backend beyond a static site. For most SaaS MVPs, Stripe's hosted checkout, Pricing Tables, and customer portal cover billing end to end — with no secret keys in your site.
-</Note>
-
-## Step 8: Polish
-
-### Loading States
-
-```
-Add loading states:
-- Skeleton loaders for project cards
-- Loading spinner for task operations
-- Disable buttons during async actions
-```
-
-### Empty States
-
-```
-Add empty states:
-- No projects: "Create your first project"
-- No tasks: "Add a task to get started"
-- No team members: "Invite your team"
-```
-
-### Responsive Design
-
-```
-Make the dashboard mobile-friendly:
-- Collapsible sidebar on mobile
-- Stacked layout for task columns
-- Touch-friendly interactions
-```
-
-## Step 9: Launch
-
-### Pre-Launch Checklist
-
-- [ ] All pages load without errors
-- [ ] Auth flow works completely
-- [ ] Kleap Database operations work
-- [ ] Stripe payment links open checkout
-- [ ] Mobile layout is usable
-- [ ] Payment links / buttons point to live Stripe products
-
-### Deploy
-
-1. Click **Publish**
-2. Test on production URL
-3. Connect custom domain (optional)
-
-<Frame caption="Deploy the reviewed SaaS from the Publish panel">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
-</Frame>
-
-<Frame caption="Manage the optional custom domain under Manage > Domains">
-  <img src="/images/tutorials/domains.webp" alt="Kleap Domains settings in English" />
-</Frame>
-
-## Complete Prompts Summary
-
-Here's the key prompts in order:
-
-1. Landing page customization
-2. Database schema creation
-3. Projects dashboard
-4. Project detail page with Kanban
-5. Task management features
-6. Team invitation system
-7. Stripe payment links for billing
-8. Polish and responsive design
-
-## Next Steps
-
-After launch:
-
-- Add more features based on user feedback
-- Set up analytics to track usage
-- Create onboarding flow for new users
-- Add email notifications
-
-<Card title="Stripe Integration" icon="credit-card" href="/integrations/stripe">
-  Detailed Stripe setup guide
-</Card>
+To take payments, connect your Stripe account in **Manage > Integrations** > **Stripe**. Then ask in the chat: "Members pay 10 euros a month by card." Payments work on the published site only. See [Stripe](/integrations/stripe).
+
+## Use another service or an AI in your app
+
+If your app needs another service, put its secret key in **Manage > Environment variables**, never in the chat. Then publish again. To put a chatbot or another AI tool in your app, see [Put an AI in your own site](/integrations/ai-in-your-site).
+
+## What a web app made with Kleap does not do
+
+- **An app for the App Store or Google Play.** Your app opens in a browser: see [Phones](/tips/mobile-apps).
+- **A live booking calendar.** Kleap can make a booking request that you confirm yourself. For real time slots, connect Calendly or Cal.com and put its page on your site.
+- **Work without stopping in the background.** The site works when somebody opens it. For a task that comes back every day or every week, see [Background agents](/features/background-agents).

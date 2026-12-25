@@ -1,139 +1,50 @@
 ---
-title: "Security Tips"
-description: "Keep your app and user data safe"
+title: "Protect your site"
+description: "Put a password on your site, stop people from copying it, keep secret keys in the right place and choose who can change it."
 ---
 
-Best practices for building secure applications with Kleap. Because Kleap publishes **static Astro sites**, much of the hard part is handled for you — but a few habits keep your app and users safe.
+## Put a password on your site
 
-## The Golden Rules
+To ask visitors for a password, publish your site, then click **Publish** > **…** (**More actions**) > **Share link** and choose **Private — password**. It works on every plan. All your visitors use the same password. It protects the published site, not the link of the draft. The steps are on [Share a draft or set a password](/features/share-and-password).
 
-<CardGroup cols={2}>
-  <Card title="Keep secrets out of the site" icon="key">
-    Only publishable keys belong in a static site — never secret keys.
-  </Card>
-  <Card title="Least privilege" icon="lock">
-    Only show and store the data you actually need.
-  </Card>
-  <Card title="Protect the right pages" icon="shield-halved">
-    Put account and dashboard pages behind a login.
-  </Card>
-  <Card title="Let Kleap validate" icon="layer-group">
-    Forms and saved data are validated server-side for you.
-  </Card>
-</CardGroup>
+## Stop other people from copying your project
 
-## Keeping secrets safe
+To stop other people from copying your project, go to **Manage > Project settings** and switch off **Show this project in the Kleap community**. It works on every plan. Your published site stays online.
 
-Your published site is static, so **anything inside it is public**. That changes the rules for secrets compared to a traditional server app.
+On a paid plan, you can also choose **Personal** under **Who can see it**. Nobody else can then copy the project, or open the link of its draft before you publish. See [Discover, Launches and Remix](/features/discover-and-launches).
 
-```txt
-// ✅ Safe in a site — publishable keys are meant to be public
-Stripe publishable key   pk_live_...
+## Save a secret key in the right place
 
-// ❌ Never in a site — anyone can read it
-Stripe secret key        sk_live_...
-password / private token / database credential
-```
+A secret key is a code another service gives you so that your site can use it. Save it in **Manage > Environment variables**, never in the text of a page:
 
-### What must stay out of your site
+1. Click **Add Environment Variable**.
+2. In "Key", type the name the chat gave you, for example `OPENAI_API_KEY`. In "Value", paste the key.
+3. Click **Save**, then [publish your site](/features/publishing) again.
 
-- Secret API keys (`sk_...`)
-- Passwords and private tokens
-- Database credentials
-- Any other value you wouldn't post publicly
+Your visitors cannot see it, with one exception: a key whose name starts with `PUBLIC_` or `NEXT_PUBLIC_` can be read by everybody who opens your site.
+
+Stripe and Resend need no key: connect them in **Manage > Integrations**.
 
 <Warning>
-  Don't paste secret keys, passwords, or private tokens into your prompts either. If a feature needs a secret to work, it belongs on a server — use Kleap's built-in Database and Forms, which handle that for you.
+  Never send a secret key to the support chat. If you paste one in your project's chat and Kleap recognizes it, the message is not sent: a card offers to save the key instead.
 </Warning>
 
-## Protecting user data
+## A secret key was seen by somebody else
 
-If your app has logins or saves data, turn on the **Kleap Database** — a managed database with built-in user accounts. You don't connect or manage an outside database.
+If somebody else saw one of your secret keys, cancel it at the service that gave it to you and create a new one. Then replace it in **Manage > Environment variables** and publish again. For a Kleap API key, see [API key, Zapier, Make and n8n](/integrations/api-and-automations).
 
-### Each user only sees their own data
+## Choose who can change your project
 
-**Per-user data isolation** is your primary defense: each signed-in user can only see and change **their own data**, even though everyone shares one database. When you add data features, ask the AI to confirm the data is scoped to the current user.
+To let somebody work on your project, open **Manage > People** and click **Invite someone**. An **Editor** or an **Admin** can change and publish the site. A **Viewer** can only look. Only the owner can invite people there, or take their access away with **Remove**. See [Collaboration](/features/collaboration).
 
-```
-Can you check that my tables are protected so users can only
-access their own data?
-```
-
-### Built-in accounts
-
-Kleap Database ships with **email + password accounts** and the sign-up / log-in UI. Passwords are hashed and sessions are handled securely — you don't build any of it. To restrict who can see a page, put it behind a login:
-
-```
-Add a login and only let signed-in users see the account page.
-```
-
-## Input validation
-
-You don't write server code on Kleap, so validation of saved data and form submissions is handled by Kleap on the server. On the page itself, still keep inputs sensible for a good experience:
-
-- Mark required fields as required
-- Keep messages and text fields to reasonable lengths
-- Give clear error messages that **don't leak sensitive details**
-
-## Forms
-
-Any contact or lead form you add is processed server-side by Kleap. Every submission is **validated, sanitized, and rate-limited** automatically, then delivered to your dashboard. There are no keys to manage and spam protection is built in — nothing to set up.
-
-## Preventing common attacks
-
-### XSS (Cross-Site Scripting)
-
-Content you display is escaped automatically, so ordinary text is safe. The risk comes from injecting **raw, unescaped HTML** from an untrusted source — avoid that pattern, and Kleap's pre-build checks will flag it if it slips in.
-
-```txt
-✅ Safe   — display text normally; it's auto-escaped
-❌ Risky  — injecting raw HTML from user input onto the page
-```
-
-### Data leaks between users
-
-The way one user ends up seeing another user's data is missing per-user scoping. **Per-user data isolation** prevents this — confirm each data feature limits users to their own data.
-
-### Transport security
-
-All Kleap sites are served over **HTTPS/TLS automatically**, including custom domains, so traffic between your visitors and your site is encrypted with no setup.
-
-## File uploads
-
-If your app accepts uploads through a Kleap form, submissions are handled server-side with validation and rate limiting built in. Keep the on-page experience tidy by asking for only the file types and sizes you actually need.
-
-## Security Checklist
-
-Before launching:
-
-<Frame caption="Run the security checklist before opening the Publish panel">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English" />
+<Frame caption="People and Environment variables are in the Manage menu">
+  <img src="/images/tutorials/settings-menu.webp" alt="The entries of the Manage menu of a Kleap project" />
 </Frame>
 
-- [ ] No secret keys, passwords, or private tokens anywhere in the site (only publishable keys)
-- [ ] No secrets pasted into prompts
-- [ ] If you store data, each signed-in user can only access their own data
-- [ ] Private pages (dashboards, account areas) are behind a login
-- [ ] Error messages don't leak sensitive info
-- [ ] HTTPS enabled (automatic with Kleap)
+## Limit what people see on a site with accounts
 
-## Security Review
+If people can sign up on your site, they all have the same rights. There is no administrator unless you ask for one. Say in the chat who can see what, for example: "Only signed-in people can open the orders page, and each person sees only their own orders." Then publish, and check with two different accounts.
 
-Ask AI to review your app:
+## Protect your Kleap account
 
-```
-Can you do a security review of my app?
-Check for:
-- Any secrets accidentally left in the site
-- Data that isn't scoped to the signed-in user
-- Pages that should be behind a login
-- Inputs that need clearer validation
-```
-
-<Warning>
-  Security is ongoing. Regularly review your app as you add features.
-</Warning>
-
-<Card title="Security Features" icon="shield-check" href="/features/security">
-  Built-in security features in Kleap
-</Card>
+Your Kleap account has no password. You sign in with Google or with a 6-digit code sent to your e-mail address, so whoever can read your mailbox can open your account. Protect your mailbox, and never give this code to anybody.

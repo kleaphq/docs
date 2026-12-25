@@ -1,112 +1,80 @@
 ---
-title: "Version History"
-description: "Track changes and roll back to previous versions"
+title: "Version history"
+description: "Bring back an earlier state of your site after a change you do not want"
 ---
 
-Every change to your app is tracked. You can view history and restore any previous version.
+Kleap keeps copies of your site while you work on it. You can bring one back at any time, on every plan.
 
-## How It Works
+## Go back to an earlier version
 
-Kleap automatically saves a version when:
+<Steps>
+  <Step title="Open Version history">
+    Open the project and click the clock icon to the right of its name. On a phone, tap the gear at the top, then **Version history**.
+  </Step>
+  <Step title="Choose a version">
+    The newest version is at the top. Each line shows how long ago it was saved and the request it comes from. Click the line you want.
+  </Step>
+  <Step title="Click Restore">
+    The **Restore** button appears on the line you clicked. Kleap brings the site back to that state at once and refreshes the preview.
+  </Step>
+  <Step title="Publish, if your site is online">
+    Visitors keep seeing the published site until you click **Publish**, **Publish changes**, then **Deploy live**.
+  </Step>
+</Steps>
 
-- You make changes via AI chat
-- You edit files directly
-- You publish to production
-
-## Viewing History
-
-### Access Version History
-
-1. Click **Version history** beside the chat controls
-2. Select a saved version to preview its state
-
-<Frame caption="Version History opens as a dedicated panel beside the builder">
-  <img src="/images/tutorials/version-history.webp" alt="Kleap Version History panel in English" />
+<Frame caption="Version history opens in place of the chat">
+  <img src="/images/tutorials/version-history.webp" alt="Version history list of a Kleap project, with the time and the request of each version" />
 </Frame>
 
-### What You'll See
+If you do not see the clock icon on a computer, make the window wider: it is hidden when the window is narrow.
 
-- **Timestamp** - When the change was made
-- **Description** - What changed (from chat message)
-- **Files changed** - Which files were modified
+## Undo only the last request
 
-## Restoring Versions
+To cancel the last thing Kleap did, open **Version history** and go to the bottom of the list. Open the line that counts the automatic backups. Choose the backup that starts with "Before:" and the first words of your request, then click **Restore**.
 
-### Roll Back to a Version
+This copy was taken just before Kleap started to change the site. It also holds the changes you had made by hand until then.
 
-1. Find the version in history
-2. Click **Restore this version**
-3. Confirm the rollback
-4. Your app reverts to that state
+There is no undo button under an answer in the chat. To undo a change you made by hand, see [Edit a page by hand](/features/element-selection).
 
-<Warning>
-  Restoring a version creates a new version with the old code. Your current work is preserved in history.
-</Warning>
+## What Restore changes, and what it leaves alone
 
-### Preview Before Restoring
+**Restore** brings back the pages, the texts and the design as they were in the version you chose.
 
-Click on any version to preview what your app looked like at that point.
+- Pages created after that version are removed from the site.
+- The later versions stay in the list, so you can go back to them.
+- The pictures of the project stay in the project. A picture that was deleted does not come back.
+- The data of your site does not change: messages received by your forms, orders, accounts of your visitors.
+- The public site does not change until you publish.
 
-## Use Cases
+<Note>
+  Changes made by hand since the last line of the list are not saved as a version. If you restore now, they are replaced.
+</Note>
 
-### Undo a Bad Change
+## When Kleap saves a version
 
-Made a change that broke something?
+Kleap saves versions by itself. There is no save button. The name of the line says when the copy was made:
 
-1. Open version history
-2. Find the version before the change
-3. Restore it
-4. Try again with a different approach
+| Line in the list | When it was saved |
+|---|---|
+| "After: …" with your request | When Kleap finished a request that changed the site |
+| "Before: …" with your request | Just before Kleap started to work on that request |
+| "Before text edit", "Before style edit", "Before image edit", "Before file save" | Before a series of changes made by hand |
+| "Published version" | When you published the site |
+| "Reverted to Version …" | When you restored a version |
 
-### Compare Changes
+The "Before" lines are grouped at the bottom of the list, under the automatic backups. The name under a line is the person who made the change.
 
-See what changed between versions:
+## Look at an old version before restoring it
 
-1. Select two versions
-2. View the diff (file differences)
-3. Understand what was modified
+Kleap does not show an old version in full before you restore it, and it does not compare two versions. Some lines have a small picture of the page to help you choose. If the version you restored is not the right one, restore another one.
 
-### Recover Lost Work
+## A version cannot be restored
 
-Accidentally deleted a component?
+- An orange sign with "Incomplete snapshot" means that this copy is not complete. Choose the version just before or just after it.
+- "Couldn't bring this version back. Try again.": your site did not change. Click **Restore** again.
 
-1. Find when it existed in history
-2. Restore that version
-3. Or copy just the parts you need
+If it still does not work, write to [hello@kleap.co](mailto:hello@kleap.co) with the address of the project.
 
-## Best Practices
+## Keep a copy of your site outside Kleap
 
-<AccordionGroup>
-  <Accordion title="Make meaningful changes">
-    Send clear, specific messages so version descriptions are useful.
-  </Accordion>
-
-  <Accordion title="Check history before major changes">
-    Before big refactors, note your current version in case you need to roll back.
-  </Accordion>
-
-  <Accordion title="Don't rely solely on history">
-    For important milestones, also push to GitHub for permanent backup.
-  </Accordion>
-</AccordionGroup>
-
-## Version Limits
-
-| Plan | Version History |
-|------|-----------------|
-| Free | Last 50 versions |
-| Pro | Last 200 versions |
-| Enterprise | Unlimited |
-
-## Git Integration
-
-For complete version control:
-
-1. Connect GitHub in settings
-2. Push your code
-3. Use Git branches for experiments
-4. Full history on GitHub forever
-
-<Card title="Connect GitHub" icon="github" href="/integrations/github">
-  Set up Git version control
-</Card>
+To keep the files of your site somewhere else, connect [GitHub](/integrations/github). It works on every plan.

@@ -1,309 +1,34 @@
 ---
-title: "Custom Fonts"
-description: "Add custom typography to your app"
+title: "Change the font of your site"
+description: "Choose a font from Google Fonts in the chat, or change the font of one element by hand"
 ---
 
-Customize your app's typography with custom fonts.
+## Change the font of the whole site
 
-## Google Fonts
+To change the font, ask in the chat of your project. Kleap can use the fonts of [Google Fonts](https://fonts.google.com). Give the exact name of the font and say where it goes:
 
-The easiest way to add fonts:
+- "Use Playfair Display for the titles and Lato for the rest of the site."
+- "Use Inter everywhere."
 
-<Frame caption="Ask for the exact heading and body fonts in the prompt composer">
-  <img src="/images/tutorials/create-from-prompt.webp" alt="Kleap prompt composer in English" />
-</Frame>
+If you have no name in mind, describe the style: "Choose a font for the titles that looks written by hand and stays easy to read."
 
-```
-"Change the heading font to Inter and body font to Roboto
-using Google Fonts"
-```
+Visitors see the new font after you [publish](/features/publishing) again.
 
-### Implementation
+## Change the font of one element by hand
 
-Add the Google Fonts `<link>` tags in the `<head>` of your base layout:
+Click **Edit**, click the text, then **Appearance**. The font list has the fonts your site already uses and a few common ones, such as Arial, Georgia and Verdana. The size, the weight and the colour are in the same panel. Click **Save**. It takes no usage. See [Edit a page by hand](/features/element-selection).
 
-```astro
----
-// src/layouts/Base.astro
----
-<html lang="en">
-  <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
-```
+To have another font in this list, ask for it first in the chat.
 
-### Using in Tailwind
+## Use the font of your brand
 
-Map the fonts to Tailwind font families so you can use utility classes:
+You cannot attach a font file (`.ttf`, `.otf`, `.woff2`) to a message. You have two other ways:
 
-```css
-/* src/styles/global.css */
-@theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-heading: "Roboto", system-ui, sans-serif;
-}
-```
+- **Take the closest font.** Write: "Our brand font is Gotham. Use the font of Google Fonts that looks the most like it."
+- **Use a link.** If the company that sells the font gives you a link for websites, send this link in the chat: "Load our font with this link and use it for the titles", followed by the link.
 
-Then use in components:
+## The font does not change
 
-```astro
-<h1 class="font-heading">Heading</h1>
-<p class="font-sans">Body text</p>
-```
-
-## Popular Font Combinations
-
-### Modern & Clean
-
-```
-Headings: Inter
-Body: Inter
-```
-
-### Professional
-
-```
-Headings: Poppins
-Body: Open Sans
-```
-
-### Creative
-
-```
-Headings: Playfair Display
-Body: Lato
-```
-
-### Tech/Startup
-
-```
-Headings: Space Grotesk
-Body: DM Sans
-```
-
-## Local Fonts
-
-For fonts not on Google Fonts:
-
-### Add Font Files
-
-Place in `public/fonts/`:
-
-```
-public/
-  fonts/
-    MyFont-Regular.woff2
-    MyFont-Bold.woff2
-```
-
-### Configure
-
-Declare the font with `@font-face` in your global stylesheet, pointing at the
-files in `public/` (served from the site root):
-
-```css
-/* src/styles/global.css */
-@font-face {
-  font-family: "MyFont";
-  src: url("/fonts/MyFont-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "MyFont";
-  src: url("/fonts/MyFont-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@theme {
-  --font-brand: "MyFont", system-ui, sans-serif;
-}
-```
-
-Then use `class="font-brand"` on your headings or body text.
-
-## Font Weights
-
-Common weight names:
-
-| Weight | Name |
-|--------|------|
-| 100 | Thin |
-| 200 | Extra Light |
-| 300 | Light |
-| 400 | Regular |
-| 500 | Medium |
-| 600 | Semi Bold |
-| 700 | Bold |
-| 800 | Extra Bold |
-| 900 | Black |
-
-### Loading Specific Weights
-
-Only load what you need for better performance. Request just those weights in
-your Google Fonts `<link>` URL:
-
-```
-https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap
-```
-
-## Font Performance
-
-### Optimization Tips
-
-1. **Load only needed weights** - Don't load all weights
-2. **Limit font families** - 2-3 max
-3. **Use font-display: swap** - Shows fallback while loading
-4. **Subset fonts** - Only latin if that's all you need
-
-### Reduce Layout Shift
-
-To keep fonts fast and avoid layout shift:
-
-- **Self-host** the `.woff2` files in `public/fonts/` (no external request) when
-  you want zero third-party calls
-- **Preconnect / preload** the font in your base layout's `<head>`
-- **Use `font-display: swap`** so text shows in a fallback while the font loads
-- **Set a matching fallback** font family so the swap is barely noticeable
-
-## Typography Scale
-
-### Consistent Sizing
-
-Use Tailwind's typography scale:
-
-| Class | Size |
-|-------|------|
-| `text-xs` | 12px |
-| `text-sm` | 14px |
-| `text-base` | 16px |
-| `text-lg` | 18px |
-| `text-xl` | 20px |
-| `text-2xl` | 24px |
-| `text-3xl` | 30px |
-| `text-4xl` | 36px |
-| `text-5xl` | 48px |
-
-### Custom Scale
-
-```css
-/* src/styles/global.css */
-@theme {
-  --text-hero: 4.5rem;
-  --text-hero--line-height: 1.1;
-  --text-subtitle: 1.25rem;
-  --text-subtitle--line-height: 1.6;
-}
-```
-
-## Line Height & Spacing
-
-### Line Height
-
-```astro
-<p class="leading-relaxed">Comfortable reading</p>
-<p class="leading-tight">Compact text</p>
-```
-
-### Letter Spacing
-
-```astro
-<h1 class="tracking-tight">Tight headings</h1>
-<span class="tracking-wide uppercase">Labels</span>
-```
-
-## Common Font Tasks
-
-### Change All Fonts
-
-```
-"Change the app's primary font to Poppins for headings
-and Inter for body text"
-```
-
-### Consistent Typography
-
-```
-"Create a consistent typography system with h1-h6 styles,
-body text, and small text"
-```
-
-### Brand Font
-
-```
-"I have a brand font file (BrandFont.woff2). Add it as
-the primary heading font."
-```
-
-## Font Fallbacks
-
-Always specify fallbacks in your Tailwind theme:
-
-```css
-/* src/styles/global.css */
-@theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: "Fira Code", monospace;
-}
-```
-
-## Variable Fonts
-
-Modern fonts with adjustable properties. Load the single variable `.woff2` and
-declare a weight range with `@font-face`:
-
-```css
-/* src/styles/global.css */
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-Variable.woff2") format("woff2");
-  font-weight: 100 900; /* full range in one file */
-  font-display: swap;
-}
-```
-
-Benefits:
-- Smaller file size
-- All weights in one file
-- Smooth weight transitions
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="Font not loading">
-    - Check font name spelling (must match the `@font-face`/`<link>` exactly)
-    - Verify the weight exists for that font
-    - Check the browser console for errors
-    - Ensure the `<link>` is in the base layout `<head>`, or the font file exists in `public/fonts/`
-  </Accordion>
-
-  <Accordion title="Flash of unstyled text">
-    - Make sure `font-display: swap` is set (in the Google Fonts URL or your `@font-face`)
-    - Preconnect/preload the font in the base layout `<head>`
-    - Set a matching fallback font family so the swap is barely noticeable
-  </Accordion>
-
-  <Accordion title="Font looks different than expected">
-    - Verify you loaded the correct weight
-    - Check CSS isn't overriding font settings
-    - Ensure the Tailwind font family (e.g. `font-heading`) is applied to your element
-  </Accordion>
-</AccordionGroup>
-
-<Card title="Styling Best Practices" icon="paintbrush" href="/tips/best-practices">
-  More design tips
-</Card>
+- Check the name on [Google Fonts](https://fonts.google.com): it must be exactly the same.
+- Click **Refresh** at the top of the project.
+- If only some texts have changed, say which ones are left: "On the Services page, the prices still have the old font. Use Lato there too."

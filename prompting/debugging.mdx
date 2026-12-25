@@ -1,294 +1,117 @@
 ---
-title: "Debugging"
-description: "How to fix errors and troubleshoot issues"
+title: "When a request stops or goes wrong"
+description: "What to do when Kleap pauses, stops before the end, seems stuck or changes the wrong thing"
 ---
 
-When something goes wrong, Kleap's AI can help you fix it. Here's how to effectively debug issues.
+## Kleap stopped before the end: reply "continue"
 
-## Types of Errors
+When Kleap pauses or stops before a request is finished, write **continue** in the chat of the project and send it. Kleap picks up where it stopped. What it had already done is saved.
 
-### Build Errors
+Do not send your first request again: that starts the work over.
 
-Happen when code can't compile:
+| What Kleap wrote | What to do |
+|---|---|
+| "I paused this request before finishing because it was using an unusually large share of your usage." | Reply "continue". It is not an error. |
+| "I paused this request before finishing because it used up the rest of your usage." | Get more usage first, then reply "continue". See [plans and usage](/introduction/plans-and-credits). |
+| "This isn't finished yet", sometimes with "Still to do: …" | Kleap may start again by itself. If nothing moves, reply "continue". |
 
-- Syntax errors
-- Missing imports
-- Type errors
-- Invalid JSX
+## "Your last request stopped partway": click Continue
 
-**What you see**: Error message in the chat or preview
+When you open a project whose last request was cut, a card says "Your last request stopped partway". Click **Continue** and Kleap finishes the work. **View chat** shows the conversation first.
 
-### Runtime Errors
+The same thing can be written under the last answer in the chat:
 
-Happen when the app runs:
+- "We got cut off on our side. Nothing is lost.": click **Continue**.
+- "This stopped before anything was saved. Send your message again.": send your message again.
 
-- Undefined variables
-- Failed API calls
-- Null reference errors
-- Logic bugs
+## "It isn't finished yet" when you publish: click Resume generation
 
-**What you see**: Error in the preview or browser console
+The **Publish site** window says "It isn't finished yet. Let Kleap pick up where it stopped." when the home page of the site was never finished. Click **Resume generation**. The window closes and Kleap works on the page again.
 
-### Visual Bugs
+This does not publish the site. When Kleap has finished, publish again: **Publish** at the top right, **Publish** in the panel, then **Deploy live**. See [Publishing](/features/publishing).
 
-The code works but doesn't look right:
+## The chat seems stuck
 
-- Wrong colors or sizing
-- Broken layouts
-- Missing elements
-- Responsive issues
-
-**What you see**: Unexpected appearance in preview
-
-## Debugging Workflow
-
-<Frame caption="Use Refresh, Edit, and Version history while diagnosing a problem">
-  <img src="/images/tutorials/editor-toolbar.webp" alt="Kleap builder controls in English including Refresh and Edit" />
-</Frame>
+A first page appears after a minute or two. A whole first site takes about 4 minutes, up to 10 for a big one. If the chat still does not move after that:
 
 <Steps>
-  <Step title="Identify the error">
-    Read the error message carefully. What does it say?
+  <Step title="Look at the last line of the chat">
+    "Starting again…" means that Kleap is trying again by itself: wait. If you see a **Retry** button, click it. Your message is safe.
   </Step>
-  <Step title="Share with AI">
-    Paste the error message in chat
+  <Step title="Reload the page">
+    A request that was cut starts again by itself when you come back within 30 minutes, unless you stopped it yourself. Later, reply "continue".
   </Step>
-  <Step title="Provide context">
-    Explain what you were trying to do
-  </Step>
-  <Step title="Let AI fix it">
-    AI will analyze and propose a fix
-  </Step>
-  <Step title="Verify the fix">
-    Check if the issue is resolved
+  <Step title="Open a new conversation">
+    If Kleap says "This chat got stuck on a task that never finished", click the **+** next to the project's name (**New conversation**) and send your message there. On a phone, it is in the gear menu at the top. Your site and its files do not change.
   </Step>
 </Steps>
 
-## Effective Error Reporting
+## Write to Kleap while it is working, or stop it
 
-### Include the Error Message
+You can send a message while Kleap is working on your project. It waits just above the message box, and Kleap reads it at its next step. As long as Kleap has not taken it, the small bin next to it (**Remove from queue**) takes it back.
 
-```
-I'm getting this error:
-"TypeError: Cannot read properties of undefined (reading 'map')"
-on the products page
-```
+To stop the work, click the stop button: it takes the place of the send button while Kleap works. After that, Kleap does not start again by itself. To go on, reply "continue".
 
-### Describe What Happened
+## My conversation has disappeared
 
-```
-I was trying to add a product list to the homepage.
-The AI generated the code but now the page shows a white screen.
-Here's the error from the console: [error message]
-```
+Your conversation is still in the project. When you open a project more than 4 hours after its last message, Kleap shows a new, empty conversation.
 
-### Mention What Changed
+- Click the card "Pick up where you left off" to go back to the last one.
+- Or click the **Chats** icon, to the right of the project's name, to see them all.
+- On a phone, tap **View the conversation**, then the title at the top.
 
-```
-After adding the user authentication, the dashboard page
-stopped loading. It was working before that change.
-```
+If you do not find the project itself, see [Your account](/account/your-account).
 
-## Common Errors and Solutions
+## My message was not sent, or my usage is used up
 
-### "Cannot find module"
+When Kleap cannot take your message, the chat says why:
 
-```
-Error: Cannot find module '@/components/Button'
-```
+- "Can't reach Kleap. Check your connection, then try again.": the internet connection was cut. Send the message again.
+- "You've reached your usage limit": wait until your usage comes back, or get more. Your project stays as it is. See [plans and usage](/introduction/plans-and-credits).
+- "The project owner has reached their usage limit": on a shared project, the work uses the owner's usage. Ask the owner.
 
-**Causes**:
-- Component doesn't exist
-- Wrong import path
-- Typo in filename
+## Undo what Kleap changed
 
-**Fix prompt**:
-```
-I'm getting a "Cannot find module '@/components/Button'" error.
-Can you check if the file exists and fix the import?
-```
+To undo a change made by Kleap, bring back the version saved before it. There is no undo button under an answer.
 
-### "Hydration mismatch"
+<Steps>
+  <Step title="Open Version history">
+    Open the project and click the clock icon to the right of its name. On a phone, open the gear menu at the top, then **Version history**.
+  </Step>
+  <Step title="Choose the version before the change">
+    Each line shows when it was saved and the request it comes from. Click the line.
+  </Step>
+  <Step title="Click Restore">
+    The site goes back to that state. The later versions stay in the list, so you can go back to them.
+  </Step>
+</Steps>
 
-```
-Hydration failed because the initial UI does not match
-what was rendered on the server
-```
+If your site is already online, publish again so that visitors see the restored version. More in [Version history](/features/version-history).
 
-**Causes**:
-- Different content on server vs client
-- Using `window` or `localStorage` without checks
-- Date/time rendering
-
-**Fix prompt**:
-```
-I'm getting a hydration error on the dashboard.
-Can you fix the component to avoid server/client mismatch?
-```
-
-### "X is not a function"
-
-```
-TypeError: bookings.map is not a function
-```
-
-**Causes**:
-- The data isn't an array yet (still loading)
-- Unexpected shape returned from the Kleap Database
-- Missing initial value
-
-**Fix prompt**:
-```
-Getting "bookings.map is not a function" when my bookings
-island loads data from the Kleap Database. Can you check how
-the data is fetched and rendered?
-```
-
-### "Failed to fetch"
-
-```
-Error: Failed to fetch
-```
-
-**Causes**:
-- The form isn't wired to send submissions
-- Network problem
-- The Kleap Database read was blocked
-
-**Fix prompt**:
-```
-My contact form shows "Failed to fetch" when I submit it.
-Can you make sure the form sends submissions to my dashboard?
-```
-
-## Visual Debugging
-
-When something looks wrong but there's no error:
-
-### Describe What's Wrong
-
-```
-The cards are stacking vertically but I want them in a 3-column grid.
-They also have no space between them.
-```
-
-### Reference What You Expected
-
-```
-The hero section should have the image on the right and text on
-the left, but they're both centered in a column.
-```
-
-### Use Element Selection
-
-1. Click **Edit** in the builder toolbar
-2. Click the broken element
-3. Describe what's wrong
-4. AI has context to fix it
-
-<Frame caption="Edit elements lets you point the AI at the exact broken element">
-  <img src="/images/tutorials/edit-elements.webp" alt="Kleap Edit elements instruction in English" />
+<Frame caption="The versions of a project, newest first">
+  <img src="/images/tutorials/version-history.webp" alt="Version history list of a Kleap project, with the time and the request of each version" />
 </Frame>
 
-```
-[After selecting element]
-"This card is too narrow and the text is overflowing"
-```
+## Kleap changed the wrong thing, or nothing changed
 
-## When AI Can't Fix It
+Tell Kleap where the problem is, what you see, and what you want instead. One problem per message works best. You can write:
 
-### Provide More Context
+- "On the Contact page, the button says 'Send' but nothing happens when I click it. It should show a thank-you message."
+- "On the home page, the text over the photo is hard to read on a phone. Put it under the photo."
+- "You changed the menu. Put it back as it was, and only change the title of the page."
 
-```
-The error might be related to [your suspicion].
-Here's the relevant code: [paste code]
-```
+To show the exact spot, click **Edit**, click the element, then **Change with Kleap**: your next message is about that element. See [Edit a page by hand](/features/element-selection). You can also add a screenshot with the **+** of the chat.
 
-### Try a Different Approach
+If two tries do not give the right result, [restore the version before](/features/version-history) and describe the result you want in other words.
 
-```
-The fix didn't work. Can we try a different approach?
-Maybe [alternative solution]?
-```
+## The change is in my project but not on my public site
 
-### Undo and Restart
+Changes stay in the draft until you publish them. Click **Publish**, then **Publish changes**, then **Deploy live**. After that, reload the public page. If you still see the old one, open the address in a private window. See [Publishing](/features/publishing).
 
-If things are too broken:
+## The preview is blank or shows an error
 
-1. Open version history
-2. Restore to a working version
-3. Try a different approach
+Click **Refresh** at the top of the project and wait about 30 seconds. The messages of the preview are explained in [Preview your site](/features/live-preview).
 
-<Frame caption="Open Version History to recover a working state">
-  <img src="/images/tutorials/version-history.webp" alt="Kleap Version History panel in English" />
-</Frame>
+## It still does not work: write to us
 
-```
-Let's go back to the version before adding payments.
-I want to try implementing it differently.
-```
-
-## Debugging Kleap Database Issues
-
-### Data Not Loading
-
-```
-My bookings aren't showing up from the Kleap Database. Can you check:
-1. The data is read from the right table
-2. The access rules allow reading this data
-3. I'm logged in, if the data requires an account
-```
-
-### Empty Results
-
-```
-This list is empty but there's data in the table.
-Can you check how the data is queried and the access rules?
-```
-
-### Account Issues
-
-```
-Accounts aren't working. After signup, the user
-doesn't stay logged in. Can you check the login flow?
-```
-
-## Prevention Tips
-
-<AccordionGroup>
-  <Accordion title="Test frequently">
-    Don't wait until you've made many changes. Test after each significant addition.
-  </Accordion>
-
-  <Accordion title="One change at a time">
-    Make one change, verify it works, then move on. Easier to debug.
-  </Accordion>
-
-  <Accordion title="Use version history">
-    If something breaks badly, you can always roll back.
-  </Accordion>
-
-  <Accordion title="Read error messages">
-    Error messages often tell you exactly what's wrong. Share them with AI.
-  </Accordion>
-</AccordionGroup>
-
-## Browser DevTools
-
-For advanced debugging:
-
-1. **Open DevTools** - Right-click → Inspect (or F12)
-2. **Console tab** - See JavaScript errors
-3. **Network tab** - Check API calls
-4. **Elements tab** - Inspect HTML/CSS
-
-Share what you find:
-
-```
-In the Network tab, the request that loads my bookings returns 500.
-The response body says: [error message]
-```
-
-<Card title="Troubleshooting Guide" icon="wrench" href="/tips/troubleshooting">
-  Solutions to common problems
-</Card>
+Write to [hello@kleap.co](mailto:hello@kleap.co) or ask on [Discord](https://discord.gg/WhQrT8RneY). Give the address of the project (copy it from your browser), what you asked, and the message you see on the screen. See [Contact support](/introduction/contact-support).

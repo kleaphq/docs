@@ -1,135 +1,85 @@
 ---
-title: "Limits & Quotas"
-description: "Platform limits and quotas"
+title: "Limits"
+description: "The sizes and numbers Kleap accepts: attached files, videos, stored files, forms, database, people and web address."
 ---
 
-Understanding the limits of Kleap and integrated services.
+Kleap sets no limit on the number of projects or published sites, on any plan. The usage of the AI has a limit, explained in [Plans and usage](/introduction/plans-and-credits). This page gives the other limits.
 
-## Kleap Limits
+## Files you can attach to a message
 
-### Plans & Credits
+You attach a file with **Add photos & files** on the home page, or with **+** > **Attach a file** in the chat of a project. Kleap reads these files:
 
-| Plan | Daily Free Credits | Monthly AI Credits |
-|------|--------------------|--------------------|
-| **Free** | 5 per day | — |
-| **Launch** ($9/mo) | 5 per day | Hosting only |
-| **Pro** (from $25/mo) | 5 per day | From 100/mo (scalable) |
-| **Business** (from $50/mo) | 5 per day | From 100/mo (scalable) |
-| **Enterprise** | 5 per day | Custom |
+| File | Formats | Largest size |
+|---|---|---|
+| **Picture** | JPG, PNG, GIF, WebP, SVG, HEIC | 10 MB |
+| **Document** | PDF, Word (.docx), Excel (.xlsx, .xls) | 25 MB |
+| **Text or data** | TXT, CSV, Markdown, JSON, HTML | 25 MB |
 
-See [Plans & Credits](/introduction/plans-and-credits) and [kleap.co/pricing](https://kleap.co/pricing) for live numbers.
+- Kleap makes big photos smaller before it sends them.
+- iPhone photos (HEIC) are converted by themselves.
+- In one message, the AI looks at 6 pictures. It can still place the others on your site.
+- Kleap does not read old Word files (.doc), PowerPoint files, .odt files, ZIP files or sound files. Save the document as PDF, then attach it.
 
-### How Daily Claims Work
+## Your own video files
 
-- Claim once every 24 hours
-- Each claim adds 5 credits to your balance
-- Paid monthly credits roll over and never expire
-- Free users can claim up to 30 times per month
+You can put your own video files on a site with a paid plan. Attach them in the chat of the project, not on the home page.
 
-### Published Web Projects
+| Plan | Number of videos | Size of one video | Size of all your videos |
+|---|---|---|---|
+| **Free** | None | | |
+| **Lite** | 5 | 50 MB | 250 MB |
+| **Pro** | 25 | Under 100 MB | 4 GB |
 
-- Publishing availability and published-project allowances depend on your plan
-- Eligible plans can publish to a `kleap.io` subdomain
-- Custom-domain access and allowances are listed on the pricing page
+On the Free plan, put the video on YouTube or Vimeo and paste its link in the chat: Kleap shows it on your page.
 
-Publishing does not consume AI credits. Hosting availability and limits are plan-specific; see [pricing](https://kleap.co/pricing).
+## Photos and files kept in one project
 
-### Team Members
+The photos and files of one project can weigh 80 MB in all. The photos you sent in the chat and the pictures made by Kleap count, even when no page uses them any more.
 
-Team seats scale by plan (Business and above include more). See [pricing](https://kleap.co/pricing).
+Above 80 MB, the site cannot be published: the message says that the imported assets are too large. Keep a copy of your photos on your computer, then type in the chat: "Delete the photos that no page uses." If the message comes back, write to hello@kleap.co with the address of the project.
 
-### Collaboration
+## Files made by Kleap
 
-- **Invitation expiration**: 7 days
-- **Rate limit**: Max 5 invitations per hour
-- **Roles**: Owner, Editor, Viewer
+The slides, PDF, Word, Excel and other files that Kleap makes for you can weigh 15 MB each. Kleap keeps them within these limits:
 
-## Preview
+| Plan | What you can keep |
+|---|---|
+| **Free** | 100 files and 50 MB in all |
+| **Lite and Pro** | 250 MB in each project, 2 GB in all |
 
-While you build, Kleap shows a live preview of your site. The preview is a **real, ephemeral Astro build** rendered inside the editor — there's no persistent sandbox or dev server to manage.
+To make room, open the project, then **Manage > Data** > **Files**, and delete the files you no longer need. The **Files** tab appears once Kleap has made a file.
 
-- Rebuilds on demand as you and the AI make changes
-- No auto-stop, restart, or sandbox resource limits to worry about
-- Your files are stored and versioned for you in Kleap (`app_files`), so nothing is lost between sessions
+## Messages sent with the forms of your site
 
-<Info>
-  When you publish, your site goes live at `https://{app}.kleap.io` on Kleap's global edge network, with free automatic SSL.
-</Info>
+- **Files**: a visitor can attach 10 files to one message, 10 MB each and 25 MB in all.
+- **E-mails to you**: Kleap sends 30 a day at most for one site. The messages after that are saved without an e-mail.
+- **List in Manage > Data**: the screen and the CSV file hold the 100 most recent messages. Older messages are kept, but not shown there. Export the list regularly.
+- **Automatic confirmation** to the person who wrote: 30 a day at most for one site, with a paid plan.
 
-## Kleap Hosting (Production)
+See [Forms and messages](/features/forms-data).
 
-Published Kleap sites are static Astro sites served from Kleap's global edge network. Publishing is deliberate: click **Publish** (then **Publish changes** the next times) when you want a reviewed version to go live.
+## Database of your sites
 
-<Frame caption="The Publish panel shows the address and deployment action">
-  <img src="/images/tutorials/publish.webp" alt="Kleap Publish panel in English with the deployment button" />
-</Frame>
+When a site saves data or has accounts, it uses a [Kleap Database](/integrations/database). Your plan includes, each month and for all your sites together:
 
-| Aspect | Detail |
-|--------|--------|
-| Hosting | Kleap's global edge (global CDN) |
-| SSL | Free, automatic |
-| Published URL | `https://{app}.kleap.io` |
-| Custom domains | Supported (A record → `178.104.71.55`) |
-| Deployments | Plan-specific; started with Publish or Update |
+| Plan | Active time | Saved data |
+|---|---|---|
+| **Free** | 10 hours | 500 MB |
+| **Lite and Pro** | 40 hours | 1 GB |
 
-Dynamic features — accounts, saved data, and forms — are handled by the built-in Kleap Database and KleapForm when you enable them. Plan-specific hosting and usage allowances are listed on [pricing](https://kleap.co/pricing).
+Active time is the time the database is running. It wakes up when someone uses the site, then goes back to sleep.
 
-## Kleap Database
+To see where you are, open **Manage > Resources & limits** in the project. This does not count in the usage of the AI. With a paid plan, nothing is cut and nothing is charged when you go over.
 
-Kleap sites are static by default. When you need accounts or saved data, enable the built-in **Kleap Database** on demand — a managed database that keeps each user's data private, with built-in email/password accounts. There's no external database to connect.
+## People in a project
 
-| Feature | Detail |
-|---------|--------|
-| Type | Managed built-in database |
-| Security | Each user only sees their own data |
-| Accounts | Built-in email/password |
-| Availability | Opt-in / on demand |
+You can invite people to a project on every plan. You can send 10 invitations an hour, and an invitation link works for 7 days. See [Work with other people](/features/collaboration).
 
-Storage, bandwidth, and usage allowances depend on your plan — see [pricing](https://kleap.co/pricing).
+## Web address of your site
 
-## File Limits
+The name in front of `.kleap.io` has 3 to 63 characters: lowercase letters, numbers and hyphens. You can change it once a minute. See [Publish your site](/features/publishing).
 
-### Kleap Editor
+## Background agents and the Kleap API
 
-| Type | Limit |
-|------|-------|
-| File Size | 10 MB |
-| Files per App | No hard limit |
-| Image Formats | JPG, PNG, GIF, WebP, SVG |
-| Video Formats | MP4, WebM |
-
-## API Rate Limits
-
-When you enable the Kleap Database, its data API and built-in authentication enforce standard rate limits to keep sites responsive. Exact limits depend on your plan — see [pricing](https://kleap.co/pricing).
-
-## Hitting Limits
-
-### What Happens
-
-- **Credits exhausted**: Can't make AI changes until next claim or upgrade
-- **App limit reached**: Can't publish new apps until you upgrade
-- **Hosting limits**: Deployment may fail or traffic throttled
-- **Kleap Database limits**: Database operations may be throttled
-
-### Solutions
-
-1. **Claim daily credits** - Free users can claim 5 credits every 24 hours
-2. **Upgrade plan** - More credits and higher limits
-3. **Wait for reset** - Some limits reset monthly
-4. **Optimize usage** - Write efficient queries, compress images
-
-## Monitoring Usage
-
-### Kleap
-
-- View credit balance in dashboard
-- Check published app count in Settings
-- Monitor bandwidth in app settings
-
-### Kleap Database
-
-- Database size and usage appear in your Kleap dashboard when the database is enabled
-
-<Card title="Plans & Pricing" icon="credit-card" href="/introduction/plans-and-credits">
-  Compare plans and understand credits
-</Card>
+- **Background agents**: 50 active at most. They are not available on Lite. See [Ask Kleap to work on a schedule](/features/background-agents).
+- **Kleap API**: the number of requests depends on your plan. See [API key, Zapier, Make and n8n](/integrations/api-and-automations).
